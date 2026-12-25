@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>Azury Scan</title>
+
+<style>
+:root {
+  --bg: #090b10;
+  --surface: #12151d;
+  --surface2: #191e29;
+  --blue: #5796e6;
+  --blue-dark: #263d62;
+  --white: #f2f4f8;
+  --muted: #929aaa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+/* CABEÇALHO */
+
+header {
+  height: 78px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #0d1017;
+  border-bottom: 1px solid #202631;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: white;
+  flex-shrink: 0;
+}
+
+.logo-circle {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: var(--blue-dark);
+  border: 1px solid #5279ad;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #b7becb;
+  font-size: 13px;
+  transition: .2s;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--blue);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid #272e3a;
+  border-radius: 22px;
+  padding: 10px 14px;
+}
+
+.search input {
+  width: 120px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 12px;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+.profile {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: #202c40;
+  border: 1px solid #354e70;
+  color: #c8dfff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+/* CONTEÚDO */
+
+main {
+  width: 88%;
+  max-width: 1450px;
+  margin: auto;
+}
+
+.hero {
+  margin-top: 35px;
+  min-height: 300px;
+  border-radius: 15px;
+  padding: 45px;
+  background:
+    radial-gradient(circle at 85% 40%, #263d6233, transparent 35%),
+    linear-gradient(110deg, #171b24, #10141d);
+  border: 1px solid #252d3b;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.tag {
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 17px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  margin-bottom: 13px;
+}
+
+.hero p {
+  color: #aab2c0;
+  max-width: 470px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.primary-button {
+  display: inline-block;
+  margin-top: 23px;
+  background: var(--blue);
+  color: #07101d;
+  padding: 12px 21px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 12px;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.primary-button:hover {
+  background: #8bb8f2;
+}
+
+/* SEÇÕES */
+
+.section {
+  margin-top: 55px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 19px;
+}
+
+.section-heading h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.arrow {
+  width: 34px;
+  height: 34px;
+  background: var(--surface);
+  border: 1px solid #303744;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.arrow:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue);
+}
+
+.carousel {
+  display: flex;
+  gap: 17px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 3px 2px 12px;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 165px;
+  min-width: 0;
+}
+
+.cover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 9px;
+  background:
+    radial-gradient(circle at 70% 25%, #38547d, transparent 35%),
+    linear-gradient(145deg, #252d3b, #111722);
+  border: 1px solid #293342;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.cover span {
+  font-size: 32px;
+  color: #9dbce4;
+}
+
+.card:hover .cover {
+  border-color: var(--blue);
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card p {
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* CONTINUAR LENDO */
+
+.reading-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  background: var(--surface);
+  border: 1px solid #252d3b;
+  padding: 15px;
+  border-radius: 10px;
+  max-width: 450px;
+}
+
+.reading-cover {
+  width: 76px;
+  height: 100px;
+  flex-shrink: 0;
+  background: linear-gradient(145deg, #263d62, #131a27);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  color: #b9d6fc;
+}
+
+.reading-info h3 {
+  font-size: 14px;
+}
+
+.reading-info p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.reading-link {
+  display: inline-block;
+  margin-top: 13px;
+  font-size: 11px;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+/* RODAPÉ */
+
+footer {
+  margin-top: 75px;
+  padding: 38px 6% 22px;
+  background: #0d1017;
+  border-top: 1px solid #252d3b;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+  max-width: 1450px;
+  margin: auto;
+}
+
+.footer-brand h2 {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.footer-brand a,
+.footer-links a {
+  display: block;
+  margin-top: 12px;
+  color: #a1aaba;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.footer-brand a:hover,
+.footer-links a:hover {
+  color: var(--blue);
+}
+
+.footer-links {
+  display: flex;
+  gap: 65px;
+}
+
+.footer-column h3 {
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.copyright {
+  text-align: center;
+  border-top: 1px solid #252d3b;
+  margin-top: 30px;
+  padding-top: 20px;
+  color: #778294;
+  font-size: 11px;
+  line-height: 2;
+}
+
+/* CELULAR */
+
+@media(max-width: 900px) {
+  header {
+    height: auto;
+    padding: 15px 5%;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .header-right {
+    margin-left: auto;
+  }
+
+  .search input {
+    width: 85px;
+  }
+
+  main {
+    width: 91%;
+  }
+}
+
+@media(max-width: 520px) {
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .logo-circle {
+    width: 37px;
+    height: 37px;
+  }
+
+  nav {
+    gap: 14px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .search {
+    padding: 9px;
+  }
+
+  .search input {
+    width: 65px;
+  }
+
+  .hero {
+    padding: 28px 22px;
+    min-height: 260px;
+  }
+
+  .card {
+    flex-basis: 135px;
+  }
+
+  .footer-links {
+    gap: 35px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <a class="brand" href="#">
+    <div class="logo-circle">✦</div>
+    <span class="brand-name">Azury Scan</span>
+  </a>
+
+  <nav>
+    <a href="#" class="active">Início</a>
+    <a href="#explorar">Explorar</a>
+    <a href="#favoritos">Favoritos</a>
+    <a href="#historico">Histórico</a>
+    <a href="#apoie">Apoie</a>
+  </nav>
+
+  <div class="header-right">
+    <div class="search">
+      <span>⌕</span>
+      <input type="search" placeholder="Buscar...">
+    </div>
+
+    <a href="#conta" class="profile" title="Minha conta">♙</a>
+  </div>
+
+</header>
+
+<main>
+
+  <!-- RECOMENDAÇÃO -->
+
+  <section class="hero">
+    <span class="tag">RECOMENDAÇÃO</span>
+
+    <h1>Uma história para descobrir.</h1>
+
+    <p>
+      Explore novos universos, conheça personagens
+      inesquecíveis e encontre sua próxima leitura favorita.
+    </p>
+
+    <a href="#explorar" class="primary-button">
+      Conhecer obra →
+    </a>
+  </section>
+
+  <!-- CONTINUAR LENDO -->
+
+  <section class="section" id="historico">
+
+    <div class="section-heading">
+      <div>
+        <h2>Continuar lendo</h2>
+        <p>Retome de onde você parou.</p>
+      </div>
+    </div>
+
+    <div class="reading-card">
+      <div class="reading-cover">✦</div>
+
+      <div class="reading-info">
+        <h3>Sua próxima aventura</h3>
+        <p>Capítulo 08 · Exemplo</p>
+        <a href="#" class="reading-link">Continuar leitura →</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- NOVOS CAPÍTULOS -->
+
+  <section class="section">
+
+    <div class="section-heading">
+      <div>
+        <h2>Novos capítulos</h2>
+        <p>As atualizações mais recentes.</p>
+      </div>
+
+      <div class="arrows">
+        <button class="arrow" onclick="move('chapters', -1)">‹</button>
+        <button class="arrow" onclick="move('chapters', 1)">›</button>
+      </div>
+    </div>
+
+    <div class="carousel" id="chapters">
+      <article class="card">
+        <div class="cover"><span>✦</span></div>
+        <h3>Obra de exemplo</h3>
+        <p>Capítulo 12 · Novo</p>
+      </article>
+
+      <article class="card">
+        <div class="cover"><span>✧</span></div>
+        <h3>Outra história</h3>
+        <p>Capítulo 07 · Novo</p>
+      </article>
+
+      <article class="card">
+        <div class="cover"><span>❋</span></div>
+        <h3>Nome da obra</h3>
+        <p>Capítulo 21 · Novo</p>
+      </article>
+
+      <article class="card">
+        <div class="cover"><span>◇</span></div>
+        <h3>Nova aventura</h3>
+        <p>Capítulo 03 · Novo</p>
+      </article>
+
+      <article class="card">
+        <div class="cover"><span>✧</span></div>
+        <h3>Mais uma obra</h3>
+        <p>Capítulo 15 · Novo</p>
+      </article>
+    </div>
+
+  </section>
+
+  <!-- NOVAS OBRAS -->
+
+  <section class="section" id="explorar">
+
+    <div class="section-heading">
+      <div>
+        <h2>Novas obras</h2>
+        <p>Conheça histórias recém-adicionadas.</p>
+      </div>
+
+      <div class="arrows">
+        <button class="arrow" onclick="move('newworks', -1)">‹</button>
+        <button class="arrow" onclick="move('newworks', 1)">›</button>
+      </div>
+    </div>
+
+    <div class="carousel" id="newworks">
+      <article class="card">
+        <div class="cover"><span>✦</span></div>
+        <h3>Nova história</h3>
+        <p>Fantasia</p>
+      </article>
+
+      <article class="card">
+        <div class="cover"><span>◇</span></div>
+        <h3>Outra história</h3>
+        <p>Romance</p>
+      </article>
+
+      <article class="card">
+        <div class="cover"><span>✧</span></div>
+        <h3>Nome da obra</h3>
+        <p>Aventura</p>
+      </article>
+
+      <article class="card">
+        <div class="cover"><span>❋</span></div>
+        <h3>Nova aventura</h3>
+        <p>Drama</p>
+      </article>
+
+      <article class="card">
+        <div class="cover"><span>✦</span></div>
+        <h3>Mais uma obra</h3>
+        <p>Fantasia</p>
+      </article>
+    </div>
+
+  </section>
+
+  <!-- MAIS LIDAS -->
+
+  <section class="section">
+
+    <div class="section-heading">
+      <div>
+        <h2>Mais lidas</h2>
+        <p>As histórias mais populares.</p>
+      </div>
+
+      <div class="arrows">
+        <button class="arrow" onclick="move('popular', -1)">‹</button>
+        <button class="arrow" onclick="move('popular', 1)">›</button>
+      </div>
+    </div>
+
+    <div class="carousel" id="popular">
+      <article class="card">
+        <div class="cover"><span>✧</span></div>
+        <h3>Obra popular</h3>
+        <p>Mais lida</p>
+      </article>
+
+      <article class="card">
+        <div class="cover"><span>◇</span></div>
+        <h3>História favorita</h3>
+        <p>Mais lida</p>
+      </article>
+
+      <article class="card">
+        <div class="cover"><span>✦</span></div>
+        <h3>Outra obra</h3>
+        <p>Mais lida</p>
+      </article>
+
+      <article class="card">
+        <div class="cover"><span>❋</span></div>
+        <h3>Grande aventura</h3>
+        <p>Mais lida</p>
+      </article>
+
+      <article class="card">
+        <div class="cover"><span>✧</span></div>
+        <h3>Mais uma história</h3>
+        <p>Mais lida</p>
+      </article>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- RODAPÉ -->
+
+<footer>
+
+  <div class="footer-content">
+
+    <div class="footer-brand">
+      <h2>AZURY SCAN</h2>
+      <a href="#" target="_blank">Discord ↗</a>
+    </div>
+
+    <div class="footer-links">
+
+      <div class="footer-column">
+        <h3>NAVEGAÇÃO</h3>
+        <a href="#explorar">Catálogo</a>
+        <a href="#apoie">Apoie</a>
+        <a href="#conta">Minha conta</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    AZURY SCAN © 2026<br>
+    Um universo de histórias.
+  </div>
+
+</footer>
+
+<script>
+function move(id, direction) {
+  const carousel = document.getElementById(id);
+
+  carousel.scrollBy({
+    left: direction * 350,
+    behavior: "smooth"
+  });
+}
+</script>
+
+</body>
+</html>
