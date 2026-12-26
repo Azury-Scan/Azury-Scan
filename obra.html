@@ -151,6 +151,23 @@
       border: 1px solid var(--border);
       color: #b8c5d8;
       font-size: 17px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-placeholder {
+      width: 21px;
+      height: 21px;
+      display: block;
+      fill: currentColor;
+      flex-shrink: 0;
     }
 
     /* CONTEÚDO */
@@ -923,7 +940,12 @@
         placeholder="Buscar..."
         aria-label="Buscar obras"
       >
-      <a href="conta.html" class="profile" aria-label="Minha conta">♙</a>
+      <a href="conta.html" class="profile" id="header-profile" aria-label="Minha conta">
+        <svg class="profile-placeholder" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="7.5" r="4.2" fill="currentColor"></circle>
+          <path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z" fill="currentColor"></path>
+        </svg>
+      </a>
     </div>
   </header>
 
@@ -1166,6 +1188,66 @@
 
   <script>
 
+    // SUPABASE E FOTO DE PERFIL
+
+    const PROFILE_SUPABASE_URL = "https://zcynhhpcztmjaszejqbn.supabase.co";
+    const PROFILE_SUPABASE_KEY = "sb_publishable_rQqi4U3L4XZG068RTzIqUw_tcZFaC4a";
+
+    const profileSupabase = window.supabase.createClient(
+      PROFILE_SUPABASE_URL,
+      PROFILE_SUPABASE_KEY,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          flowType: "pkce",
+          storage: window.localStorage
+        }
+      }
+    );
+
+    const headerProfile = document.getElementById("header-profile");
+
+    function showProfileAvatar(user) {
+      const avatarUrl = user?.user_metadata?.avatar_url;
+
+      if (avatarUrl) {
+        const image = document.createElement("img");
+        image.src = avatarUrl;
+        image.alt = "Minha conta";
+
+        image.onerror = () => {
+          headerProfile.innerHTML = `
+            <svg class="profile-placeholder" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="7.5" r="4.2" fill="currentColor"></circle>
+              <path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z" fill="currentColor"></path>
+            </svg>
+          `;
+        };
+
+        headerProfile.replaceChildren(image);
+      } else {
+        headerProfile.innerHTML = `
+          <svg class="profile-placeholder" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="7.5" r="4.2" fill="currentColor"></circle>
+            <path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z" fill="currentColor"></path>
+          </svg>
+        `;
+      }
+    }
+
+    async function updateHeaderProfile() {
+      const { data } = await profileSupabase.auth.getSession();
+      showProfileAvatar(data.session?.user || null);
+    }
+
+    updateHeaderProfile();
+
+    profileSupabase.auth.onAuthStateChange((_event, session) => {
+      showProfileAvatar(session?.user || null);
+    });
+
     // OBRAS DE EXEMPLO
 
     const works = {
@@ -1271,8 +1353,28 @@
     // IDENTIFICAR A OBRA
 
     const params = new URLSearchParams(window.location.search);
-    const slug = params.get("obra") || "obra-de-exemplo-01";
-    const work = works[slug];
+    const requestedWork = params.get("obra") || "";
+
+    function normalizeWorkName(name) {
+      return name
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    const matchingWork = Object.entries(works).find(([key, item]) => {
+      return (
+        key === requestedWork ||
+        normalizeWorkName(key) === normalizeWorkName(requestedWork) ||
+        normalizeWorkName(item.title) === normalizeWorkName(requestedWork)
+      );
+    });
+
+    const slug = matchingWork ? matchingWork[0] : requestedWork;
+    const work = matchingWork ? matchingWork[1] : null;
 
     if (!work) {
 
@@ -1280,11 +1382,11 @@
         <section>
           <h1 class="section-title">Obra não encontrada</h1>
           <p class="synopsis">
-            Não encontramos essa obra. Volte ao catálogo e tente novamente.
+            Não encontramos essa obra. Volte à página inicial e tente novamente.
           </p>
           <br>
-          <a href="catalogo.html" class="primary-button">
-            Voltar ao catálogo
+          <a href="index.html" class="primary-button">
+            Voltar ao início
           </a>
         </section>
       `;
@@ -1732,5 +1834,6 @@
 
   </script>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </body>
 </html>
