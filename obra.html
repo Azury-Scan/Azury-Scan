@@ -1,1 +1,1145 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azury Scan / leitura online</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #080a0e;
+      --surface: #10141c;
+      --surface2: #171d28;
+      --blue: #579bff;
+      --text: #f2f4f8;
+      --muted: #8993a3;
+      --border: rgba(255,255,255,.08);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    header {
+      width: 100%;
+      min-height: 78px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #19375d, #579bff);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 21px;
+      box-shadow: 0 0 18px rgba(87,155,255,.18);
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      flex: 1;
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #aab2c0;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: .2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--blue);
+    }
+
+    nav svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .search {
+      width: 190px;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: white;
+      outline: none;
+      font-size: 12px;
+    }
+
+    .search:focus {
+      border-color: var(--blue);
+    }
+
+    .profile {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: #b8c5d8;
+      font-size: 17px;
+    }
+
+    main {
+      max-width: 1250px;
+      margin: auto;
+      padding: 35px 5% 80px;
+      min-height: 65vh;
+    }
+
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 28px;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--blue);
+    }
+
+    .work-banner {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 25px;
+    }
+
+    .work-cover {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(145deg, #19375d, #101722 75%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .work-cover span {
+      font-size: 23px;
+      font-weight: bold;
+      line-height: 1.3;
+      text-shadow: 0 2px 8px #000;
+    }
+
+    .work-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .work-type {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .work-details h1 {
+      font-size: 32px;
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .work-alternative {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: -7px;
+      margin-bottom: 17px;
+    }
+
+    .work-rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 17px;
+    }
+
+    .stars {
+      color: #f5c451;
+      letter-spacing: 2px;
+    }
+
+    .rating-number {
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .rating-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 19px;
+    }
+
+    .tag {
+      background: #19283d;
+      border: 1px solid rgba(87,155,255,.15);
+      color: #a9ccff;
+      padding: 7px 11px;
+      border-radius: 5px;
+      font-size: 11px;
+    }
+
+    .status {
+      display: inline-block;
+      width: fit-content;
+      padding: 6px 10px;
+      border-radius: 5px;
+      background: #193b2b;
+      color: #85d6a6;
+      font-size: 11px;
+      margin-bottom: 18px;
+    }
+
+    .status.hiatus {
+      background: #45351b;
+      color: #f0c779;
+    }
+
+    .status.complete {
+      background: #193b2b;
+      color: #85d6a6;
+    }
+
+    .work-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .primary-button,
+    .secondary-button {
+      border: none;
+      border-radius: 7px;
+      padding: 12px 19px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .primary-button {
+      background: var(--blue);
+      color: #07111f;
+    }
+
+    .primary-button:hover {
+      background: #83b5ff;
+    }
+
+    .secondary-button {
+      background: #202938;
+      color: white;
+      border: 1px solid var(--border);
+    }
+
+    .secondary-button:hover {
+      border-color: var(--blue);
+    }
+
+    .secondary-button.active {
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .content-section {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 25px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      margin-bottom: 18px;
+    }
+
+    .synopsis {
+      color: #b9c2cf;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .info-label {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .info-value {
+      color: #e7ebf2;
+      font-size: 13px;
+    }
+
+    .chapter-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .chapter-heading .section-title {
+      margin: 0;
+    }
+
+    .chapter-count {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .chapter-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #0b1018;
+      transition: .2s;
+    }
+
+    .chapter-item:hover {
+      border-color: var(--blue);
+      background: #111b2a;
+    }
+
+    .chapter-name {
+      font-size: 13px;
+      color: #e5eaf2;
+    }
+
+    .chapter-date {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .chapter-arrow {
+      color: var(--blue);
+      font-size: 17px;
+    }
+
+    .rating-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .rating-big {
+      font-size: 43px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .rating-description {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .rating-description p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .empty-message {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* RODAPÉ */
+
+    footer {
+      background: #0b0e14;
+      border-top: 1px solid var(--border);
+      padding: 35px 5% 20px;
+    }
+
+    .footer-main {
+      max-width: 1350px;
+      margin: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 35px;
+      padding-bottom: 30px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .footer-brand strong {
+      font-size: 19px;
+      color: #fff;
+    }
+
+    .footer-brand strong span {
+      color: #fff;
+    }
+
+    .discord-link {
+      color: #aab2c0;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .discord-link:hover {
+      color: var(--blue);
+    }
+
+    .footer-navigation {
+      text-align: left;
+    }
+
+    .footer-navigation h3 {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 13px;
+      color: #b8c0cc;
+    }
+
+    .footer-links a:hover {
+      color: var(--blue);
+    }
+
+    .footer-links .separator {
+      color: #46505f;
+    }
+
+    .footer-bottom {
+      max-width: 1350px;
+      margin: auto;
+      padding-top: 19px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 15px;
+      color: #788393;
+      font-size: 11px;
+    }
+
+    @media (max-width: 1050px) {
+      header {
+        gap: 18px;
+        padding: 0 3%;
+      }
+
+      nav {
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .search {
+        width: 145px;
+      }
+    }
+
+    @media (max-width: 780px) {
+      header {
+        min-height: auto;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .brand {
+        margin-right: auto;
+      }
+
+      .header-right {
+        margin-left: 0;
+      }
+
+      nav {
+        order: 3;
+        width: 100%;
+        flex: 1 1 100%;
+        overflow-x: auto;
+        padding: 5px 0;
+        gap: 21px;
+        scrollbar-width: none;
+      }
+
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .search {
+        width: 145px;
+      }
+
+      .work-banner {
+        grid-template-columns: 170px 1fr;
+        gap: 20px;
+        padding: 18px;
+      }
+
+      .work-details h1 {
+        font-size: 25px;
+      }
+
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-main {
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .footer-navigation {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 520px) {
+      main {
+        padding: 25px 4% 55px;
+      }
+
+      .work-banner {
+        grid-template-columns: 1fr;
+      }
+
+      .work-cover {
+        max-width: 210px;
+        margin: auto;
+      }
+
+      .work-details h1 {
+        font-size: 26px;
+      }
+
+      .content-section {
+        padding: 19px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 12px;
+      }
+
+      .chapter-item {
+        padding: 13px 11px;
+      }
+
+      .chapter-date {
+        font-size: 10px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .brand-name {
+        font-size: 17px;
+      }
+
+      .search {
+        width: 115px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <div class="logo">✦</div>
+      <div class="brand-name">Azury <span>Scan</span></div>
+    </a>
+
+    <nav>
+      <a href="index.html">
+        <svg viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7"></path>
+          <path d="M5 9v12h14V9"></path>
+          <path d="M9 21v-7h6v7"></path>
+        </svg>
+        Início
+      </a>
+
+      <a href="catalogo.html">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-4-4"></path>
+        </svg>
+        Explorar
+      </a>
+
+      <a href="favoritos.html">
+        <svg viewBox="0 0 24 24">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+        </svg>
+        Favoritos
+      </a>
+
+      <a href="index.html#historico">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+          <path d="M3 4v5h5"></path>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+        Histórico
+      </a>
+
+      <a href="apoio.html">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.5-8 11-8 11Z"></path>
+          <path d="M12 8v7"></path>
+          <path d="M8.5 11.5h7"></path>
+        </svg>
+        Apoie
+      </a>
+    </nav>
+
+    <div class="header-right">
+      <input
+        class="search"
+        id="header-search"
+        type="search"
+        placeholder="Buscar..."
+        aria-label="Buscar obras"
+      >
+      <a href="index.html#conta" class="profile" aria-label="Minha conta">♙</a>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="breadcrumb">
+      <a href="index.html">Início</a>
+      &nbsp; / &nbsp;
+      <a href="catalogo.html">Catálogo</a>
+      &nbsp; / &nbsp;
+      <span id="breadcrumb-title">Obra</span>
+    </div>
+
+    <section class="work-banner">
+
+      <div class="work-cover" id="work-cover">
+        <span id="cover-title">Nome da obra</span>
+      </div>
+
+      <div class="work-details">
+        <span class="work-type" id="work-type">MANHWA</span>
+
+        <h1 id="work-title">Nome da obra</h1>
+
+        <p class="work-alternative" id="work-alternative"></p>
+
+        <div class="work-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-number" id="work-rating">0.0</span>
+          <span class="rating-label">/ 10</span>
+        </div>
+
+        <div class="work-tags" id="work-genres"></div>
+
+        <span class="status" id="work-status">Em andamento</span>
+
+        <div class="work-buttons">
+          <button class="primary-button" id="read-button">
+            <span>▶</span> Ler agora
+          </button>
+
+          <button class="secondary-button" id="favorite-button">
+            <span id="favorite-icon">♡</span>
+            <span id="favorite-text">Favoritar</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-title">Sinopse</h2>
+      <p class="synopsis" id="work-synopsis">
+        A sinopse desta obra aparecerá aqui.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-title">Informações</h2>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Tipo</span>
+          <span class="info-value" id="info-type">Manhwa</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Autor</span>
+          <span class="info-value" id="info-author">Não informado</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Artista</span>
+          <span class="info-value" id="info-artist">Não informado</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Status</span>
+          <span class="info-value" id="info-status">Em andamento</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Capítulos</span>
+          <span class="info-value" id="info-chapters">0 capítulos</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Avaliação</span>
+          <span class="info-value" id="info-rating">0.0 / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="chapters-section">
+      <div class="chapter-heading">
+        <h2 class="section-title">Capítulos</h2>
+        <span class="chapter-count" id="chapter-count">0 capítulos</span>
+      </div>
+
+      <div class="chapter-list" id="chapter-list"></div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-title">Avaliação da obra</h2>
+
+      <div class="rating-box">
+        <span class="rating-big" id="rating-big">0.0</span>
+
+        <div class="rating-description">
+          <span class="stars">★★★★★</span>
+          <p>Nota cadastrada para esta obra.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <strong>Azury <span>Scan</span></strong>
+        <a class="discord-link" href="#">Discord ↗</a>
+      </div>
+
+      <div class="footer-navigation">
+        <h3>NAVEGAÇÃO</h3>
+        <div class="footer-links">
+          <a href="catalogo.html">Catálogo</a>
+          <span class="separator">|</span>
+          <a href="apoio.html">Apoie</a>
+          <span class="separator">|</span>
+          <a href="index.html#conta">Minha conta</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>AZURY SCAN © 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    // OBRAS DE EXEMPLO
+    // Depois vamos substituir estas informações pelas obras reais.
+
+    const works = {
+      "obra-de-exemplo-01": {
+        title: "Obra de exemplo 01",
+        alternative: "",
+        type: "Manhwa",
+        author: "Não informado",
+        artist: "Não informado",
+        status: "Em andamento",
+        chapters: 35,
+        rating: "9.2",
+        genres: ["Fantasia"],
+        synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
+        color: "linear-gradient(145deg, #19375d, #101722 75%)"
+      },
+
+      "obra-de-exemplo-02": {
+        title: "Obra de exemplo 02",
+        alternative: "",
+        type: "Manhwa",
+        author: "Não informado",
+        artist: "Não informado",
+        status: "Completo",
+        chapters: 80,
+        rating: "9.7",
+        genres: ["Romance"],
+        synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
+        color: "linear-gradient(145deg, #49345c, #15111f 75%)"
+      },
+
+      "obra-de-exemplo-03": {
+        title: "Obra de exemplo 03",
+        alternative: "",
+        type: "Manhwa",
+        author: "Não informado",
+        artist: "Não informado",
+        status: "Hiato",
+        chapters: 42,
+        rating: "8.8",
+        genres: ["Aventura"],
+        synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
+        color: "linear-gradient(145deg, #35534c, #101b19 75%)"
+      },
+
+      "obra-de-exemplo-04": {
+        title: "Obra de exemplo 04",
+        alternative: "",
+        type: "Manhwa",
+        author: "Não informado",
+        artist: "Não informado",
+        status: "Em andamento",
+        chapters: 26,
+        rating: "9.5",
+        genres: ["Yaoi"],
+        synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
+        color: "linear-gradient(145deg, #674044, #211318 75%)"
+      },
+
+      "obra-de-exemplo-05": {
+        title: "Obra de exemplo 05",
+        alternative: "",
+        type: "Manhwa",
+        author: "Não informado",
+        artist: "Não informado",
+        status: "Completo",
+        chapters: 60,
+        rating: "9.0",
+        genres: ["Mistério"],
+        synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
+        color: "linear-gradient(145deg, #5b512e, #211e13 75%)"
+      },
+
+      "obra-de-exemplo-06": {
+        title: "Obra de exemplo 06",
+        alternative: "",
+        type: "Manhwa",
+        author: "Não informado",
+        artist: "Não informado",
+        status: "Em andamento",
+        chapters: 18,
+        rating: "8.5",
+        genres: ["Isekai"],
+        synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
+        color: "linear-gradient(145deg, #304a70, #101722 75%)"
+      }
+    };
+
+    // IDENTIFICAR A OBRA PELA URL
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("obra") || "obra-de-exemplo-01";
+    const work = works[slug];
+
+    const titleElement = document.getElementById("work-title");
+
+    if (!work) {
+      document.querySelector("main").innerHTML = `
+        <section class="content-section">
+          <h1 class="section-title">Obra não encontrada</h1>
+          <p class="synopsis">
+            Não encontramos essa obra. Volte ao catálogo e tente novamente.
+          </p>
+          <br>
+          <a href="catalogo.html" class="primary-button">
+            Voltar ao catálogo
+          </a>
+        </section>
+      `;
+    } else {
+
+      // PREENCHER INFORMAÇÕES
+
+      document.title = "Azury Scan / leitura online";
+
+      titleElement.textContent = work.title;
+      document.getElementById("breadcrumb-title").textContent = work.title;
+      document.getElementById("cover-title").textContent = work.title;
+      document.getElementById("work-type").textContent = work.type.toUpperCase();
+
+      document.getElementById("work-alternative").textContent =
+        work.alternative || "";
+
+      document.getElementById("work-rating").textContent = work.rating;
+      document.getElementById("work-synopsis").textContent = work.synopsis;
+
+      document.getElementById("info-type").textContent = work.type;
+      document.getElementById("info-author").textContent = work.author;
+      document.getElementById("info-artist").textContent = work.artist;
+      document.getElementById("info-status").textContent = work.status;
+      document.getElementById("info-chapters").textContent =
+        work.chapters + " capítulos";
+
+      document.getElementById("info-rating").textContent =
+        work.rating + " / 10";
+
+      document.getElementById("rating-big").textContent = work.rating;
+
+      document.getElementById("work-cover").style.background = work.color;
+
+      const statusElement = document.getElementById("work-status");
+      statusElement.textContent = work.status;
+
+      if (work.status === "Hiato") {
+        statusElement.classList.add("hiatus");
+      }
+
+      if (work.status === "Completo") {
+        statusElement.classList.add("complete");
+      }
+
+      // GÊNEROS
+
+      const genresContainer = document.getElementById("work-genres");
+
+      work.genres.forEach(genre => {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = genre;
+        genresContainer.appendChild(tag);
+      });
+
+      // CAPÍTULOS DE EXEMPLO
+
+      const chapterList = document.getElementById("chapter-list");
+
+      document.getElementById("chapter-count").textContent =
+        work.chapters + " capítulos";
+
+      const visibleChapters = Math.min(work.chapters, 10);
+
+      for (let i = visibleChapters; i >= 1; i--) {
+        const chapter = document.createElement("a");
+        chapter.className = "chapter-item";
+        chapter.href =
+          "leitor.html?obra=" + encodeURIComponent(slug) +
+          "&capitulo=" + i;
+
+        chapter.innerHTML = `
+          <span class="chapter-name">Capítulo ${i}</span>
+          <span class="chapter-arrow">›</span>
+        `;
+
+        chapterList.appendChild(chapter);
+      }
+
+      // FAVORITOS COMPARTILHADOS
+
+      const favoriteKey = "azury-scan-favorites";
+      const favoriteButton = document.getElementById("favorite-button");
+      const favoriteIcon = document.getElementById("favorite-icon");
+      const favoriteText = document.getElementById("favorite-text");
+
+      let favorites = [];
+
+      try {
+        favorites = JSON.parse(
+          localStorage.getItem(favoriteKey) || "[]"
+        );
+
+        if (!Array.isArray(favorites)) {
+          favorites = [];
+        }
+      } catch (error) {
+        favorites = [];
+      }
+
+      function updateFavoriteButton() {
+        const active = favorites.includes(work.title);
+
+        favoriteButton.classList.toggle("active", active);
+        favoriteIcon.textContent = active ? "♥" : "♡";
+        favoriteText.textContent = active ? "Favoritado" : "Favoritar";
+      }
+
+      favoriteButton.addEventListener("click", () => {
+        if (favorites.includes(work.title)) {
+          favorites = favorites.filter(item => item !== work.title);
+        } else {
+          favorites.push(work.title);
+        }
+
+        localStorage.setItem(
+          favoriteKey,
+          JSON.stringify(favorites)
+        );
+
+        updateFavoriteButton();
+      });
+
+      window.addEventListener("storage", event => {
+        if (event.key === favoriteKey) {
+          try {
+            favorites = JSON.parse(event.newValue || "[]");
+            if (!Array.isArray(favorites)) favorites = [];
+          } catch (error) {
+            favorites = [];
+          }
+
+          updateFavoriteButton();
+        }
+      });
+
+      updateFavoriteButton();
+
+      // BOTÃO LER AGORA
+
+      document.getElementById("read-button").addEventListener("click", () => {
+        window.location.href =
+          "leitor.html?obra=" + encodeURIComponent(slug) +
+          "&capitulo=1";
+      });
+    }
+
+    // PESQUISA DO CABEÇALHO
+
+    const headerSearch = document.getElementById("header-search");
+
+    headerSearch.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        const query = headerSearch.value.trim();
+
+        window.location.href =
+          "catalogo.html?busca=" + encodeURIComponent(query);
+      }
+    });
+  </script>
+
+</body>
+</html>
+
