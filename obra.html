@@ -35,9 +35,15 @@
       text-decoration: none;
     }
 
-    button, input {
+    button, input, textarea {
       font: inherit;
     }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* CABEÇALHO */
 
     header {
       width: 100%;
@@ -147,6 +153,8 @@
       font-size: 17px;
     }
 
+    /* CONTEÚDO */
+
     main {
       max-width: 1250px;
       margin: auto;
@@ -157,38 +165,46 @@
     .breadcrumb {
       color: var(--muted);
       font-size: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
 
     .breadcrumb a:hover {
       color: var(--blue);
     }
 
+    /* INFORMAÇÕES DA OBRA */
+
     .work-banner {
       display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 32px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 25px;
+      grid-template-columns: 250px 1fr;
+      gap: 35px;
+      align-items: start;
     }
 
     .work-cover {
       width: 100%;
       aspect-ratio: 3 / 4;
       border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
       background: linear-gradient(145deg, #19375d, #101722 75%);
       border: 1px solid var(--border);
       overflow: hidden;
+      position: relative;
     }
 
-    .work-cover span {
+    .work-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-placeholder {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
       font-size: 23px;
       font-weight: bold;
       line-height: 1.3;
@@ -196,10 +212,10 @@
     }
 
     .work-details {
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      min-width: 0;
+      align-items: flex-start;
     }
 
     .work-type {
@@ -208,42 +224,44 @@
       font-weight: bold;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .work-details h1 {
       font-size: 32px;
       line-height: 1.2;
-      margin-bottom: 15px;
+      margin-bottom: 8px;
     }
 
     .work-alternative {
       color: var(--muted);
       font-size: 13px;
-      margin-top: -7px;
       margin-bottom: 17px;
     }
 
-    .work-rating {
+    .work-information {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 17px;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+      width: 100%;
     }
 
-    .stars {
+    .detail-line {
+      font-size: 13px;
+      color: #c5ccd7;
+      line-height: 1.5;
+    }
+
+    .detail-line strong {
+      color: #fff;
+      font-weight: 600;
+      margin-right: 5px;
+    }
+
+    .detail-line .rating-stars {
       color: #f5c451;
-      letter-spacing: 2px;
-    }
-
-    .rating-number {
-      font-size: 15px;
-      font-weight: bold;
-    }
-
-    .rating-label {
-      color: var(--muted);
-      font-size: 12px;
+      letter-spacing: 1px;
     }
 
     .work-tags {
@@ -262,31 +280,28 @@
       font-size: 11px;
     }
 
-    .status {
-      display: inline-block;
-      width: fit-content;
-      padding: 6px 10px;
-      border-radius: 5px;
-      background: #193b2b;
-      color: #85d6a6;
-      font-size: 11px;
-      margin-bottom: 18px;
+    .synopsis-title {
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 8px;
     }
 
-    .status.hiatus {
-      background: #45351b;
-      color: #f0c779;
+    .synopsis {
+      color: #aeb8c7;
+      font-size: 13px;
+      line-height: 1.8;
     }
 
-    .status.complete {
-      background: #193b2b;
-      color: #85d6a6;
-    }
+    /* BOTÕES */
 
     .work-buttons {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      margin-top: 27px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
     }
 
     .primary-button,
@@ -296,7 +311,6 @@
       padding: 12px 19px;
       font-weight: bold;
       font-size: 13px;
-      cursor: pointer;
       transition: .2s;
       display: inline-flex;
       align-items: center;
@@ -314,7 +328,7 @@
     }
 
     .secondary-button {
-      background: #202938;
+      background: #151b25;
       color: white;
       border: 1px solid var(--border);
     }
@@ -328,57 +342,37 @@
       border-color: var(--blue);
     }
 
+    /* SEÇÕES */
+
     .content-section {
-      margin-top: 32px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 25px;
+      margin-top: 38px;
+      padding-top: 27px;
+      border-top: 1px solid var(--border);
     }
 
     .section-title {
-      font-size: 19px;
-      margin-bottom: 18px;
+      font-size: 20px;
+      margin-bottom: 20px;
     }
 
-    .synopsis {
-      color: #b9c2cf;
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .info-item {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .info-label {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .info-value {
-      color: #e7ebf2;
-      font-size: 13px;
-    }
+    /* CAPÍTULOS */
 
     .chapter-heading {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 15px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .chapter-heading .section-title {
       margin: 0;
+    }
+
+    .chapter-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .chapter-count {
@@ -386,10 +380,23 @@
       font-size: 12px;
     }
 
+    .sort-button {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: #dce4ef;
+      background: #10141c;
+      font-size: 12px;
+    }
+
+    .sort-button:hover {
+      border-color: var(--blue);
+    }
+
     .chapter-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .chapter-item {
@@ -397,16 +404,16 @@
       justify-content: space-between;
       align-items: center;
       gap: 15px;
-      padding: 15px;
+      padding: 15px 16px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #0b1018;
+      border-radius: 7px;
+      background: transparent;
       transition: .2s;
     }
 
     .chapter-item:hover {
       border-color: var(--blue);
-      background: #111b2a;
+      background: rgba(87,155,255,.05);
     }
 
     .chapter-name {
@@ -417,34 +424,198 @@
     .chapter-date {
       color: var(--muted);
       font-size: 11px;
+      white-space: nowrap;
     }
 
-    .chapter-arrow {
-      color: var(--blue);
-      font-size: 17px;
+    /* AVALIAÇÃO */
+
+    .rating-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 22px;
     }
 
-    .rating-box {
+    .rating-heading .section-title {
+      margin: 0;
+    }
+
+    .report-button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #aeb8c7;
+      padding: 8px 13px;
+      border-radius: 6px;
+      font-size: 12px;
+      transition: .2s;
+    }
+
+    .report-button:hover {
+      color: #ff7777;
+      border-color: #ff7777;
+    }
+
+    .rating-area {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .rating-score {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
     .rating-big {
-      font-size: 43px;
+      font-size: 38px;
       font-weight: bold;
-      color: #fff;
     }
 
-    .rating-description {
+    .rating-caption {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .user-rating {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 10px;
     }
 
-    .rating-description p {
+    .user-rating p {
+      font-size: 13px;
+      color: #c4ccd8;
+    }
+
+    .interactive-stars {
+      display: flex;
+      gap: 5px;
+    }
+
+    .star-button {
+      background: transparent;
+      border: none;
+      color: #46505f;
+      font-size: 27px;
+      padding: 0 2px;
+      transition: .15s;
+    }
+
+    .star-button:hover,
+    .star-button.selected {
+      color: #f5c451;
+    }
+
+    .rating-feedback {
       color: var(--muted);
+      font-size: 11px;
+      min-height: 14px;
+    }
+
+    /* COMENTÁRIOS */
+
+    .comments-intro {
+      color: #b5bfce;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: -8px;
+      margin-bottom: 20px;
+    }
+
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comment-input {
+      width: 100%;
+      min-height: 125px;
+      resize: vertical;
+      background: #0d1119;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px;
+      color: white;
+      outline: none;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .comment-input:focus {
+      border-color: var(--blue);
+    }
+
+    .comment-input::placeholder {
+      color: #707b8c;
+    }
+
+    .comment-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .character-count {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .send-comment {
+      background: var(--blue);
+      color: #07111f;
+      border: none;
+      border-radius: 6px;
+      padding: 11px 18px;
       font-size: 12px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .send-comment:hover {
+      background: #83b5ff;
+    }
+
+    .send-comment:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 28px;
+    }
+
+    .comment-card {
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .comment-card strong {
+      font-size: 13px;
+      color: #e8edf5;
+    }
+
+    .comment-card time {
+      color: var(--muted);
+      font-size: 10px;
+      margin-left: 9px;
+    }
+
+    .comment-card p {
+      color: #b9c2cf;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 9px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
 
     .empty-message {
@@ -536,6 +707,8 @@
       font-size: 11px;
     }
 
+    /* RESPONSIVIDADE */
+
     @media (max-width: 1050px) {
       header {
         gap: 18px;
@@ -585,22 +758,13 @@
         display: none;
       }
 
-      .search {
-        width: 145px;
-      }
-
       .work-banner {
-        grid-template-columns: 170px 1fr;
-        gap: 20px;
-        padding: 18px;
+        grid-template-columns: 190px 1fr;
+        gap: 22px;
       }
 
       .work-details h1 {
-        font-size: 25px;
-      }
-
-      .info-grid {
-        grid-template-columns: repeat(2, 1fr);
+        font-size: 26px;
       }
 
       .footer-main {
@@ -620,10 +784,11 @@
 
       .work-banner {
         grid-template-columns: 1fr;
+        gap: 22px;
       }
 
       .work-cover {
-        max-width: 210px;
+        max-width: 220px;
         margin: auto;
       }
 
@@ -631,13 +796,23 @@
         font-size: 26px;
       }
 
-      .content-section {
-        padding: 19px;
+      .work-buttons {
+        gap: 8px;
       }
 
-      .info-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 18px 12px;
+      .work-buttons button {
+        flex: 1 1 calc(50% - 8px);
+        padding: 12px 10px;
+      }
+
+      .chapter-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .chapter-controls {
+        width: 100%;
+        justify-content: space-between;
       }
 
       .chapter-item {
@@ -646,6 +821,10 @@
 
       .chapter-date {
         font-size: 10px;
+      }
+
+      .rating-area {
+        gap: 20px;
       }
     }
 
@@ -740,106 +919,199 @@
       <span id="breadcrumb-title">Obra</span>
     </div>
 
+    <!-- INFORMAÇÕES DA OBRA -->
+
     <section class="work-banner">
 
       <div class="work-cover" id="work-cover">
-        <span id="cover-title">Nome da obra</span>
+        <div class="cover-placeholder" id="cover-title">
+          Nome da obra
+        </div>
       </div>
 
       <div class="work-details">
+
         <span class="work-type" id="work-type">MANHWA</span>
 
         <h1 id="work-title">Nome da obra</h1>
 
         <p class="work-alternative" id="work-alternative"></p>
 
-        <div class="work-rating">
-          <span class="stars">★★★★★</span>
-          <span class="rating-number" id="work-rating">0.0</span>
-          <span class="rating-label">/ 10</span>
+        <div class="work-information">
+
+          <div class="detail-line">
+            <strong>Status:</strong>
+            <span id="work-status">Em andamento</span>
+          </div>
+
+          <div class="detail-line">
+            <strong>Autor:</strong>
+            <span id="work-author">Não informado</span>
+          </div>
+
+          <div class="detail-line">
+            <strong>Capítulos:</strong>
+            <span id="work-chapters">0</span>
+          </div>
+
+          <div class="detail-line">
+            <strong>Artista:</strong>
+            <span id="work-artist">Não informado</span>
+          </div>
+
+          <div class="detail-line">
+            <strong>Avaliação:</strong>
+            <span class="rating-stars">★★★★★</span>
+            <span id="work-rating">0.0</span>
+          </div>
+
         </div>
 
         <div class="work-tags" id="work-genres"></div>
 
-        <span class="status" id="work-status">Em andamento</span>
+        <h2 class="synopsis-title">Sinopse</h2>
 
-        <div class="work-buttons">
-          <button class="primary-button" id="read-button">
-            <span>▶</span> Ler agora
-          </button>
+        <p class="synopsis" id="work-synopsis">
+          A sinopse desta obra aparecerá aqui.
+        </p>
 
-          <button class="secondary-button" id="favorite-button">
-            <span id="favorite-icon">♡</span>
-            <span id="favorite-text">Favoritar</span>
-          </button>
-        </div>
       </div>
 
     </section>
 
-    <section class="content-section">
-      <h2 class="section-title">Sinopse</h2>
-      <p class="synopsis" id="work-synopsis">
-        A sinopse desta obra aparecerá aqui.
-      </p>
-    </section>
+    <!-- BOTÕES -->
 
-    <section class="content-section">
-      <h2 class="section-title">Informações</h2>
+    <div class="work-buttons">
 
-      <div class="info-grid">
-        <div class="info-item">
-          <span class="info-label">Tipo</span>
-          <span class="info-value" id="info-type">Manhwa</span>
-        </div>
+      <button class="primary-button" id="start-button">
+        ▶ Ler do início
+      </button>
 
-        <div class="info-item">
-          <span class="info-label">Autor</span>
-          <span class="info-value" id="info-author">Não informado</span>
-        </div>
+      <button class="primary-button" id="continue-button">
+        Continuar →
+      </button>
 
-        <div class="info-item">
-          <span class="info-label">Artista</span>
-          <span class="info-value" id="info-artist">Não informado</span>
-        </div>
+      <button class="secondary-button" id="favorite-button">
+        <span id="favorite-icon">♡</span>
+        <span id="favorite-text">Favoritar</span>
+      </button>
 
-        <div class="info-item">
-          <span class="info-label">Status</span>
-          <span class="info-value" id="info-status">Em andamento</span>
-        </div>
+      <button class="secondary-button" id="comments-button">
+        ♧ Comentários
+      </button>
 
-        <div class="info-item">
-          <span class="info-label">Capítulos</span>
-          <span class="info-value" id="info-chapters">0 capítulos</span>
-        </div>
+    </div>
 
-        <div class="info-item">
-          <span class="info-label">Avaliação</span>
-          <span class="info-value" id="info-rating">0.0 / 10</span>
-        </div>
-      </div>
-    </section>
+    <!-- CAPÍTULOS -->
 
     <section class="content-section" id="chapters-section">
+
       <div class="chapter-heading">
+
         <h2 class="section-title">Capítulos</h2>
-        <span class="chapter-count" id="chapter-count">0 capítulos</span>
+
+        <div class="chapter-controls">
+
+          <span class="chapter-count" id="chapter-count">
+            0 capítulos
+          </span>
+
+          <button class="sort-button" id="sort-button">
+            Mais novos primeiro ↓
+          </button>
+
+        </div>
+
       </div>
 
       <div class="chapter-list" id="chapter-list"></div>
+
     </section>
 
-    <section class="content-section">
-      <h2 class="section-title">Avaliação da obra</h2>
+    <!-- AVALIAÇÃO -->
 
-      <div class="rating-box">
-        <span class="rating-big" id="rating-big">0.0</span>
+    <section class="content-section" id="rating-section">
 
-        <div class="rating-description">
-          <span class="stars">★★★★★</span>
-          <p>Nota cadastrada para esta obra.</p>
-        </div>
+      <div class="rating-heading">
+
+        <h2 class="section-title">Avalie a obra</h2>
+
+        <button class="report-button" id="report-button">
+          ⚑ Denunciar
+        </button>
+
       </div>
+
+      <div class="rating-area">
+
+        <div class="rating-score">
+          <span class="rating-big" id="rating-big">0.0</span>
+          <span class="rating-caption">Avaliação cadastrada</span>
+        </div>
+
+        <div class="user-rating">
+
+          <p>Sua avaliação:</p>
+
+          <div class="interactive-stars" id="interactive-stars">
+            <button class="star-button" data-rating="1" aria-label="1 estrela">★</button>
+            <button class="star-button" data-rating="2" aria-label="2 estrelas">★</button>
+            <button class="star-button" data-rating="3" aria-label="3 estrelas">★</button>
+            <button class="star-button" data-rating="4" aria-label="4 estrelas">★</button>
+            <button class="star-button" data-rating="5" aria-label="5 estrelas">★</button>
+          </div>
+
+          <span class="rating-feedback" id="rating-feedback">
+            Clique nas estrelas para avaliar.
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- COMENTÁRIOS -->
+
+    <section class="content-section" id="comments-section">
+
+      <h2 class="section-title">Comentários</h2>
+
+      <p class="comments-intro">
+        Deixe sua opinião sobre esta obra! Evite colocar spoilers
+        para não estragar a experiência de outros leitores.
+      </p>
+
+      <form class="comment-form" id="comment-form">
+
+        <textarea
+          class="comment-input"
+          id="comment-input"
+          maxlength="2000"
+          placeholder="Escreva seu comentário, evite spoilers..."
+          required
+        ></textarea>
+
+        <div class="comment-bottom">
+
+          <span class="character-count" id="character-count">
+            0 / 2000 caracteres
+          </span>
+
+          <button type="submit" class="send-comment">
+            Enviar comentário
+          </button>
+
+        </div>
+
+      </form>
+
+      <div class="comments-list" id="comments-list">
+        <p class="empty-message">
+          Ainda não há comentários. Seja o primeiro a comentar!
+        </p>
+      </div>
+
     </section>
 
   </main>
@@ -871,10 +1143,11 @@
   </footer>
 
   <script>
+
     // OBRAS DE EXEMPLO
-    // Depois vamos substituir estas informações pelas obras reais.
 
     const works = {
+
       "obra-de-exemplo-01": {
         title: "Obra de exemplo 01",
         alternative: "",
@@ -886,7 +1159,9 @@
         rating: "9.2",
         genres: ["Fantasia"],
         synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
-        color: "linear-gradient(145deg, #19375d, #101722 75%)"
+        color: "linear-gradient(145deg, #19375d, #101722 75%)",
+        cover: "",
+        chapterDates: {}
       },
 
       "obra-de-exemplo-02": {
@@ -900,7 +1175,9 @@
         rating: "9.7",
         genres: ["Romance"],
         synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
-        color: "linear-gradient(145deg, #49345c, #15111f 75%)"
+        color: "linear-gradient(145deg, #49345c, #15111f 75%)",
+        cover: "",
+        chapterDates: {}
       },
 
       "obra-de-exemplo-03": {
@@ -914,7 +1191,9 @@
         rating: "8.8",
         genres: ["Aventura"],
         synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
-        color: "linear-gradient(145deg, #35534c, #101b19 75%)"
+        color: "linear-gradient(145deg, #35534c, #101b19 75%)",
+        cover: "",
+        chapterDates: {}
       },
 
       "obra-de-exemplo-04": {
@@ -928,7 +1207,9 @@
         rating: "9.5",
         genres: ["Yaoi"],
         synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
-        color: "linear-gradient(145deg, #674044, #211318 75%)"
+        color: "linear-gradient(145deg, #674044, #211318 75%)",
+        cover: "",
+        chapterDates: {}
       },
 
       "obra-de-exemplo-05": {
@@ -942,7 +1223,9 @@
         rating: "9.0",
         genres: ["Mistério"],
         synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
-        color: "linear-gradient(145deg, #5b512e, #211e13 75%)"
+        color: "linear-gradient(145deg, #5b512e, #211e13 75%)",
+        cover: "",
+        chapterDates: {}
       },
 
       "obra-de-exemplo-06": {
@@ -956,21 +1239,23 @@
         rating: "8.5",
         genres: ["Isekai"],
         synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
-        color: "linear-gradient(145deg, #304a70, #101722 75%)"
+        color: "linear-gradient(145deg, #304a70, #101722 75%)",
+        cover: "",
+        chapterDates: {}
       }
+
     };
 
-    // IDENTIFICAR A OBRA PELA URL
+    // IDENTIFICAR A OBRA
 
     const params = new URLSearchParams(window.location.search);
     const slug = params.get("obra") || "obra-de-exemplo-01";
     const work = works[slug];
 
-    const titleElement = document.getElementById("work-title");
-
     if (!work) {
+
       document.querySelector("main").innerHTML = `
-        <section class="content-section">
+        <section>
           <h1 class="section-title">Obra não encontrada</h1>
           <p class="synopsis">
             Não encontramos essa obra. Volte ao catálogo e tente novamente.
@@ -981,46 +1266,41 @@
           </a>
         </section>
       `;
+
     } else {
 
       // PREENCHER INFORMAÇÕES
 
       document.title = "Azury Scan / leitura online";
 
-      titleElement.textContent = work.title;
+      document.getElementById("work-title").textContent = work.title;
       document.getElementById("breadcrumb-title").textContent = work.title;
-      document.getElementById("cover-title").textContent = work.title;
       document.getElementById("work-type").textContent = work.type.toUpperCase();
 
       document.getElementById("work-alternative").textContent =
         work.alternative || "";
 
+      document.getElementById("work-status").textContent = work.status;
+      document.getElementById("work-author").textContent = work.author;
+      document.getElementById("work-artist").textContent = work.artist;
+      document.getElementById("work-chapters").textContent = work.chapters;
+
       document.getElementById("work-rating").textContent = work.rating;
       document.getElementById("work-synopsis").textContent = work.synopsis;
-
-      document.getElementById("info-type").textContent = work.type;
-      document.getElementById("info-author").textContent = work.author;
-      document.getElementById("info-artist").textContent = work.artist;
-      document.getElementById("info-status").textContent = work.status;
-      document.getElementById("info-chapters").textContent =
-        work.chapters + " capítulos";
-
-      document.getElementById("info-rating").textContent =
-        work.rating + " / 10";
-
       document.getElementById("rating-big").textContent = work.rating;
 
-      document.getElementById("work-cover").style.background = work.color;
+      // CAPA DA OBRA
 
-      const statusElement = document.getElementById("work-status");
-      statusElement.textContent = work.status;
+      const cover = document.getElementById("work-cover");
 
-      if (work.status === "Hiato") {
-        statusElement.classList.add("hiatus");
-      }
-
-      if (work.status === "Completo") {
-        statusElement.classList.add("complete");
+      if (work.cover) {
+        const image = document.createElement("img");
+        image.src = work.cover;
+        image.alt = "Capa de " + work.title;
+        cover.replaceChildren(image);
+      } else {
+        cover.style.background = work.color;
+        document.getElementById("cover-title").textContent = work.title;
       }
 
       // GÊNEROS
@@ -1034,29 +1314,71 @@
         genresContainer.appendChild(tag);
       });
 
-      // CAPÍTULOS DE EXEMPLO
+      // CAPÍTULOS E ORDENAÇÃO
 
       const chapterList = document.getElementById("chapter-list");
+      const sortButton = document.getElementById("sort-button");
+
+      let newestFirst = true;
 
       document.getElementById("chapter-count").textContent =
         work.chapters + " capítulos";
 
-      const visibleChapters = Math.min(work.chapters, 10);
+      function renderChapters() {
 
-      for (let i = visibleChapters; i >= 1; i--) {
-        const chapter = document.createElement("a");
-        chapter.className = "chapter-item";
-        chapter.href =
-          "leitor.html?obra=" + encodeURIComponent(slug) +
-          "&capitulo=" + i;
+        chapterList.innerHTML = "";
 
-        chapter.innerHTML = `
-          <span class="chapter-name">Capítulo ${i}</span>
-          <span class="chapter-arrow">›</span>
-        `;
+        const visibleChapters = Math.min(work.chapters, 10);
+        const chapters = [];
 
-        chapterList.appendChild(chapter);
+        for (let i = 1; i <= visibleChapters; i++) {
+          chapters.push(i);
+        }
+
+        if (newestFirst) {
+          chapters.reverse();
+        }
+
+        chapters.forEach(number => {
+
+          const chapter = document.createElement("a");
+          chapter.className = "chapter-item";
+
+          chapter.href =
+            "leitor.html?obra=" + encodeURIComponent(slug) +
+            "&capitulo=" + number;
+
+          const name = document.createElement("span");
+          name.className = "chapter-name";
+          name.textContent = "Capítulo " + number;
+
+          const date = document.createElement("span");
+          date.className = "chapter-date";
+          date.textContent =
+            work.chapterDates[number] || "Data não informada";
+
+          chapter.appendChild(name);
+          chapter.appendChild(date);
+
+          chapterList.appendChild(chapter);
+
+        });
+
       }
+
+      sortButton.addEventListener("click", () => {
+
+        newestFirst = !newestFirst;
+
+        sortButton.textContent = newestFirst
+          ? "Mais novos primeiro ↓"
+          : "Mais antigos primeiro ↑";
+
+        renderChapters();
+
+      });
+
+      renderChapters();
 
       // FAVORITOS COMPARTILHADOS
 
@@ -1075,19 +1397,23 @@
         if (!Array.isArray(favorites)) {
           favorites = [];
         }
+
       } catch (error) {
         favorites = [];
       }
 
       function updateFavoriteButton() {
+
         const active = favorites.includes(work.title);
 
         favoriteButton.classList.toggle("active", active);
         favoriteIcon.textContent = active ? "♥" : "♡";
         favoriteText.textContent = active ? "Favoritado" : "Favoritar";
+
       }
 
       favoriteButton.addEventListener("click", () => {
+
         if (favorites.includes(work.title)) {
           favorites = favorites.filter(item => item !== work.title);
         } else {
@@ -1100,30 +1426,217 @@
         );
 
         updateFavoriteButton();
+
       });
 
       window.addEventListener("storage", event => {
+
         if (event.key === favoriteKey) {
+
           try {
             favorites = JSON.parse(event.newValue || "[]");
-            if (!Array.isArray(favorites)) favorites = [];
+
+            if (!Array.isArray(favorites)) {
+              favorites = [];
+            }
+
           } catch (error) {
             favorites = [];
           }
 
           updateFavoriteButton();
+
         }
+
       });
 
       updateFavoriteButton();
 
-      // BOTÃO LER AGORA
+      // BOTÕES DE LEITURA
 
-      document.getElementById("read-button").addEventListener("click", () => {
+      document.getElementById("start-button").addEventListener("click", () => {
+
         window.location.href =
           "leitor.html?obra=" + encodeURIComponent(slug) +
           "&capitulo=1";
+
       });
+
+      document.getElementById("continue-button").addEventListener("click", () => {
+
+        window.location.href =
+          "leitor.html?obra=" + encodeURIComponent(slug) +
+          "&capitulo=" + work.chapters;
+
+      });
+
+      // IR PARA OS COMENTÁRIOS
+
+      document.getElementById("comments-button").addEventListener("click", () => {
+
+        document.getElementById("comments-section").scrollIntoView({
+          behavior: "smooth"
+        });
+
+        document.getElementById("comment-input").focus();
+
+      });
+
+      // AVALIAÇÃO COM ESTRELAS
+
+      const ratingKey = "azury-scan-rating-" + slug;
+      const starButtons = document.querySelectorAll(".star-button");
+      const ratingFeedback = document.getElementById("rating-feedback");
+
+      let userRating = Number(localStorage.getItem(ratingKey)) || 0;
+
+      function updateStars() {
+
+        starButtons.forEach(button => {
+
+          const value = Number(button.dataset.rating);
+
+          button.classList.toggle("selected", value <= userRating);
+
+        });
+
+        ratingFeedback.textContent = userRating
+          ? "Você avaliou esta obra com " + userRating + " de 5 estrelas."
+          : "Clique nas estrelas para avaliar.";
+
+      }
+
+      starButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+          userRating = Number(button.dataset.rating);
+
+          localStorage.setItem(ratingKey, userRating);
+
+          updateStars();
+
+        });
+
+      });
+
+      updateStars();
+
+      // DENÚNCIA
+
+      document.getElementById("report-button").addEventListener("click", () => {
+
+        alert("O sistema de denúncias ainda está sendo preparado pela Azury Scan.");
+
+      });
+
+      // COMENTÁRIOS
+
+      const commentKey = "azury-scan-comments-" + slug;
+      const commentInput = document.getElementById("comment-input");
+      const characterCount = document.getElementById("character-count");
+      const commentForm = document.getElementById("comment-form");
+      const commentsList = document.getElementById("comments-list");
+
+      let comments = [];
+
+      try {
+
+        comments = JSON.parse(localStorage.getItem(commentKey) || "[]");
+
+        if (!Array.isArray(comments)) {
+          comments = [];
+        }
+
+      } catch (error) {
+        comments = [];
+      }
+
+      commentInput.addEventListener("input", () => {
+
+        characterCount.textContent =
+          commentInput.value.length + " / 2000 caracteres";
+
+      });
+
+      function renderComments() {
+
+        commentsList.innerHTML = "";
+
+        if (comments.length === 0) {
+
+          const empty = document.createElement("p");
+          empty.className = "empty-message";
+          empty.textContent =
+            "Ainda não há comentários. Seja o primeiro a comentar!";
+
+          commentsList.appendChild(empty);
+          return;
+
+        }
+
+        comments.slice().reverse().forEach(comment => {
+
+          const card = document.createElement("div");
+          card.className = "comment-card";
+
+          const author = document.createElement("strong");
+          author.textContent = comment.author || "Visitante";
+
+          const date = document.createElement("time");
+          date.textContent = comment.date || "";
+
+          const text = document.createElement("p");
+          text.textContent = comment.text;
+
+          card.appendChild(author);
+          card.appendChild(date);
+          card.appendChild(text);
+
+          commentsList.appendChild(card);
+
+        });
+
+      }
+
+      commentForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const text = commentInput.value.trim();
+
+        if (!text) {
+          alert("Escreva um comentário antes de enviar.");
+          return;
+        }
+
+        if (text.length > 2000) {
+          alert("Seu comentário ultrapassou o limite de 2.000 caracteres.");
+          return;
+        }
+
+        const newComment = {
+          author: "Visitante",
+          text: text,
+          date: new Date().toLocaleDateString("pt-BR")
+        };
+
+        comments.push(newComment);
+
+        localStorage.setItem(
+          commentKey,
+          JSON.stringify(comments)
+        );
+
+        commentInput.value = "";
+        characterCount.textContent = "0 / 2000 caracteres";
+
+        renderComments();
+
+      });
+
+      renderComments();
+
     }
 
     // PESQUISA DO CABEÇALHO
@@ -1131,15 +1644,19 @@
     const headerSearch = document.getElementById("header-search");
 
     headerSearch.addEventListener("keydown", event => {
+
       if (event.key === "Enter") {
+
         const query = headerSearch.value.trim();
 
         window.location.href =
           "catalogo.html?busca=" + encodeURIComponent(query);
+
       }
+
     });
+
   </script>
 
 </body>
 </html>
-
