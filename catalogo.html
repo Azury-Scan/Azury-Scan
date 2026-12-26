@@ -13,19 +13,19 @@
     }
 
     :root {
-      --bg: #080b10;
-      --surface: #101722;
-      --surface2: #151e2b;
-      --blue: #3989e8;
-      --text: #f4f6fa;
-      --muted: #8793a3;
-      --border: #202c3b;
+      --bg: #080a0e;
+      --surface: #10141c;
+      --surface2: #171d28;
+      --blue: #579bff;
+      --text: #f2f4f8;
+      --muted: #8993a3;
+      --border: rgba(255,255,255,.08);
     }
 
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       min-height: 100vh;
     }
 
@@ -38,17 +38,16 @@
       font: inherit;
     }
 
-    /* CABEÇALHO */
+    /* CABEÇALHO IGUAL À PÁGINA INICIAL */
 
     header {
       width: 100%;
-      min-height: 76px;
-      padding: 15px 5%;
+      min-height: 78px;
+      padding: 0 5%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-      background: #0b1018;
+      gap: 30px;
+      background: #0b0e14;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -59,53 +58,100 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 21px;
-      font-weight: bold;
-      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .brand-symbol {
-      width: 36px;
-      height: 36px;
+    .logo {
+      width: 39px;
+      height: 39px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #3989e8, #174477);
+      background: linear-gradient(145deg, #19375d, #579bff);
       display: grid;
       place-items: center;
+      color: white;
+      font-size: 21px;
+      box-shadow: 0 0 18px rgba(87,155,255,.18);
+    }
+
+    .brand-name {
       font-size: 19px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      color: #fff;
+      white-space: nowrap;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 19px;
-      color: #c0cad7;
-      font-size: 13px;
+      gap: 23px;
+      flex: 1;
     }
 
-    nav a:hover, footer a:hover {
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #aab2c0;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: .2s;
+    }
+
+    nav a:hover,
+    nav a.active {
       color: var(--blue);
+    }
+
+    nav svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 15px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .search {
+      width: 190px;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: white;
+      outline: none;
+      font-size: 12px;
+    }
+
+    .search:focus {
+      border-color: var(--blue);
     }
 
     .profile {
-      width: 34px;
-      height: 34px;
+      width: 35px;
+      height: 35px;
       border-radius: 50%;
-      background: var(--surface2);
       display: grid;
       place-items: center;
+      background: var(--surface2);
       border: 1px solid var(--border);
+      color: #b8c5d8;
+      font-size: 17px;
     }
 
     /* CONTEÚDO */
 
     main {
-      max-width: 1350px;
+      max-width: 1450px;
       margin: auto;
       padding: 55px 5% 80px;
       min-height: 65vh;
@@ -159,7 +205,7 @@
 
     .search-row button {
       background: var(--blue);
-      color: white;
+      color: #07111f;
       border: none;
       border-radius: 7px;
       padding: 0 23px;
@@ -168,7 +214,7 @@
     }
 
     .search-row button:hover {
-      background: #2875ce;
+      background: #83b5ff;
     }
 
     .filter-options {
@@ -328,9 +374,9 @@
     /* RODAPÉ */
 
     footer {
-      background: #0b1018;
+      background: #0b0e14;
       border-top: 1px solid var(--border);
-      padding: 38px 5% 20px;
+      padding: 35px 5% 20px;
     }
 
     .footer-content {
@@ -354,16 +400,22 @@
     }
 
     .footer-navigation h3 {
-      font-size: 12px;
-      letter-spacing: 1px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
       margin-bottom: 14px;
     }
 
     .footer-links {
       display: flex;
-      gap: 20px;
-      color: var(--muted);
-      font-size: 12px;
+      gap: 13px;
+      color: #b8c0cc;
+      font-size: 13px;
+    }
+
+    .footer-links a:hover,
+    footer a:hover {
+      color: var(--blue);
     }
 
     .footer-bottom {
@@ -379,34 +431,63 @@
       font-size: 11px;
     }
 
-    /* RESPONSIVO */
+    /* RESPONSIVIDADE */
 
-    @media (max-width: 1000px) {
+    @media (max-width: 1050px) {
+      header {
+        gap: 18px;
+        padding: 0 3%;
+      }
+
+      nav {
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .search {
+        width: 145px;
+      }
+
       .works-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
-
-      header {
-        flex-wrap: wrap;
-      }
     }
 
-    @media (max-width: 650px) {
+    @media (max-width: 780px) {
       header {
-        padding: 13px 5%;
+        min-height: auto;
+        padding: 15px 5%;
+        flex-wrap: wrap;
         gap: 15px;
+      }
+
+      .brand {
+        margin-right: auto;
+      }
+
+      .header-right {
+        margin-left: 0;
       }
 
       nav {
         order: 3;
         width: 100%;
-        justify-content: space-between;
-        gap: 8px;
-        font-size: 11px;
+        flex: 1 1 100%;
+        overflow-x: auto;
+        padding: 5px 0;
+        gap: 21px;
+        scrollbar-width: none;
       }
 
-      .brand {
-        font-size: 18px;
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .search {
+        width: 145px;
       }
 
       .filter-options {
@@ -428,6 +509,17 @@
 
       .footer-content {
         flex-direction: column;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .brand-name {
+        font-size: 17px;
+      }
+
+      .search {
+        width: 115px;
       }
 
       .footer-links {
@@ -440,21 +532,58 @@
 <body>
 
   <header>
-    <a class="brand" href="index.html">
-      <span class="brand-symbol">✦</span>
-      <span>Azury Scan</span>
+    <a href="index.html" class="brand">
+      <div class="logo">✦</div>
+      <div class="brand-name">Azury <span>Scan</span></div>
     </a>
 
     <nav>
-      <a href="index.html">⌂ Início</a>
-      <a href="catalogo.html">▦ Explorar</a>
-      <a href="index.html#favoritos">♡ Favoritos</a>
-      <a href="index.html#historico">◷ Histórico</a>
-      <a href="index.html#apoie">♡ Apoie</a>
+      <a href="index.html">
+        <svg viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7"></path>
+          <path d="M5 9v12h14V9"></path>
+          <path d="M9 21v-7h6v7"></path>
+        </svg>
+        Início
+      </a>
+
+      <a href="catalogo.html" class="active">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-4-4"></path>
+        </svg>
+        Explorar
+      </a>
+
+      <a href="index.html#favoritos">
+        <svg viewBox="0 0 24 24">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+        </svg>
+        Favoritos
+      </a>
+
+      <a href="index.html#historico">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+          <path d="M3 4v5h5"></path>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+        Histórico
+      </a>
+
+      <a href="index.html#apoie">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.5-8 11-8 11Z"></path>
+          <path d="M12 8v7"></path>
+          <path d="M8.5 11.5h7"></path>
+        </svg>
+        Apoie
+      </a>
     </nav>
 
     <div class="header-right">
-      <a class="profile" href="index.html#conta">♙</a>
+      <input class="search" type="search" placeholder="Buscar...">
+      <a href="index.html#conta" class="profile" aria-label="Minha conta">♙</a>
     </div>
   </header>
 
@@ -538,8 +667,6 @@
 
       <div class="works-grid" id="works-grid">
 
-        <!-- OBRAS DE EXEMPLO: substituiremos pelos títulos reais -->
-
         <article class="work-card"
           data-title="Obra de exemplo 01"
           data-genre="Fantasia"
@@ -549,8 +676,9 @@
           data-views="100"
           data-trending="5"
           data-rating="9.2">
-          <div class="cover"><span>Obra de exemplo 01</span></div>
-          <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+          <div class="cover"><span>Obra de exemplo 01</span>
+            <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+          </div>
           <div class="work-info">
             <h3>Obra de exemplo 01</h3>
             <p>35 capítulos</p>
@@ -568,8 +696,9 @@
           data-views="250"
           data-trending="8"
           data-rating="9.7">
-          <div class="cover"><span>Obra de exemplo 02</span></div>
-          <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+          <div class="cover"><span>Obra de exemplo 02</span>
+            <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+          </div>
           <div class="work-info">
             <h3>Obra de exemplo 02</h3>
             <p>80 capítulos</p>
@@ -587,8 +716,9 @@
           data-views="180"
           data-trending="9"
           data-rating="8.8">
-          <div class="cover"><span>Obra de exemplo 03</span></div>
-          <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+          <div class="cover"><span>Obra de exemplo 03</span>
+            <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+          </div>
           <div class="work-info">
             <h3>Obra de exemplo 03</h3>
             <p>42 capítulos</p>
@@ -606,8 +736,9 @@
           data-views="300"
           data-trending="10"
           data-rating="9.5">
-          <div class="cover"><span>Obra de exemplo 04</span></div>
-          <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+          <div class="cover"><span>Obra de exemplo 04</span>
+            <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+          </div>
           <div class="work-info">
             <h3>Obra de exemplo 04</h3>
             <p>26 capítulos</p>
@@ -625,8 +756,9 @@
           data-views="150"
           data-trending="6"
           data-rating="9.0">
-          <div class="cover"><span>Obra de exemplo 05</span></div>
-          <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+          <div class="cover"><span>Obra de exemplo 05</span>
+            <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+          </div>
           <div class="work-info">
             <h3>Obra de exemplo 05</h3>
             <p>60 capítulos</p>
@@ -644,8 +776,9 @@
           data-views="90"
           data-trending="4"
           data-rating="8.5">
-          <div class="cover"><span>Obra de exemplo 06</span></div>
-          <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+          <div class="cover"><span>Obra de exemplo 06</span>
+            <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+          </div>
           <div class="work-info">
             <h3>Obra de exemplo 06</h3>
             <p>18 capítulos</p>
