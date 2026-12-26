@@ -422,6 +422,25 @@
       line-height: 1.6;
     }
 
+    /* GÊNERO, CAPÍTULOS E NOTA */
+
+    .work-info .work-details {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .work-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .work-status {
       display: inline-flex;
       align-items: center;
@@ -992,14 +1011,24 @@
       const heading = document.createElement("h3");
       heading.textContent = title;
 
-      const details = document.createElement("p");
+      const details = document.createElement("div");
+      details.className = "work-details";
+
+      const detailsText = document.createElement("p");
 
       const genreText = genres.length
         ? genres.join(" · ")
         : (work.type || "Obra");
 
-      details.textContent =
+      detailsText.textContent =
         `${genreText} · ${chapterCount} capítulos`;
+
+      const ratingElement = document.createElement("span");
+      ratingElement.className = "work-rating";
+      ratingElement.textContent = `⭐ ${rating.toFixed(1)}`;
+
+      details.appendChild(detailsText);
+      details.appendChild(ratingElement);
 
       const statusElement = document.createElement("span");
       statusElement.className = "work-status";
