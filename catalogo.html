@@ -257,21 +257,25 @@
       color: var(--muted);
     }
 
+    /* GRADE DAS OBRAS */
+
     .works-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, 155px);
       gap: 24px 17px;
     }
 
     .work-card {
+      width: 155px;
       min-width: 0;
       position: relative;
     }
 
     .cover {
       width: 100%;
-      aspect-ratio: 3 / 4;
-      border-radius: 8px;
+      height: 215px;
+      aspect-ratio: auto;
+      border-radius: 9px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -281,6 +285,12 @@
       background: linear-gradient(145deg, #183b60, #101722 70%);
       border: 1px solid var(--border);
       position: relative;
+      transition: .25s;
+    }
+
+    .cover:hover {
+      transform: translateY(-5px);
+      border-color: rgba(87,155,255,.5);
     }
 
     .cover span {
@@ -398,7 +408,7 @@
       grid-column: 1 / -1;
     }
 
-    /* RODAPÉ IGUAL AO FAVORITOS */
+    /* RODAPÉ */
 
     footer {
       background: #0b0e14;
@@ -499,10 +509,6 @@
       .search {
         width: 145px;
       }
-
-      .works-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
     }
 
     @media (max-width: 780px) {
@@ -544,8 +550,16 @@
       }
 
       .works-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fill, 135px);
         gap: 22px 13px;
+      }
+
+      .work-card {
+        width: 135px;
+      }
+
+      .cover {
+        height: 190px;
       }
 
       main {
