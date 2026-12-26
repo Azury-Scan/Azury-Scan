@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Favoritos | Azury Scan</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     * {
@@ -144,6 +145,22 @@
       border: 1px solid var(--border);
       color: #b8c5d8;
       font-size: 17px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .profile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-placeholder {
+      width: 21px;
+      height: 21px;
+      display: block;
+      fill: currentColor;
       flex-shrink: 0;
     }
 
@@ -612,7 +629,12 @@
         placeholder="Buscar..."
         aria-label="Buscar obras no catálogo"
       >
-      <a href="conta.html" class="profile" aria-label="Minha conta">♙</a>
+      <a href="conta.html" class="profile" id="header-profile" aria-label="Minha conta">
+        <svg class="profile-placeholder" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="7.5" r="4.2" fill="currentColor"></circle>
+          <path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z" fill="currentColor"></path>
+        </svg>
+      </a>
     </div>
   </header>
 
@@ -803,6 +825,78 @@
     });
 
     renderFavorites();
+
+    // FOTO DE PERFIL DO USUÁRIO
+
+    const PROFILE_SUPABASE_URL = "https://zcynhhpcztmjaszejqbn.supabase.co";
+    const PROFILE_SUPABASE_KEY = "sb_publishable_rQqi4U3L4XZG068RTzIqUw_tcZFaC4a";
+
+    const profileSupabase = window.supabase.createClient(
+      PROFILE_SUPABASE_URL,
+      PROFILE_SUPABASE_KEY,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          flowType: "pkce",
+          storage: window.localStorage
+        }
+      }
+    );
+
+    const headerProfile = document.getElementById("header-profile");
+
+    function setDefaultHeaderProfile() {
+      if (!headerProfile) return;
+
+      headerProfile.innerHTML = `
+        <svg class="profile-placeholder" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="7.5" r="4.2" fill="currentColor"></circle>
+          <path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z" fill="currentColor"></path>
+        </svg>
+      `;
+    }
+
+    function updateHeaderProfile(user) {
+      if (!headerProfile) return;
+
+      const avatarUrl = user?.user_metadata?.avatar_url;
+
+      if (!avatarUrl) {
+        setDefaultHeaderProfile();
+        return;
+      }
+
+      const image = document.createElement("img");
+      image.src = avatarUrl;
+      image.alt = "Minha conta";
+      image.onerror = setDefaultHeaderProfile;
+
+      headerProfile.replaceChildren(image);
+    }
+
+    async function loadHeaderProfile() {
+      if (!window.supabase) {
+        setDefaultHeaderProfile();
+        return;
+      }
+
+      const { data, error } = await profileSupabase.auth.getSession();
+
+      if (error) {
+        setDefaultHeaderProfile();
+        return;
+      }
+
+      updateHeaderProfile(data.session?.user || null);
+
+      profileSupabase.auth.onAuthStateChange((_event, session) => {
+        updateHeaderProfile(session?.user || null);
+      });
+    }
+
+    loadHeaderProfile();
   </script>
 
 </body>
