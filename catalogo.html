@@ -275,6 +275,10 @@
       cursor: pointer;
     }
 
+    .filter-group select option:disabled {
+      color: #687386;
+    }
+
     /* TÍTULO E QUANTIDADE DE OBRAS */
 
     .catalog-top {
@@ -345,24 +349,13 @@
       text-shadow: 0 2px 8px #000;
     }
 
-    .work-card:nth-child(2) .cover {
-      background: linear-gradient(145deg, #49345c, #15111f 75%);
-    }
-
-    .work-card:nth-child(3) .cover {
-      background: linear-gradient(145deg, #35534c, #101b19 75%);
-    }
-
-    .work-card:nth-child(4) .cover {
-      background: linear-gradient(145deg, #674044, #211318 75%);
-    }
-
-    .work-card:nth-child(5) .cover {
-      background: linear-gradient(145deg, #5b512e, #211e13 75%);
-    }
-
-    .work-card:nth-child(6) .cover {
-      background: linear-gradient(145deg, #304a70, #101722 75%);
+    .cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     /* CORAÇÃO DOS FAVORITOS */
@@ -465,6 +458,7 @@
       color: var(--muted);
       padding: 60px 10px;
       grid-column: 1 / -1;
+      line-height: 1.7;
     }
 
     /* RODAPÉ */
@@ -801,9 +795,9 @@
           <label for="sort">Ordenar por</label>
           <select id="sort">
             <option value="new">Novas obras</option>
-            <option value="chapters">Últimos capítulos</option>
-            <option value="views">Mais lidas</option>
-            <option value="trending">Em alta</option>
+            <option value="chapters">Mais capítulos</option>
+            <option value="views" disabled>Mais lidas (em breve)</option>
+            <option value="trending" disabled>Em alta (em breve)</option>
             <option value="rating">Melhor nota</option>
             <option value="az">A a Z</option>
           </select>
@@ -826,160 +820,14 @@
       <div class="catalog-top">
         <div class="catalog-title">
           <h2>Todas as obras</h2>
-          <span id="result-count"></span>
+          <span id="result-count">Carregando...</span>
         </div>
       </div>
 
       <div class="works-grid" id="works-grid">
-
-        <article class="work-card"
-          data-slug="obra-de-exemplo-01"
-          data-title="Obra de exemplo 01"
-          data-genre="Fantasia"
-          data-status="Em andamento"
-          data-chapters="35"
-          data-views="100"
-          data-trending="5"
-          data-rating="9.2">
-          <div class="cover">
-            <span>Obra de exemplo 01</span>
-            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
-              </svg>
-            </button>
-          </div>
-          <div class="work-info">
-            <h3>Obra de exemplo 01</h3>
-            <p>Fantasia · 35 capítulos</p>
-            <span class="work-status">Em andamento</span>
-          </div>
-        </article>
-
-        <article class="work-card"
-          data-slug="obra-de-exemplo-02"
-          data-title="Obra de exemplo 02"
-          data-genre="Romance"
-          data-status="Completo"
-          data-chapters="80"
-          data-views="250"
-          data-trending="8"
-          data-rating="9.7">
-          <div class="cover">
-            <span>Obra de exemplo 02</span>
-            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
-              </svg>
-            </button>
-          </div>
-          <div class="work-info">
-            <h3>Obra de exemplo 02</h3>
-            <p>Romance · 80 capítulos</p>
-            <span class="work-status complete">Completo</span>
-          </div>
-        </article>
-
-        <article class="work-card"
-          data-slug="obra-de-exemplo-03"
-          data-title="Obra de exemplo 03"
-          data-genre="Aventura"
-          data-status="Hiato"
-          data-chapters="42"
-          data-views="180"
-          data-trending="9"
-          data-rating="8.8">
-          <div class="cover">
-            <span>Obra de exemplo 03</span>
-            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
-              </svg>
-            </button>
-          </div>
-          <div class="work-info">
-            <h3>Obra de exemplo 03</h3>
-            <p>Aventura · 42 capítulos</p>
-            <span class="work-status hiatus">Hiato</span>
-          </div>
-        </article>
-
-        <article class="work-card"
-          data-slug="obra-de-exemplo-04"
-          data-title="Obra de exemplo 04"
-          data-genre="Yaoi"
-          data-status="Em andamento"
-          data-chapters="26"
-          data-views="300"
-          data-trending="10"
-          data-rating="9.5">
-          <div class="cover">
-            <span>Obra de exemplo 04</span>
-            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
-              </svg>
-            </button>
-          </div>
-          <div class="work-info">
-            <h3>Obra de exemplo 04</h3>
-            <p>Yaoi · 26 capítulos</p>
-            <span class="work-status">Em andamento</span>
-          </div>
-        </article>
-
-        <article class="work-card"
-          data-slug="obra-de-exemplo-05"
-          data-title="Obra de exemplo 05"
-          data-genre="Mistério"
-          data-status="Completo"
-          data-chapters="60"
-          data-views="150"
-          data-trending="6"
-          data-rating="9.0">
-          <div class="cover">
-            <span>Obra de exemplo 05</span>
-            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
-              </svg>
-            </button>
-          </div>
-          <div class="work-info">
-            <h3>Obra de exemplo 05</h3>
-            <p>Mistério · 60 capítulos</p>
-            <span class="work-status complete">Completo</span>
-          </div>
-        </article>
-
-        <article class="work-card"
-          data-slug="obra-de-exemplo-06"
-          data-title="Obra de exemplo 06"
-          data-genre="Isekai"
-          data-status="Em andamento"
-          data-chapters="18"
-          data-views="90"
-          data-trending="4"
-          data-rating="8.5">
-          <div class="cover">
-            <span>Obra de exemplo 06</span>
-            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
-              </svg>
-            </button>
-          </div>
-          <div class="work-info">
-            <h3>Obra de exemplo 06</h3>
-            <p>Isekai · 18 capítulos</p>
-            <span class="work-status">Em andamento</span>
-          </div>
-        </article>
-
-        <p class="empty-message" id="empty-message">
-          Nenhuma obra encontrada. Tente mudar sua busca ou seus filtros.
+        <p class="empty-message" id="empty-message" style="display:block;">
+          Carregando obras...
         </p>
-
       </div>
     </section>
 
@@ -1012,6 +860,27 @@
   </footer>
 
   <script>
+    // CONEXÃO COM O SUPABASE
+
+    const SUPABASE_URL = "https://zcynhhpcztmjaszejqbn.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_rQqi4U3L4XZG068RTzIqUw_tcZFaC4a";
+
+    const catalogSupabase = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          flowType: "pkce",
+          storage: window.localStorage
+        }
+      }
+    );
+
+    // ELEMENTOS DA PÁGINA
+
     const search = document.getElementById("search");
     const genre = document.getElementById("genre");
     const sort = document.getElementById("sort");
@@ -1026,9 +895,10 @@
 
     const favoriteKey = "azury-scan-favorites";
 
-    // CARREGAR FAVORITOS
-
     let favorites = [];
+    let originalCards = [];
+
+    // CARREGAR FAVORITOS
 
     try {
       favorites = JSON.parse(
@@ -1042,37 +912,125 @@
       favorites = [];
     }
 
-    const originalCards = [
-      ...document.querySelectorAll(".work-card")
-    ];
+    // CRIAR ELEMENTOS DAS OBRAS
 
-    // FAVORITOS COMPARTILHADOS PELO NOME DA OBRA
+    function createWorkCard(work) {
+      const card = document.createElement("article");
+      card.className = "work-card";
 
-    function updateFavorites() {
-      originalCards.forEach(card => {
-        const title = card.dataset.title;
-        const button = card.querySelector(".favorite-btn");
-        const active = favorites.includes(title);
+      const genres = Array.isArray(work.genres)
+        ? work.genres
+        : [];
 
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-pressed", active);
-        button.setAttribute(
-          "aria-label",
-          active ? "Remover dos favoritos" : "Adicionar aos favoritos"
-        );
-      });
-    }
+      const title = work.title || "Obra sem título";
+      const slug = work.slug || "";
+      const coverUrl = work.cover_url || "";
+      const workStatus = work.status || "Em andamento";
+      const chapterCount = Number(work.chapter_count) || 0;
+      const rating = Number(work.rating) || 0;
+      const alternativeTitle = work.alternative_title || "";
 
-    document.querySelectorAll(".favorite-btn").forEach(button => {
-      button.addEventListener("click", event => {
+      card.dataset.slug = slug;
+      card.dataset.title = title;
+      card.dataset.alternativeTitle = alternativeTitle;
+      card.dataset.genres = JSON.stringify(genres);
+      card.dataset.status = workStatus;
+      card.dataset.chapters = chapterCount;
+      card.dataset.rating = rating;
+      card.dataset.created = work.created_at || "";
+
+      // CAPA
+
+      const cover = document.createElement("div");
+      cover.className = "cover";
+
+      if (coverUrl) {
+        const image = document.createElement("img");
+        image.src = coverUrl;
+        image.alt = `Capa de ${title}`;
+        image.loading = "lazy";
+
+        image.onerror = () => {
+          image.remove();
+
+          const fallback = document.createElement("span");
+          fallback.textContent = title;
+          cover.prepend(fallback);
+        };
+
+        cover.appendChild(image);
+      } else {
+        const fallback = document.createElement("span");
+        fallback.textContent = title;
+        cover.appendChild(fallback);
+      }
+
+      // BOTÃO DE FAVORITOS
+
+      const favoriteButton = document.createElement("button");
+      favoriteButton.className = "favorite-btn";
+      favoriteButton.type = "button";
+      favoriteButton.setAttribute(
+        "aria-label",
+        "Adicionar aos favoritos"
+      );
+      favoriteButton.setAttribute("aria-pressed", "false");
+
+      favoriteButton.innerHTML = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+        </svg>
+      `;
+
+      cover.appendChild(favoriteButton);
+
+      // INFORMAÇÕES
+
+      const info = document.createElement("div");
+      info.className = "work-info";
+
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+
+      const details = document.createElement("p");
+
+      const genreText = genres.length
+        ? genres.join(" · ")
+        : (work.type || "Obra");
+
+      details.textContent =
+        `${genreText} · ${chapterCount} capítulos`;
+
+      const statusElement = document.createElement("span");
+      statusElement.className = "work-status";
+      statusElement.textContent = workStatus;
+
+      if (workStatus.toLowerCase() === "completo") {
+        statusElement.classList.add("complete");
+      } else if (workStatus.toLowerCase() === "hiato") {
+        statusElement.classList.add("hiatus");
+      }
+
+      info.appendChild(heading);
+      info.appendChild(details);
+      info.appendChild(statusElement);
+
+      card.appendChild(cover);
+      card.appendChild(info);
+
+      // CLIQUE NO FAVORITO
+
+      favoriteButton.addEventListener("click", event => {
         event.stopPropagation();
 
-        const title = button.closest(".work-card").dataset.title;
+        const favoriteTitle = card.dataset.title;
 
-        if (favorites.includes(title)) {
-          favorites = favorites.filter(item => item !== title);
+        if (favorites.includes(favoriteTitle)) {
+          favorites = favorites.filter(
+            item => item !== favoriteTitle
+          );
         } else {
-          favorites.push(title);
+          favorites.push(favoriteTitle);
         }
 
         localStorage.setItem(
@@ -1082,11 +1040,9 @@
 
         updateFavorites();
       });
-    });
 
-    // CONECTAR CADA OBRA À SUA PÁGINA INDIVIDUAL
+      // ABRIR PÁGINA DA OBRA
 
-    originalCards.forEach(card => {
       card.style.cursor = "pointer";
 
       card.addEventListener("click", event => {
@@ -1094,14 +1050,135 @@
           return;
         }
 
-        const slug = card.dataset.slug;
-
         if (slug) {
           window.location.href =
             `obra.html?obra=${encodeURIComponent(slug)}`;
         }
       });
-    });
+
+      return card;
+    }
+
+    // CARREGAR OBRAS DO BANCO DE DADOS
+
+    async function loadWorks() {
+      empty.textContent = "Carregando obras...";
+      empty.style.display = "block";
+      count.textContent = "...";
+
+      const { data, error } = await catalogSupabase
+        .from("works")
+        .select(`
+          id,
+          title,
+          slug,
+          alternative_title,
+          type,
+          status,
+          cover_url,
+          genres,
+          rating,
+          chapter_count,
+          created_at
+        `)
+        .eq("published", true)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Erro ao carregar obras:", error);
+
+        originalCards = [];
+
+        empty.textContent =
+          "Não foi possível carregar as obras. Tente atualizar a página.";
+
+        count.textContent = "Erro";
+        return;
+      }
+
+      // REMOVER CARDS ANTIGOS
+
+      grid.querySelectorAll(".work-card").forEach(card => {
+        card.remove();
+      });
+
+      originalCards = [];
+
+      // ADICIONAR OBRAS RECEBIDAS DO SUPABASE
+
+      if (data && data.length > 0) {
+        data.forEach(work => {
+          const card = createWorkCard(work);
+
+          originalCards.push(card);
+          grid.insertBefore(card, empty);
+        });
+
+        empty.style.display = "none";
+
+        // ADICIONAR GÊNEROS NOVOS AO FILTRO
+
+        populateGenres(data);
+
+        updateFavorites();
+        filterWorks();
+
+      } else {
+        empty.textContent =
+          "Nenhuma obra publicada por enquanto. Volte em breve!";
+
+        empty.style.display = "block";
+        count.textContent = "0 obras";
+      }
+    }
+
+    // ADICIONAR GÊNEROS CADASTRADOS AO FILTRO
+
+    function populateGenres(works) {
+      const existingGenres = Array.from(genre.options).map(option =>
+        option.value.toLowerCase()
+      );
+
+      const allGenres = new Set();
+
+      works.forEach(work => {
+        if (Array.isArray(work.genres)) {
+          work.genres.forEach(item => {
+            if (item) {
+              allGenres.add(String(item).trim());
+            }
+          });
+        }
+      });
+
+      allGenres.forEach(item => {
+        if (!existingGenres.includes(item.toLowerCase())) {
+          const option = document.createElement("option");
+          option.value = item;
+          option.textContent = item;
+          genre.appendChild(option);
+        }
+      });
+    }
+
+    // FAVORITOS
+
+    function updateFavorites() {
+      originalCards.forEach(card => {
+        const title = card.dataset.title;
+        const button = card.querySelector(".favorite-btn");
+
+        const active = favorites.includes(title);
+
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", active);
+
+        button.setAttribute(
+          "aria-label",
+          active ? "Remover dos favoritos" : "Adicionar aos favoritos"
+        );
+      });
+    }
 
     // FILTROS E ORDENAÇÃO
 
@@ -1112,12 +1189,30 @@
 
       let visibleCards = originalCards.filter(card => {
         const title = card.dataset.title.toLowerCase();
+        const alternativeTitle =
+          card.dataset.alternativeTitle.toLowerCase();
 
-        const matchesTitle = title.includes(term);
+        let cardGenres = [];
+
+        try {
+          cardGenres = JSON.parse(card.dataset.genres || "[]");
+        } catch (error) {
+          cardGenres = [];
+        }
+
+        const matchesTitle =
+          title.includes(term) ||
+          alternativeTitle.includes(term);
+
         const matchesGenre =
-          !selectedGenre || card.dataset.genre === selectedGenre;
+          !selectedGenre ||
+          cardGenres.some(item =>
+            String(item).toLowerCase() === selectedGenre.toLowerCase()
+          );
+
         const matchesStatus =
-          !selectedStatus || card.dataset.status === selectedStatus;
+          !selectedStatus ||
+          card.dataset.status === selectedStatus;
 
         return matchesTitle && matchesGenre && matchesStatus;
       });
@@ -1129,20 +1224,22 @@
           return a.dataset.title.localeCompare(b.dataset.title);
         }
 
-        const fields = {
-          chapters: "chapters",
-          views: "views",
-          trending: "trending",
-          rating: "rating"
-        };
-
-        if (sortValue === "new") {
-          return originalCards.indexOf(a) - originalCards.indexOf(b);
+        if (sortValue === "chapters") {
+          return Number(b.dataset.chapters) -
+            Number(a.dataset.chapters);
         }
 
-        const field = fields[sortValue];
+        if (sortValue === "rating") {
+          return Number(b.dataset.rating) -
+            Number(a.dataset.rating);
+        }
 
-        return Number(b.dataset[field]) - Number(a.dataset[field]);
+        // NOVAS OBRAS: MAIS RECENTES PRIMEIRO
+
+        const dateA = new Date(a.dataset.created || 0).getTime();
+        const dateB = new Date(b.dataset.created || 0).getTime();
+
+        return dateB - dateA;
       });
 
       originalCards.forEach(card => {
@@ -1160,6 +1257,11 @@
 
       empty.style.display =
         visibleCards.length === 0 ? "block" : "none";
+
+      if (visibleCards.length === 0) {
+        empty.textContent =
+          "Nenhuma obra encontrada. Tente mudar sua busca ou seus filtros.";
+      }
     }
 
     // SINCRONIZAR AS DUAS BUSCAS
@@ -1222,27 +1324,7 @@
       headerSearch.value = initialQuery;
     }
 
-    updateFavorites();
-    filterWorks();
-
     // FOTO DE PERFIL DO USUÁRIO
-
-    const PROFILE_SUPABASE_URL = "https://zcynhhpcztmjaszejqbn.supabase.co";
-    const PROFILE_SUPABASE_KEY = "sb_publishable_rQqi4U3L4XZG068RTzIqUw_tcZFaC4a";
-
-    const profileSupabase = window.supabase.createClient(
-      PROFILE_SUPABASE_URL,
-      PROFILE_SUPABASE_KEY,
-      {
-        auth: {
-          persistSession: true,
-          autoRefreshToken: true,
-          detectSessionInUrl: true,
-          flowType: "pkce",
-          storage: window.localStorage
-        }
-      }
-    );
 
     const headerProfile = document.getElementById("header-profile");
 
@@ -1281,15 +1363,19 @@
         return;
       }
 
-      const { data } = await profileSupabase.auth.getSession();
+      const { data } = await catalogSupabase.auth.getSession();
+
       updateHeaderProfile(data.session?.user || null);
 
-      profileSupabase.auth.onAuthStateChange((_event, session) => {
+      catalogSupabase.auth.onAuthStateChange((_event, session) => {
         updateHeaderProfile(session?.user || null);
       });
     }
 
+    // INICIAR PÁGINA
+
     loadHeaderProfile();
+    loadWorks();
   </script>
 
 </body>
