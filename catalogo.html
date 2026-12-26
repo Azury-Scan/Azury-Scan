@@ -682,7 +682,8 @@
           data-views="100"
           data-trending="5"
           data-rating="9.2">
-          <div class="cover"><span>Obra de exemplo 01</span>
+          <div class="cover">
+            <span>Obra de exemplo 01</span>
             <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
           </div>
           <div class="work-info">
@@ -702,7 +703,8 @@
           data-views="250"
           data-trending="8"
           data-rating="9.7">
-          <div class="cover"><span>Obra de exemplo 02</span>
+          <div class="cover">
+            <span>Obra de exemplo 02</span>
             <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
           </div>
           <div class="work-info">
@@ -722,7 +724,8 @@
           data-views="180"
           data-trending="9"
           data-rating="8.8">
-          <div class="cover"><span>Obra de exemplo 03</span>
+          <div class="cover">
+            <span>Obra de exemplo 03</span>
             <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
           </div>
           <div class="work-info">
@@ -742,7 +745,8 @@
           data-views="300"
           data-trending="10"
           data-rating="9.5">
-          <div class="cover"><span>Obra de exemplo 04</span>
+          <div class="cover">
+            <span>Obra de exemplo 04</span>
             <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
           </div>
           <div class="work-info">
@@ -762,7 +766,8 @@
           data-views="150"
           data-trending="6"
           data-rating="9.0">
-          <div class="cover"><span>Obra de exemplo 05</span>
+          <div class="cover">
+            <span>Obra de exemplo 05</span>
             <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
           </div>
           <div class="work-info">
@@ -782,7 +787,8 @@
           data-views="90"
           data-trending="4"
           data-rating="8.5">
-          <div class="cover"><span>Obra de exemplo 06</span>
+          <div class="cover">
+            <span>Obra de exemplo 06</span>
             <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
           </div>
           <div class="work-info">
@@ -840,20 +846,39 @@
 
     const favoriteKey = "azury-scan-favorites";
 
-    let favorites = JSON.parse(
-      localStorage.getItem(favoriteKey) || "[]"
-    );
+    // CARREGAR FAVORITOS COM SEGURANÇA
+
+    let favorites = [];
+
+    try {
+      favorites = JSON.parse(
+        localStorage.getItem(favoriteKey) || "[]"
+      );
+
+      if (!Array.isArray(favorites)) {
+        favorites = [];
+      }
+    } catch (error) {
+      favorites = [];
+    }
+
+    // GUARDAR A ORDEM ORIGINAL DAS OBRAS
+
+    const originalCards = [
+      ...document.querySelectorAll(".work-card")
+    ];
 
     // FAVORITOS
 
     function updateFavorites() {
-      document.querySelectorAll(".work-card").forEach(card => {
+      originalCards.forEach(card => {
         const title = card.dataset.title;
         const button = card.querySelector(".favorite-btn");
         const active = favorites.includes(title);
 
         button.classList.toggle("active", active);
         button.textContent = active ? "★" : "☆";
+
         button.setAttribute("aria-pressed", active);
         button.setAttribute(
           "aria-label",
@@ -872,7 +897,11 @@
           favorites.push(title);
         }
 
-        localStorage.setItem(favoriteKey, JSON.stringify(favorites));
+        localStorage.setItem(
+          favoriteKey,
+          JSON.stringify(favorites)
+        );
+
         updateFavorites();
       });
     });
@@ -880,16 +909,18 @@
     // FILTROS E ORDENAÇÃO
 
     function filterWorks() {
-      const term = search.value.toLowerCase().trim();
+      const term = search.value.trim().toLowerCase();
       const selectedGenre = genre.value;
       const selectedStatus = status.value;
 
-      const cards = [...document.querySelectorAll(".work-card")];
+      let visibleCards = originalCards.filter(card => {
+        const title = card.dataset.title.toLowerCase();
 
-      let visibleCards = cards.filter(card => {
-        const matchesTitle = card.dataset.title.toLowerCase().includes(term);
-        const matchesGenre = !selectedGenre || card.dataset.genre === selectedGenre;
-        const matchesStatus = !selectedStatus || card.dataset.status === selectedStatus;
+        const matchesTitle = title.includes(term);
+        const matchesGenre =
+          !selectedGenre || card.dataset.genre === selectedGenre;
+        const matchesStatus =
+          !selectedStatus || card.dataset.status === selectedStatus;
 
         return matchesTitle && matchesGenre && matchesStatus;
       });
@@ -902,61 +933,83 @@
         }
 
         const fields = {
-          new: "new",
           chapters: "latest",
           views: "views",
           trending: "trending",
           rating: "rating"
         };
 
-        const field = fields[sortValue];
-
-        if (field === "new") {
-          return cards.indexOf(a) - cards.indexOf(b);
+        if (sortValue === "new") {
+          return originalCards.indexOf(a) - originalCards.indexOf(b);
         }
+
+        const field = fields[sortValue];
 
         return Number(b.dataset[field]) - Number(a.dataset[field]);
       });
 
-      cards.forEach(card => card.style.display = "none");
+      // ESCONDER TODAS AS OBRAS
+
+      originalCards.forEach(card => {
+        card.style.display = "none";
+      });
+
+      // MOSTRAR APENAS AS OBRAS ENCONTRADAS
 
       visibleCards.forEach(card => {
         card.style.display = "";
         grid.insertBefore(card, empty);
       });
 
-      count.textContent = visibleCards.length +
+      // ATUALIZAR QUANTIDADE
+
+      count.textContent =
+        visibleCards.length +
         (visibleCards.length === 1 ? " obra" : " obras");
 
-      empty.style.display = visibleCards.length ? "none" : "block";
+      // MENSAGEM QUANDO NÃO EXISTIR RESULTADO
+
+      empty.style.display =
+        visibleCards.length === 0 ? "block" : "none";
+    }
+
+    // SINCRONIZAR AS DUAS BUSCAS
+
+    function syncSearch(value) {
+      search.value = value;
+      headerSearch.value = value;
+      filterWorks();
     }
 
     // BUSCA PRINCIPAL
 
-    searchButton.addEventListener("click", filterWorks);
-
     search.addEventListener("input", () => {
-      headerSearch.value = search.value;
-      filterWorks();
+      syncSearch(search.value);
     });
 
     search.addEventListener("keydown", event => {
       if (event.key === "Enter") {
-        filterWorks();
+        event.preventDefault();
+        syncSearch(search.value);
       }
+    });
+
+    // BOTÃO BUSCAR
+
+    searchButton.addEventListener("click", () => {
+      syncSearch(search.value);
     });
 
     // BUSCA DO CABEÇALHO
 
     headerSearch.addEventListener("input", () => {
-      search.value = headerSearch.value;
-      filterWorks();
+      syncSearch(headerSearch.value);
     });
 
     headerSearch.addEventListener("keydown", event => {
       if (event.key === "Enter") {
-        search.value = headerSearch.value;
-        filterWorks();
+        event.preventDefault();
+        syncSearch(headerSearch.value);
       }
     });
 
@@ -976,7 +1029,7 @@
       headerSearch.value = initialQuery;
     }
 
-    // INICIALIZAÇÃO
+    // INICIALIZAR CATÁLOGO
 
     updateFavorites();
     filterWorks();
