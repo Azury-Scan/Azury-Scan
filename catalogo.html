@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -37,8 +38,6 @@
     button, input, select {
       font: inherit;
     }
-
-    /* CABEÇALHO */
 
     header {
       width: 100%;
@@ -148,8 +147,6 @@
       font-size: 17px;
     }
 
-    /* CONTEÚDO */
-
     main {
       max-width: 1450px;
       margin: auto;
@@ -170,8 +167,6 @@
       color: var(--muted);
       font-size: 14px;
     }
-
-    /* BUSCA E FILTROS */
 
     .filters {
       background: var(--surface);
@@ -245,8 +240,6 @@
       cursor: pointer;
     }
 
-    /* LISTA DE OBRAS */
-
     .catalog-top {
       display: flex;
       justify-content: space-between;
@@ -317,24 +310,48 @@
       background: linear-gradient(145deg, #304a70, #101722 75%);
     }
 
+    /* CORAÇÃO IGUAL AO DA PÁGINA INICIAL */
+
     .favorite-btn {
       position: absolute;
       top: 9px;
       right: 9px;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.18);
       border-radius: 50%;
-      border: 1px solid #ffffff30;
-      background: #080b10bb;
+      background: rgba(8,10,14,.85);
       color: white;
-      font-size: 19px;
+      display: grid;
+      place-items: center;
       cursor: pointer;
       z-index: 2;
+      transition: .2s;
+    }
+
+    .favorite-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: transparent;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: .2s;
+    }
+
+    .favorite-btn:hover {
+      border-color: var(--blue);
+      transform: scale(1.12);
     }
 
     .favorite-btn.active {
-      color: #5da4ff;
+      color: var(--blue);
       border-color: var(--blue);
+    }
+
+    .favorite-btn.active svg {
+      fill: currentColor;
     }
 
     .work-info {
@@ -363,6 +380,16 @@
       border-radius: 4px;
     }
 
+    .work-status.complete {
+      color: #85d6a6;
+      background: #173b2b;
+    }
+
+    .work-status.hiatus {
+      color: #f0c779;
+      background: #45351b;
+    }
+
     .empty-message {
       display: none;
       text-align: center;
@@ -370,8 +397,6 @@
       padding: 60px 10px;
       grid-column: 1 / -1;
     }
-
-    /* RODAPÉ */
 
     footer {
       background: #0b0e14;
@@ -430,8 +455,6 @@
       color: #788393;
       font-size: 11px;
     }
-
-    /* RESPONSIVIDADE */
 
     @media (max-width: 1050px) {
       header {
@@ -555,7 +578,7 @@
         Explorar
       </a>
 
-      <a href="index.html#favoritos">
+      <a href="favoritos.html">
         <svg viewBox="0 0 24 24">
           <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
         </svg>
@@ -684,7 +707,11 @@
           data-rating="9.2">
           <div class="cover">
             <span>Obra de exemplo 01</span>
-            <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+              </svg>
+            </button>
           </div>
           <div class="work-info">
             <h3>Obra de exemplo 01</h3>
@@ -705,13 +732,17 @@
           data-rating="9.7">
           <div class="cover">
             <span>Obra de exemplo 02</span>
-            <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+              </svg>
+            </button>
           </div>
           <div class="work-info">
             <h3>Obra de exemplo 02</h3>
             <p>80 capítulos</p>
             <p>Último capítulo: 80</p>
-            <span class="work-status">Completo</span>
+            <span class="work-status complete">Completo</span>
           </div>
         </article>
 
@@ -726,13 +757,17 @@
           data-rating="8.8">
           <div class="cover">
             <span>Obra de exemplo 03</span>
-            <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+              </svg>
+            </button>
           </div>
           <div class="work-info">
             <h3>Obra de exemplo 03</h3>
             <p>42 capítulos</p>
             <p>Último capítulo: 42</p>
-            <span class="work-status">Hiato</span>
+            <span class="work-status hiatus">Hiato</span>
           </div>
         </article>
 
@@ -747,7 +782,11 @@
           data-rating="9.5">
           <div class="cover">
             <span>Obra de exemplo 04</span>
-            <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+              </svg>
+            </button>
           </div>
           <div class="work-info">
             <h3>Obra de exemplo 04</h3>
@@ -768,13 +807,17 @@
           data-rating="9.0">
           <div class="cover">
             <span>Obra de exemplo 05</span>
-            <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+              </svg>
+            </button>
           </div>
           <div class="work-info">
             <h3>Obra de exemplo 05</h3>
             <p>60 capítulos</p>
             <p>Último capítulo: 60</p>
-            <span class="work-status">Completo</span>
+            <span class="work-status complete">Completo</span>
           </div>
         </article>
 
@@ -789,7 +832,11 @@
           data-rating="8.5">
           <div class="cover">
             <span>Obra de exemplo 06</span>
-            <button class="favorite-btn" aria-label="Adicionar aos favoritos" aria-pressed="false">☆</button>
+            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+              </svg>
+            </button>
           </div>
           <div class="work-info">
             <h3>Obra de exemplo 06</h3>
@@ -810,7 +857,6 @@
 
   <footer>
     <div class="footer-content">
-
       <div>
         <div class="footer-brand">Azury Scan</div>
         <a class="discord" href="#">Discord</a>
@@ -824,7 +870,6 @@
           <a href="index.html#conta">Minha conta</a>
         </div>
       </div>
-
     </div>
 
     <div class="footer-bottom">
@@ -846,7 +891,7 @@
 
     const favoriteKey = "azury-scan-favorites";
 
-    // CARREGAR FAVORITOS COM SEGURANÇA
+    // CARREGAR FAVORITOS
 
     let favorites = [];
 
@@ -862,13 +907,11 @@
       favorites = [];
     }
 
-    // GUARDAR A ORDEM ORIGINAL DAS OBRAS
-
     const originalCards = [
       ...document.querySelectorAll(".work-card")
     ];
 
-    // FAVORITOS
+    // FAVORITOS COMPARTILHADOS PELO NOME DA OBRA
 
     function updateFavorites() {
       originalCards.forEach(card => {
@@ -877,8 +920,6 @@
         const active = favorites.includes(title);
 
         button.classList.toggle("active", active);
-        button.textContent = active ? "★" : "☆";
-
         button.setAttribute("aria-pressed", active);
         button.setAttribute(
           "aria-label",
@@ -948,26 +989,18 @@
         return Number(b.dataset[field]) - Number(a.dataset[field]);
       });
 
-      // ESCONDER TODAS AS OBRAS
-
       originalCards.forEach(card => {
         card.style.display = "none";
       });
-
-      // MOSTRAR APENAS AS OBRAS ENCONTRADAS
 
       visibleCards.forEach(card => {
         card.style.display = "";
         grid.insertBefore(card, empty);
       });
 
-      // ATUALIZAR QUANTIDADE
-
       count.textContent =
         visibleCards.length +
         (visibleCards.length === 1 ? " obra" : " obras");
-
-      // MENSAGEM QUANDO NÃO EXISTIR RESULTADO
 
       empty.style.display =
         visibleCards.length === 0 ? "block" : "none";
@@ -981,8 +1014,6 @@
       filterWorks();
     }
 
-    // BUSCA PRINCIPAL
-
     search.addEventListener("input", () => {
       syncSearch(search.value);
     });
@@ -994,13 +1025,9 @@
       }
     });
 
-    // BOTÃO BUSCAR
-
     searchButton.addEventListener("click", () => {
       syncSearch(search.value);
     });
-
-    // BUSCA DO CABEÇALHO
 
     headerSearch.addEventListener("input", () => {
       syncSearch(headerSearch.value);
@@ -1012,8 +1039,6 @@
         syncSearch(headerSearch.value);
       }
     });
-
-    // FILTROS
 
     genre.addEventListener("change", filterWorks);
     status.addEventListener("change", filterWorks);
@@ -1028,8 +1053,6 @@
       search.value = initialQuery;
       headerSearch.value = initialQuery;
     }
-
-    // INICIALIZAR CATÁLOGO
 
     updateFavorites();
     filterWorks();
