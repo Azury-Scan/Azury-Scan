@@ -358,49 +358,74 @@
       transform: translateY(-2px);
     }
 
+    /* RODAPÉ IGUAL AO INDEX */
+
     footer {
       background: #0b0e14;
       border-top: 1px solid var(--border);
       padding: 35px 5% 20px;
     }
 
-    .footer-content {
+    .footer-main {
       max-width: 1350px;
       margin: auto;
       display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 30px;
+      gap: 35px;
       padding-bottom: 30px;
     }
 
     .footer-brand {
-      font-size: 19px;
-      font-weight: bold;
-      margin-bottom: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
     }
 
-    .discord {
-      color: var(--muted);
+    .footer-brand strong {
+      font-size: 19px;
+      color: #fff;
+    }
+
+    .footer-brand strong span {
+      color: #fff;
+    }
+
+    .discord-link {
+      color: #aab2c0;
       font-size: 13px;
+      transition: .2s;
+    }
+
+    .discord-link:hover {
+      color: var(--blue);
+    }
+
+    .footer-navigation {
+      text-align: left;
     }
 
     .footer-navigation h3 {
       font-size: 11px;
-      letter-spacing: 2px;
       color: var(--muted);
+      letter-spacing: 2px;
       margin-bottom: 14px;
     }
 
     .footer-links {
       display: flex;
+      align-items: center;
       gap: 13px;
-      color: #b8c0cc;
       font-size: 13px;
+      color: #b8c0cc;
     }
 
-    .footer-links a:hover,
-    footer a:hover {
+    .footer-links a:hover {
       color: var(--blue);
+    }
+
+    .footer-links .separator {
+      color: #46505f;
     }
 
     .footer-bottom {
@@ -412,6 +437,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
+      gap: 15px;
       color: #788393;
       font-size: 11px;
     }
@@ -474,9 +500,13 @@
         font-size: 27px;
       }
 
-      .footer-content {
+      .footer-main {
         flex-direction: column;
         gap: 28px;
+      }
+
+      .footer-navigation {
+        width: 100%;
       }
     }
 
@@ -485,8 +515,9 @@
         font-size: 17px;
       }
 
-      .footer-links {
-        flex-wrap: wrap;
+      .footer-bottom {
+        flex-direction: column;
+        align-items: center;
       }
     }
   </style>
@@ -579,37 +610,22 @@
   </main>
 
   <footer>
-    <div class="footer-content">
-
-      <div>
-        <div class="footer-brand">Azury Scan</div>
-        <a class="discord" href="#">Discord</a>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <strong>Azury <span>Scan</span></strong>
+        <a class="discord-link" href="#">Discord ↗</a>
       </div>
 
       <div class="footer-navigation">
         <h3>NAVEGAÇÃO</h3>
         <div class="footer-links">
-          <a href="index.html">Início</a>
           <a href="catalogo.html">Catálogo</a>
-          <a href="favoritos.html">Favoritos</a>
-          <a href="index.html#historico">Histórico</a>
+          <span class="separator">|</span>
+          <a href="#">Apoie</a>
+          <span class="separator">|</span>
+          <a href="#">Minha conta</a>
         </div>
       </div>
-
-      <div class="footer-navigation">
-        <h3>APOIE</h3>
-        <div class="footer-links">
-          <a href="index.html#apoie">Apoie o projeto</a>
-        </div>
-      </div>
-
-      <div class="footer-navigation">
-        <h3>CONTA</h3>
-        <div class="footer-links">
-          <a href="index.html#conta">Minha conta</a>
-        </div>
-      </div>
-
     </div>
 
     <div class="footer-bottom">
