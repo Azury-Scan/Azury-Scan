@@ -1,1 +1,774 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favoritos | Azury Scan</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #080a0e;
+      --surface: #10141c;
+      --surface2: #171d28;
+      --blue: #579bff;
+      --text: #f2f4f8;
+      --muted: #8993a3;
+      --border: rgba(255,255,255,.08);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    header {
+      width: 100%;
+      min-height: 78px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #19375d, #579bff);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 21px;
+      box-shadow: 0 0 18px rgba(87,155,255,.18);
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      flex: 1;
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #aab2c0;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: .2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--blue);
+    }
+
+    nav svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+    }
+
+    .profile {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: #b8c5d8;
+      font-size: 17px;
+    }
+
+    main {
+      max-width: 1450px;
+      margin: auto;
+      padding: 55px 5% 80px;
+      min-height: 65vh;
+    }
+
+    .page-heading {
+      margin-bottom: 35px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    .page-heading h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .page-heading h1 span {
+      color: var(--blue);
+    }
+
+    .page-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .favorites-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    .favorites-top h2 {
+      font-size: 19px;
+    }
+
+    #favorite-count {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 25px 17px;
+    }
+
+    .work-card {
+      min-width: 0;
+      position: relative;
+    }
+
+    .cover {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 15px;
+      background: linear-gradient(145deg, #183b60, #101722 70%);
+      border: 1px solid var(--border);
+      position: relative;
+      transition: .25s;
+    }
+
+    .cover:hover {
+      transform: translateY(-5px);
+      border-color: rgba(87,155,255,.5);
+    }
+
+    .cover span {
+      font-size: 19px;
+      font-weight: bold;
+      line-height: 1.3;
+      text-shadow: 0 2px 8px #000;
+    }
+
+    .work-card:nth-child(2) .cover {
+      background: linear-gradient(145deg, #49345c, #15111f 75%);
+    }
+
+    .work-card:nth-child(3) .cover {
+      background: linear-gradient(145deg, #35534c, #101b19 75%);
+    }
+
+    .work-card:nth-child(4) .cover {
+      background: linear-gradient(145deg, #674044, #211318 75%);
+    }
+
+    .work-card:nth-child(5) .cover {
+      background: linear-gradient(145deg, #5b512e, #211e13 75%);
+    }
+
+    .work-card:nth-child(6) .cover {
+      background: linear-gradient(145deg, #304a70, #101722 75%);
+    }
+
+    /* CORAÇÃO DOS FAVORITOS */
+
+    .favorite-btn {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--blue);
+      border-radius: 50%;
+      background: rgba(8,10,14,.85);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 2;
+      transition: .2s;
+    }
+
+    .favorite-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: .2s;
+    }
+
+    .favorite-btn:hover {
+      transform: scale(1.12);
+      background: var(--blue);
+      color: #07111f;
+    }
+
+    .work-info {
+      padding-top: 11px;
+    }
+
+    .work-info h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .work-info p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .work-status {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 10px;
+      color: #83baff;
+      background: #193653;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .work-status.complete {
+      color: #85d6a6;
+      background: #173b2b;
+    }
+
+    .work-status.hiatus {
+      color: #f0c779;
+      background: #45351b;
+    }
+
+    /* LISTA VAZIA */
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 75px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .empty-heart {
+      font-size: 42px;
+      color: var(--blue);
+      margin-bottom: 18px;
+    }
+
+    .empty-state h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 23px;
+    }
+
+    .primary-button {
+      display: inline-block;
+      background: var(--blue);
+      color: #07111f;
+      padding: 12px 21px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .primary-button:hover {
+      background: #83b5ff;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background: #0b0e14;
+      border-top: 1px solid var(--border);
+      padding: 35px 5% 20px;
+    }
+
+    .footer-content {
+      max-width: 1350px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      padding-bottom: 30px;
+    }
+
+    .footer-brand {
+      font-size: 19px;
+      font-weight: bold;
+      margin-bottom: 13px;
+    }
+
+    .discord {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-navigation h3 {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 13px;
+      color: #b8c0cc;
+      font-size: 13px;
+    }
+
+    .footer-links a:hover,
+    footer a:hover {
+      color: var(--blue);
+    }
+
+    .footer-bottom {
+      max-width: 1350px;
+      margin: auto;
+      padding-top: 19px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #788393;
+      font-size: 11px;
+    }
+
+    @media (max-width: 1050px) {
+      header {
+        gap: 18px;
+        padding: 0 3%;
+      }
+
+      nav {
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .works-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      header {
+        min-height: auto;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .brand {
+        margin-right: auto;
+      }
+
+      nav {
+        order: 3;
+        width: 100%;
+        flex: 1 1 100%;
+        overflow-x: auto;
+        padding: 5px 0;
+        gap: 21px;
+        scrollbar-width: none;
+      }
+
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 13px;
+      }
+
+      main {
+        padding-top: 35px;
+      }
+
+      .page-heading h1 {
+        font-size: 27px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .brand-name {
+        font-size: 17px;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <div class="logo">✦</div>
+      <div class="brand-name">Azury <span>Scan</span></div>
+    </a>
+
+    <nav>
+      <a href="index.html">
+        <svg viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7"></path>
+          <path d="M5 9v12h14V9"></path>
+          <path d="M9 21v-7h6v7"></path>
+        </svg>
+        Início
+      </a>
+
+      <a href="catalogo.html">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-4-4"></path>
+        </svg>
+        Explorar
+      </a>
+
+      <a href="favoritos.html" class="active">
+        <svg viewBox="0 0 24 24">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+        </svg>
+        Favoritos
+      </a>
+
+      <a href="index.html#historico">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+          <path d="M3 4v5h5"></path>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+        Histórico
+      </a>
+
+      <a href="index.html#apoie">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.5-8 11-8 11Z"></path>
+          <path d="M12 8v7"></path>
+          <path d="M8.5 11.5h7"></path>
+        </svg>
+        Apoie
+      </a>
+    </nav>
+
+    <div class="header-right">
+      <a href="index.html#conta" class="profile" aria-label="Minha conta">♙</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-heading">
+      <div class="eyebrow">Sua coleção pessoal</div>
+      <h1>Meus <span>favoritos</span></h1>
+      <p>Todas as histórias que você guardou em um só lugar.</p>
+    </section>
+
+    <section>
+      <div class="favorites-top">
+        <h2>Obras salvas</h2>
+        <span id="favorite-count">0 obras</span>
+      </div>
+
+      <div class="works-grid" id="favorites-grid"></div>
+
+      <div class="empty-state" id="empty-state">
+        <div class="empty-heart">♡</div>
+        <h2>Sua lista está vazia</h2>
+        <p>
+          Você ainda não adicionou nenhuma obra aos favoritos.
+          Explore o catálogo e guarde suas histórias preferidas!
+        </p>
+        <a href="catalogo.html" class="primary-button">Explorar catálogo</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div>
+        <div class="footer-brand">Azury Scan</div>
+        <a class="discord" href="#">Discord</a>
+      </div>
+
+      <div class="footer-navigation">
+        <h3>NAVEGAÇÃO</h3>
+        <div class="footer-links">
+          <a href="catalogo.html">Catálogo</a>
+          <a href="index.html#apoie">Apoie</a>
+          <a href="index.html#conta">Minha conta</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>AZURY SCAN © 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    // MESMA CHAVE USADA NA PÁGINA INICIAL E NO CATÁLOGO
+
+    const favoriteKey = "azury-scan-favorites";
+
+    // INFORMAÇÕES DAS OBRAS
+
+    const works = [
+      {
+        title: "Obra de exemplo 01",
+        chapters: 35,
+        status: "Em andamento"
+      },
+      {
+        title: "Obra de exemplo 02",
+        chapters: 80,
+        status: "Completo"
+      },
+      {
+        title: "Obra de exemplo 03",
+        chapters: 42,
+        status: "Hiato"
+      },
+      {
+        title: "Obra de exemplo 04",
+        chapters: 26,
+        status: "Em andamento"
+      },
+      {
+        title: "Obra de exemplo 05",
+        chapters: 60,
+        status: "Completo"
+      },
+      {
+        title: "Obra de exemplo 06",
+        chapters: 18,
+        status: "Em andamento"
+      }
+    ];
+
+    const grid = document.getElementById("favorites-grid");
+    const emptyState = document.getElementById("empty-state");
+    const count = document.getElementById("favorite-count");
+
+    // CARREGAR FAVORITOS
+
+    function getFavorites() {
+      try {
+        const saved = JSON.parse(
+          localStorage.getItem(favoriteKey) || "[]"
+        );
+
+        return Array.isArray(saved) ? saved : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    let favorites = getFavorites();
+
+    function saveFavorites() {
+      localStorage.setItem(
+        favoriteKey,
+        JSON.stringify(favorites)
+      );
+    }
+
+    // CLASSE DO STATUS
+
+    function statusClass(status) {
+      if (status === "Completo") return "complete";
+      if (status === "Hiato") return "hiatus";
+      return "";
+    }
+
+    // CRIAR CARD
+
+    function createFavoriteCard(work) {
+      const card = document.createElement("article");
+      card.className = "work-card";
+
+      const cover = document.createElement("div");
+      cover.className = "cover";
+
+      const coverTitle = document.createElement("span");
+      coverTitle.textContent = work.title;
+
+      const button = document.createElement("button");
+      button.className = "favorite-btn";
+      button.type = "button";
+      button.setAttribute("aria-label", "Remover dos favoritos");
+      button.setAttribute("aria-pressed", "true");
+
+      button.innerHTML = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+        </svg>
+      `;
+
+      button.addEventListener("click", () => {
+        favorites = favorites.filter(
+          title => title !== work.title
+        );
+
+        saveFavorites();
+        renderFavorites();
+      });
+
+      cover.append(coverTitle, button);
+
+      const info = document.createElement("div");
+      info.className = "work-info";
+
+      const title = document.createElement("h3");
+      title.textContent = work.title;
+
+      const chapters = document.createElement("p");
+      chapters.textContent = work.chapters + " capítulos";
+
+      const status = document.createElement("span");
+      status.className = "work-status " + statusClass(work.status);
+      status.textContent = work.status;
+
+      info.append(title, chapters, status);
+      card.append(cover, info);
+
+      return card;
+    }
+
+    // MOSTRAR FAVORITOS
+
+    function renderFavorites() {
+      favorites = getFavorites();
+
+      grid.innerHTML = "";
+
+      const favoriteWorks = works.filter(work =>
+        favorites.includes(work.title)
+      );
+
+      count.textContent =
+        favoriteWorks.length +
+        (favoriteWorks.length === 1 ? " obra" : " obras");
+
+      if (favoriteWorks.length === 0) {
+        emptyState.style.display = "block";
+        grid.style.display = "none";
+        return;
+      }
+
+      emptyState.style.display = "none";
+      grid.style.display = "grid";
+
+      favoriteWorks.forEach(work => {
+        grid.appendChild(createFavoriteCard(work));
+      });
+    }
+
+    // ATUALIZAR SE OS FAVORITOS FOREM ALTERADOS EM OUTRA ABA
+
+    window.addEventListener("storage", event => {
+      if (event.key === favoriteKey) {
+        renderFavorites();
+      }
+    });
+
+    renderFavorites();
+  </script>
+
+</body>
+</html>
+
