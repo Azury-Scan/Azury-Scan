@@ -168,11 +168,13 @@
       font-size: 14px;
     }
 
+    /* PESQUISA E FILTROS SEM PAINEL CINZA */
+
     .filters {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
       margin-bottom: 32px;
     }
 
@@ -210,6 +212,20 @@
 
     .search-row button:hover {
       background: #83b5ff;
+    }
+
+    .search-row #clear-button {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0 18px;
+      transition: .2s;
+    }
+
+    .search-row #clear-button:hover {
+      color: white;
+      border-color: var(--blue);
+      background: rgba(87,155,255,.08);
     }
 
     .filter-options {
@@ -267,13 +283,12 @@
       white-space: nowrap;
     }
 
-    /* GRADE DAS OBRAS */
+    /* GRADE DAS OBRAS - PC */
 
     .works-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, 155px);
-      justify-content: center;
-      gap: 22px 13px;
+      gap: 24px 17px;
     }
 
     .work-card {
@@ -574,20 +589,20 @@
         grid-template-columns: 1fr;
       }
 
-      /* CELULAR: CARDS CENTRALIZADOS E TAMANHO PRESERVADO */
+      /* CELULAR - CARDS MAIORES */
 
       .works-grid {
-        grid-template-columns: repeat(auto-fill, 135px);
+        grid-template-columns: repeat(auto-fill, 150px);
         justify-content: center;
-        gap: 21px 10px;
+        gap: 22px 12px;
       }
 
       .work-card {
-        width: 135px;
+        width: 150px;
       }
 
       .cover {
-        height: 190px;
+        height: 208px;
       }
 
       main {
@@ -615,6 +630,18 @@
 
       .search {
         width: 115px;
+      }
+
+      .search-row {
+        flex-wrap: wrap;
+      }
+
+      .search-row input {
+        flex-basis: 100%;
+      }
+
+      .search-row button {
+        min-height: 42px;
       }
 
       .footer-bottom {
@@ -705,6 +732,7 @@
           placeholder="Pesquisar pelo título..."
         >
         <button id="search-button">Buscar</button>
+        <button id="clear-button" type="button">Limpar</button>
       </div>
 
       <div class="filter-options">
@@ -961,6 +989,7 @@
 
     const headerSearch = document.getElementById("catalog-header-search");
     const searchButton = document.getElementById("search-button");
+    const clearButton = document.getElementById("clear-button");
 
     const favoriteKey = "azury-scan-favorites";
 
@@ -1137,6 +1166,18 @@
     genre.addEventListener("change", filterWorks);
     status.addEventListener("change", filterWorks);
     sort.addEventListener("change", filterWorks);
+
+    // LIMPAR PESQUISA E FILTROS
+
+    clearButton.addEventListener("click", () => {
+      search.value = "";
+      headerSearch.value = "";
+      genre.value = "";
+      status.value = "";
+      sort.value = "new";
+
+      filterWorks();
+    });
 
     // RECEBER BUSCA DA PÁGINA INICIAL
 
