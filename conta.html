@@ -83,7 +83,8 @@
       color: #fff;
     }
 
-    .brand-name span {
+    .brand-name span,
+    .footer-brand strong span {
       color: #fff;
     }
 
@@ -241,20 +242,20 @@
       font-size: 14px;
     }
 
-    .field input:focus {
-  border-color: var(--blue);
-}
+    .field input:focus,
+    .profile-field input:focus {
+      border-color: var(--blue);
+    }
 
-/* Mantém o fundo escuro mesmo com preenchimento automático */
-.field input:-webkit-autofill,
-.field input:-webkit-autofill:hover,
-.field input:-webkit-autofill:focus,
-.field input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 1000px #0b0e14 inset !important;
-  -webkit-text-fill-color: #f2f4f8 !important;
-  caret-color: #f2f4f8;
-  transition: background-color 999999s ease-in-out 0s;
-}
+    .field input:-webkit-autofill,
+    .field input:-webkit-autofill:hover,
+    .field input:-webkit-autofill:focus,
+    .field input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 1000px #0b0e14 inset !important;
+      -webkit-text-fill-color: #f2f4f8 !important;
+      caret-color: #f2f4f8;
+      transition: background-color 999999s ease-in-out 0s;
+    }
 
     .main-button {
       width: 100%;
@@ -296,38 +297,38 @@
       background: var(--border);
     }
 
-   .google-button {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 7px;
-  background: #080a0e;
-  color: #f2f4f8;
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 11px;
-  transition: .2s;
-}
+    .google-button {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 7px;
+      background: #080a0e;
+      color: #f2f4f8;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      transition: .2s;
+    }
 
-.google-button:hover {
-  background: #171d28;
-  border-color: #579bff;
-}
+    .google-button:hover {
+      background: #171d28;
+      border-color: #579bff;
+    }
 
-.google-button:disabled {
-  opacity: .6;
-  cursor: wait;
-}
+    .google-button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
 
-.google-icon {
-  font-size: 19px;
-  font-weight: 700;
-  color: #579bff;
-}
+    .google-icon {
+      font-size: 19px;
+      font-weight: 700;
+      color: #579bff;
+    }
 
     .forgot {
       display: block;
@@ -496,10 +497,6 @@
       font-size: 14px;
     }
 
-    .profile-field input:focus {
-      border-color: var(--blue);
-    }
-
     .email-section {
       border-top: 1px solid var(--border);
       margin-top: 28px;
@@ -553,10 +550,6 @@
 
     .footer-brand strong {
       font-size: 19px;
-      color: #fff;
-    }
-
-    .footer-brand strong span {
       color: #fff;
     }
 
@@ -706,7 +699,6 @@
 
 <body>
 
-  <!-- CABEÇALHO -->
   <header>
     <a href="index.html" class="brand">
       <div class="logo">✦</div>
@@ -770,7 +762,6 @@
     </div>
   </header>
 
-  <!-- CONTEÚDO -->
   <main>
     <section class="account-box">
 
@@ -782,18 +773,12 @@
         </p>
 
         <div class="tabs">
-          <button class="tab active" id="login-tab" type="button">
-            Entrar
-          </button>
-
-          <button class="tab" id="signup-tab" type="button">
-            Criar conta
-          </button>
+          <button class="tab active" id="login-tab" type="button">Entrar</button>
+          <button class="tab" id="signup-tab" type="button">Criar conta</button>
         </div>
 
         <div id="message" class="message"></div>
 
-        <!-- LOGIN -->
         <form id="login-form">
           <div class="field">
             <label for="login-email">E-mail</label>
@@ -809,12 +794,9 @@
             Esqueci minha senha
           </button>
 
-          <button class="main-button" type="submit">
-            Entrar
-          </button>
+          <button class="main-button" type="submit">Entrar</button>
         </form>
 
-        <!-- CADASTRO -->
         <form id="signup-form" class="hidden">
           <div class="field">
             <label for="signup-name">Nome de usuário</label>
@@ -836,26 +818,18 @@
             <input id="signup-confirm" type="password" minlength="6" required autocomplete="new-password">
           </div>
 
-          <button class="main-button" type="submit">
-            Criar minha conta
-          </button>
+          <button class="main-button" type="submit">Criar minha conta</button>
         </form>
 
-        <!-- LOGIN COM GOOGLE -->
         <div id="google-login-area">
           <div class="google-divider">ou</div>
 
-          <button
-            type="button"
-            class="google-button"
-            id="google-login-button"
-          >
+          <button type="button" class="google-button" id="google-login-button">
             <span class="google-icon">G</span>
             Continuar com Google
           </button>
         </div>
 
-        <!-- RECUPERAÇÃO DE SENHA -->
         <form id="recovery-form" class="hidden">
           <h1>Recuperar senha</h1>
           <p class="subtitle">
@@ -867,21 +841,16 @@
             <input id="recovery-email" type="email" required autocomplete="email">
           </div>
 
-          <button class="main-button" type="submit">
-            Enviar link
-          </button>
+          <button class="main-button" type="submit">Enviar link</button>
 
           <button class="back-link" id="back-login" type="button">
             Voltar para o login
           </button>
         </form>
 
-        <!-- NOVA SENHA -->
         <form id="new-password-form" class="hidden">
           <h1>Nova senha</h1>
-          <p class="subtitle">
-            Digite sua nova senha abaixo.
-          </p>
+          <p class="subtitle">Digite sua nova senha abaixo.</p>
 
           <div class="field">
             <label for="new-password">Nova senha</label>
@@ -893,14 +862,11 @@
             <input id="new-password-confirm" type="password" minlength="6" required autocomplete="new-password">
           </div>
 
-          <button class="main-button" type="submit">
-            Salvar nova senha
-          </button>
+          <button class="main-button" type="submit">Salvar nova senha</button>
         </form>
 
       </div>
 
-      <!-- CONTA LOGADA -->
       <div id="logged-area" class="profile-settings hidden">
 
         <a href="index.html" class="home-button">
@@ -910,13 +876,9 @@
         <h1>Conta</h1>
 
         <div class="avatar-area">
-
-          <div class="avatar-preview" id="avatar-preview">
-            ♙
-          </div>
+          <div class="avatar-preview" id="avatar-preview">♙</div>
 
           <div class="avatar-actions">
-
             <input
               type="file"
               id="avatar-input"
@@ -924,32 +886,21 @@
               class="hidden"
             >
 
-            <button
-              type="button"
-              class="upload-button"
-              id="upload-avatar-button"
-            >
+            <button type="button" class="upload-button" id="upload-avatar-button">
               Enviar foto
             </button>
 
-            <button
-              type="button"
-              class="remove-photo"
-              id="remove-avatar-button"
-            >
+            <button type="button" class="remove-photo" id="remove-avatar-button">
               Remover foto
             </button>
-
           </div>
         </div>
 
         <div id="logged-message" class="message"></div>
 
         <form id="profile-form">
-
           <div class="profile-field">
             <label for="display-name">Nome de exibição</label>
-
             <input
               type="text"
               id="display-name"
@@ -962,7 +913,6 @@
           <button class="main-button" id="save-profile-button" type="submit">
             Salvar
           </button>
-
         </form>
 
         <div class="email-section">
@@ -970,11 +920,7 @@
           <p id="user-email"></p>
         </div>
 
-        <button
-          class="main-button logout-button"
-          id="logout-button"
-          type="button"
-        >
+        <button class="main-button logout-button" id="logout-button" type="button">
           Sair da conta
         </button>
 
@@ -983,7 +929,6 @@
     </section>
   </main>
 
-  <!-- RODAPÉ -->
   <footer>
     <div class="footer-main">
       <div class="footer-brand">
@@ -1015,18 +960,18 @@
     const SUPABASE_KEY = "sb_publishable_rQqiU4L3XZG068RTzIqUw_tcZFaC4a";
 
     const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true,
-      flowType: "implicit",
-      storage: window.localStorage
-    }
-  }
-);
+      SUPABASE_URL,
+      SUPABASE_KEY,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: false,
+          flowType: "implicit",
+          storage: window.localStorage
+        }
+      }
+    );
 
     // ELEMENTOS DO CABEÇALHO
     const accountSearch = document.getElementById("account-search");
@@ -1152,16 +1097,27 @@
       button.disabled = true;
       button.innerHTML = '<span class="google-icon">G</span> Conectando...';
 
-      const { error } = await supabaseClient.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: "https://azury-scan.github.io/Azury-Scan/conta.html"
-        }
-      });
+      try {
+        const { error } = await supabaseClient.auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo: "https://azury-scan.github.io/Azury-Scan/conta.html"
+          }
+        });
 
-      if (error) {
+        if (error) {
+          showMessage(
+            "Não foi possível entrar com o Google: " + error.message,
+            "error"
+          );
+
+          button.disabled = false;
+          button.innerHTML =
+            '<span class="google-icon">G</span> Continuar com Google';
+        }
+      } catch (error) {
         showMessage(
-          "Não foi possível entrar com o Google: " + error.message,
+          "Erro ao conectar com o Google: " + error.message,
           "error"
         );
 
@@ -1221,7 +1177,7 @@
       }
     });
 
-    // LOGIN
+    // LOGIN COM E-MAIL E SENHA
     loginForm.addEventListener("submit", async function(event) {
       event.preventDefault();
       clearMessage();
@@ -1315,6 +1271,7 @@
 
       newPasswordForm.reset();
       showLogin();
+
       showMessage(
         "Senha alterada com sucesso! Faça login com sua nova senha.",
         "success"
@@ -1566,57 +1523,123 @@
       showAvatar(null);
     });
 
-    // VERIFICAR SESSÃO EXISTENTE
-   async function initializeAccount() {
-  const { data, error } = await supabaseClient.auth.getSession();
+    // VERIFICAR E RECUPERAR SESSÃO
+    async function initializeAccount() {
+      try {
+        const hash = window.location.hash;
+        const params = new URLSearchParams(hash.substring(1));
 
-  if (error) {
-    showMessage("Não foi possível verificar sua sessão.", "error");
-    return;
-  }
+        const isRecovery = params.get("type") === "recovery";
+        const accessToken = params.get("access_token");
+        const refreshToken = params.get("refresh_token");
 
-  if (data.session) {
-    await updateAccount(data.session.user);
-  } else {
-    updateHeaderProfile(null);
-  }
+        let session = null;
 
-  // Verifica se chegou pelo link de recuperação
-  if (window.location.hash.includes("type=recovery")) {
-    authArea.classList.remove("hidden");
-    loggedArea.classList.add("hidden");
+        // Se recebeu tokens, tenta criar a sessão
+        if (accessToken && refreshToken) {
+          const { data, error } = await supabaseClient.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken
+          });
 
-    loginForm.classList.add("hidden");
-    signupForm.classList.add("hidden");
-    recoveryForm.classList.add("hidden");
-    newPasswordForm.classList.remove("hidden");
+          if (error) {
+            console.error("Erro ao recuperar sessão:", error);
 
-    googleLoginArea.classList.add("hidden");
+            showMessage(
+              "Não foi possível concluir o login: " + error.message,
+              "error"
+            );
 
-    loginTab.classList.add("hidden");
-    signupTab.classList.add("hidden");
-  }
-}
+            return;
+          }
 
-supabaseClient.auth.onAuthStateChange(async function(event, session) {
-  if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && session) {
-    await updateAccount(session.user);
-  }
+          session = data.session;
 
-  if (event === "SIGNED_OUT") {
-    currentUser = null;
-    loggedArea.classList.add("hidden");
-    authArea.classList.remove("hidden");
-    updateHeaderProfile(null);
-    showLogin();
-  }
+          // Limpa os tokens da barra de endereço após a sessão ser criada
+          if (session) {
+            window.history.replaceState(
+              null,
+              document.title,
+              window.location.pathname + window.location.search
+            );
+          }
+        } else {
+          // Se não recebeu tokens, verifica a sessão já salva
+          const { data, error } = await supabaseClient.auth.getSession();
 
-  if (event === "USER_UPDATED" && session) {
-    await updateAccount(session.user);
-  }
-});
+          if (error) {
+            console.error("Erro ao verificar sessão:", error);
 
-initializeAccount();
+            showMessage(
+              "Não foi possível verificar sua sessão.",
+              "error"
+            );
+
+            return;
+          }
+
+          session = data.session;
+        }
+
+        // Abre a área da conta
+        if (session) {
+          await updateAccount(session.user);
+        } else {
+          updateHeaderProfile(null);
+        }
+
+        // Verifica se chegou pelo link de recuperação de senha
+        if (isRecovery) {
+          authArea.classList.remove("hidden");
+          loggedArea.classList.add("hidden");
+
+          loginForm.classList.add("hidden");
+          signupForm.classList.add("hidden");
+          recoveryForm.classList.add("hidden");
+          newPasswordForm.classList.remove("hidden");
+
+          googleLoginArea.classList.add("hidden");
+
+          loginTab.classList.add("hidden");
+          signupTab.classList.add("hidden");
+        }
+
+      } catch (error) {
+        console.error("Erro ao inicializar conta:", error);
+
+        showMessage(
+          "Ocorreu um erro ao carregar sua conta. Atualize a página e tente novamente.",
+          "error"
+        );
+      }
+    }
+
+    // ACOMPANHAR ALTERAÇÕES NA AUTENTICAÇÃO
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (
+        (event === "SIGNED_IN" || event === "INITIAL_SESSION") &&
+        session
+      ) {
+        updateAccount(session.user);
+      }
+
+      if (event === "SIGNED_OUT") {
+        currentUser = null;
+
+        loggedArea.classList.add("hidden");
+        authArea.classList.remove("hidden");
+
+        updateHeaderProfile(null);
+        showLogin();
+      }
+
+      if (event === "USER_UPDATED" && session) {
+        updateAccount(session.user);
+      }
+    });
+
+    // INICIAR
+    initializeAccount();
   </script>
 
 </body>
