@@ -38,7 +38,7 @@
       font: inherit;
     }
 
-    /* CABEÇALHO IGUAL À PÁGINA INICIAL */
+    /* CABEÇALHO */
 
     header {
       width: 100%;
@@ -582,7 +582,13 @@
     </nav>
 
     <div class="header-right">
-      <input class="search" type="search" placeholder="Buscar...">
+      <input
+        class="search"
+        id="catalog-header-search"
+        type="search"
+        placeholder="Buscar..."
+        aria-label="Buscar obras no catálogo"
+      >
       <a href="index.html#conta" class="profile" aria-label="Minha conta">♙</a>
     </div>
   </header>
@@ -829,11 +835,16 @@
     const count = document.getElementById("result-count");
     const empty = document.getElementById("empty-message");
 
+    const headerSearch = document.getElementById("catalog-header-search");
+    const searchButton = document.getElementById("search-button");
+
     const favoriteKey = "azury-scan-favorites";
 
     let favorites = JSON.parse(
       localStorage.getItem(favoriteKey) || "[]"
     );
+
+    // FAVORITOS
 
     function updateFavorites() {
       document.querySelectorAll(".work-card").forEach(card => {
@@ -865,6 +876,8 @@
         updateFavorites();
       });
     });
+
+    // FILTROS E ORDENAÇÃO
 
     function filterWorks() {
       const term = search.value.toLowerCase().trim();
@@ -918,12 +931,52 @@
       empty.style.display = visibleCards.length ? "none" : "block";
     }
 
-    document.getElementById("search-button").addEventListener("click", filterWorks);
+    // BUSCA PRINCIPAL
 
-    search.addEventListener("input", filterWorks);
+    searchButton.addEventListener("click", filterWorks);
+
+    search.addEventListener("input", () => {
+      headerSearch.value = search.value;
+      filterWorks();
+    });
+
+    search.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        filterWorks();
+      }
+    });
+
+    // BUSCA DO CABEÇALHO
+
+    headerSearch.addEventListener("input", () => {
+      search.value = headerSearch.value;
+      filterWorks();
+    });
+
+    headerSearch.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        search.value = headerSearch.value;
+        filterWorks();
+      }
+    });
+
+    // FILTROS
+
     genre.addEventListener("change", filterWorks);
     status.addEventListener("change", filterWorks);
     sort.addEventListener("change", filterWorks);
+
+    // RECEBER BUSCA DA PÁGINA INICIAL
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get("busca") || "";
+
+    if (initialQuery) {
+      search.value = initialQuery;
+      headerSearch.value = initialQuery;
+    }
+
+    // INICIALIZAÇÃO
 
     updateFavorites();
     filterWorks();
