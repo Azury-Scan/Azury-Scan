@@ -242,8 +242,19 @@
     }
 
     .field input:focus {
-      border-color: var(--blue);
-    }
+  border-color: var(--blue);
+}
+
+/* Mantém o fundo escuro mesmo com preenchimento automático */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus,
+.field input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #0b0e14 inset !important;
+  -webkit-text-fill-color: #f2f4f8 !important;
+  caret-color: #f2f4f8;
+  transition: background-color 999999s ease-in-out 0s;
+}
 
     .main-button {
       width: 100%;
