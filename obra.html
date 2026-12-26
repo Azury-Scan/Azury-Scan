@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Azury Scan | leitura online</title>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     * {
       margin: 0;
@@ -940,6 +942,7 @@
         placeholder="Buscar..."
         aria-label="Buscar obras"
       >
+
       <a href="conta.html" class="profile" id="header-profile" aria-label="Minha conta">
         <svg class="profile-placeholder" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="7.5" r="4.2" fill="currentColor"></circle>
@@ -1188,14 +1191,14 @@
 
   <script>
 
-    // SUPABASE E FOTO DE PERFIL
+    // SUPABASE
 
-    const PROFILE_SUPABASE_URL = "https://zcynhhpcztmjaszejqbn.supabase.co";
-    const PROFILE_SUPABASE_KEY = "sb_publishable_rQqi4U3L4XZG068RTzIqUw_tcZFaC4a";
+    const SUPABASE_URL = "https://zcynhhpcztmjaszejqbn.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_rQqi4U3L4XZG068RTzIqUw_tcZFaC4a";
 
-    const profileSupabase = window.supabase.createClient(
-      PROFILE_SUPABASE_URL,
-      PROFILE_SUPABASE_KEY,
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY,
       {
         auth: {
           persistSession: true,
@@ -1207,7 +1210,18 @@
       }
     );
 
+    // FOTO DE PERFIL
+
     const headerProfile = document.getElementById("header-profile");
+
+    function showProfilePlaceholder() {
+      headerProfile.innerHTML = `
+        <svg class="profile-placeholder" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="7.5" r="4.2" fill="currentColor"></circle>
+          <path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z" fill="currentColor"></path>
+        </svg>
+      `;
+    }
 
     function showProfileAvatar(user) {
       const avatarUrl = user?.user_metadata?.avatar_url;
@@ -1217,277 +1231,210 @@
         image.src = avatarUrl;
         image.alt = "Minha conta";
 
-        image.onerror = () => {
-          headerProfile.innerHTML = `
-            <svg class="profile-placeholder" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="7.5" r="4.2" fill="currentColor"></circle>
-              <path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z" fill="currentColor"></path>
-            </svg>
-          `;
-        };
+        image.onerror = showProfilePlaceholder;
 
         headerProfile.replaceChildren(image);
       } else {
-        headerProfile.innerHTML = `
-          <svg class="profile-placeholder" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="7.5" r="4.2" fill="currentColor"></circle>
-            <path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z" fill="currentColor"></path>
-          </svg>
-        `;
+        showProfilePlaceholder();
       }
     }
 
     async function updateHeaderProfile() {
-      const { data } = await profileSupabase.auth.getSession();
+      const { data } = await supabaseClient.auth.getSession();
       showProfileAvatar(data.session?.user || null);
     }
 
     updateHeaderProfile();
 
-    profileSupabase.auth.onAuthStateChange((_event, session) => {
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
       showProfileAvatar(session?.user || null);
     });
 
-    // OBRAS DE EXEMPLO
-
-    const works = {
-
-      "obra-de-exemplo-01": {
-        title: "Obra de exemplo 01",
-        alternative: "",
-        type: "Manhwa",
-        author: "Não informado",
-        artist: "Não informado",
-        status: "Em andamento",
-        chapters: 35,
-        rating: "9.2",
-        genres: ["Fantasia"],
-        synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
-        color: "linear-gradient(145deg, #19375d, #101722 75%)",
-        cover: "",
-        chapterDates: {}
-      },
-
-      "obra-de-exemplo-02": {
-        title: "Obra de exemplo 02",
-        alternative: "",
-        type: "Manhwa",
-        author: "Não informado",
-        artist: "Não informado",
-        status: "Completo",
-        chapters: 80,
-        rating: "9.7",
-        genres: ["Romance"],
-        synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
-        color: "linear-gradient(145deg, #49345c, #15111f 75%)",
-        cover: "",
-        chapterDates: {}
-      },
-
-      "obra-de-exemplo-03": {
-        title: "Obra de exemplo 03",
-        alternative: "",
-        type: "Manhwa",
-        author: "Não informado",
-        artist: "Não informado",
-        status: "Hiato",
-        chapters: 42,
-        rating: "8.8",
-        genres: ["Aventura"],
-        synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
-        color: "linear-gradient(145deg, #35534c, #101b19 75%)",
-        cover: "",
-        chapterDates: {}
-      },
-
-      "obra-de-exemplo-04": {
-        title: "Obra de exemplo 04",
-        alternative: "",
-        type: "Manhwa",
-        author: "Não informado",
-        artist: "Não informado",
-        status: "Em andamento",
-        chapters: 26,
-        rating: "9.5",
-        genres: ["Yaoi"],
-        synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
-        color: "linear-gradient(145deg, #674044, #211318 75%)",
-        cover: "",
-        chapterDates: {}
-      },
-
-      "obra-de-exemplo-05": {
-        title: "Obra de exemplo 05",
-        alternative: "",
-        type: "Manhwa",
-        author: "Não informado",
-        artist: "Não informado",
-        status: "Completo",
-        chapters: 60,
-        rating: "9.0",
-        genres: ["Mistério"],
-        synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
-        color: "linear-gradient(145deg, #5b512e, #211e13 75%)",
-        cover: "",
-        chapterDates: {}
-      },
-
-      "obra-de-exemplo-06": {
-        title: "Obra de exemplo 06",
-        alternative: "",
-        type: "Manhwa",
-        author: "Não informado",
-        artist: "Não informado",
-        status: "Em andamento",
-        chapters: 18,
-        rating: "8.5",
-        genres: ["Isekai"],
-        synopsis: "A sinopse desta obra será cadastrada aqui. Este espaço será utilizado para apresentar a história, seus personagens e o universo da obra.",
-        color: "linear-gradient(145deg, #304a70, #101722 75%)",
-        cover: "",
-        chapterDates: {}
-      }
-
-    };
-
-    // IDENTIFICAR A OBRA
+    // IDENTIFICAR A OBRA PELO SLUG
 
     const params = new URLSearchParams(window.location.search);
     const requestedWork = params.get("obra") || "";
 
-    function normalizeWorkName(name) {
-      return name
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
-    }
-
-    const matchingWork = Object.entries(works).find(([key, item]) => {
-      return (
-        key === requestedWork ||
-        normalizeWorkName(key) === normalizeWorkName(requestedWork) ||
-        normalizeWorkName(item.title) === normalizeWorkName(requestedWork)
-      );
-    });
-
-    const slug = matchingWork ? matchingWork[0] : requestedWork;
-    const work = matchingWork ? matchingWork[1] : null;
-
-    if (!work) {
-
+    function showWorkNotFound(message) {
       document.querySelector("main").innerHTML = `
         <section>
           <h1 class="section-title">Obra não encontrada</h1>
           <p class="synopsis">
-            Não encontramos essa obra. Volte à página inicial e tente novamente.
+            ${message || "Não encontramos essa obra. Volte ao catálogo e tente novamente."}
           </p>
           <br>
-          <a href="index.html" class="primary-button">
-            Voltar ao início
+          <a href="catalogo.html" class="primary-button">
+            Voltar ao catálogo
           </a>
         </section>
       `;
+    }
 
-    } else {
+    // BUSCAR OBRA NO SUPABASE
 
-      // PREENCHER INFORMAÇÕES
+    async function loadWork() {
 
-      document.title = "Azury Scan / leitura online";
+      if (!requestedWork) {
+        showWorkNotFound("Nenhuma obra foi selecionada.");
+        return;
+      }
+
+      const { data, error } = await supabaseClient
+        .from("works")
+        .select(`
+          id,
+          title,
+          slug,
+          alternative_title,
+          type,
+          author,
+          artist,
+          status,
+          synopsis,
+          cover_url,
+          genres,
+          rating,
+          chapter_count,
+          published
+        `)
+        .eq("slug", requestedWork)
+        .eq("published", true)
+        .maybeSingle();
+
+      if (error) {
+        console.error("Erro ao buscar obra:", error);
+
+        showWorkNotFound(
+          "Não foi possível carregar esta obra. Tente novamente mais tarde."
+        );
+
+        return;
+      }
+
+      if (!data) {
+        showWorkNotFound();
+        return;
+      }
+
+      const work = {
+        id: data.id,
+        title: data.title || "Obra sem título",
+        slug: data.slug,
+        alternative: data.alternative_title || "",
+        type: data.type || "Não informado",
+        author: data.author || "Não informado",
+        artist: data.artist || "Não informado",
+        status: data.status || "Não informado",
+        chapters: Number(data.chapter_count) || 0,
+        rating: Number(data.rating) || 0,
+        genres: Array.isArray(data.genres) ? data.genres : [],
+        synopsis: data.synopsis || "Sinopse ainda não cadastrada.",
+        cover: data.cover_url || ""
+      };
+
+      renderWork(work);
+    }
+
+    // PREENCHER A PÁGINA DA OBRA
+
+    function renderWork(work) {
+
+      const slug = work.slug;
+
+      document.title = work.title + " | Azury Scan";
 
       document.getElementById("work-title").textContent = work.title;
       document.getElementById("breadcrumb-title").textContent = work.title;
       document.getElementById("work-type").textContent = work.type.toUpperCase();
 
       document.getElementById("work-alternative").textContent =
-        work.alternative || "";
+        work.alternative;
 
       document.getElementById("work-status").textContent = work.status;
       document.getElementById("work-author").textContent = work.author;
       document.getElementById("work-artist").textContent = work.artist;
       document.getElementById("work-chapters").textContent = work.chapters;
 
-      document.getElementById("work-rating").textContent = work.rating;
-      document.getElementById("work-synopsis").textContent = work.synopsis;
-      document.getElementById("rating-big").textContent = work.rating;
+      document.getElementById("work-rating").textContent =
+        work.rating.toFixed(1);
 
-      // CAPA DA OBRA
+      document.getElementById("work-synopsis").textContent = work.synopsis;
+
+      document.getElementById("rating-big").textContent =
+        work.rating.toFixed(1);
+
+      // CAPA
 
       const cover = document.getElementById("work-cover");
 
+      function showCoverPlaceholder() {
+        const placeholder = document.createElement("div");
+        placeholder.className = "cover-placeholder";
+        placeholder.textContent = work.title;
+
+        cover.replaceChildren(placeholder);
+      }
+
       if (work.cover) {
         const image = document.createElement("img");
+
         image.src = work.cover;
         image.alt = "Capa de " + work.title;
+
+        image.onerror = showCoverPlaceholder;
+
         cover.replaceChildren(image);
       } else {
-        cover.style.background = work.color;
-        document.getElementById("cover-title").textContent = work.title;
+        showCoverPlaceholder();
       }
 
       // GÊNEROS
 
       const genresContainer = document.getElementById("work-genres");
 
+      genresContainer.innerHTML = "";
+
       work.genres.forEach(genre => {
         const tag = document.createElement("span");
+
         tag.className = "tag";
         tag.textContent = genre;
+
         genresContainer.appendChild(tag);
       });
 
-      // CAPÍTULOS E ORDENAÇÃO
+      // CAPÍTULOS
 
       const chapterList = document.getElementById("chapter-list");
       const sortButton = document.getElementById("sort-button");
 
-      let newestFirst = true;
-
       document.getElementById("chapter-count").textContent =
-        work.chapters + " capítulos";
+        work.chapters + (work.chapters === 1 ? " capítulo" : " capítulos");
+
+      let newestFirst = true;
 
       function renderChapters() {
 
         chapterList.innerHTML = "";
 
-        const visibleChapters = Math.min(work.chapters, 10);
-        const chapters = [];
+        if (work.chapters === 0) {
+          const empty = document.createElement("p");
 
-        for (let i = 1; i <= visibleChapters; i++) {
-          chapters.push(i);
+          empty.className = "empty-message";
+          empty.textContent =
+            "Nenhum capítulo foi disponibilizado ainda.";
+
+          chapterList.appendChild(empty);
+          return;
         }
 
-        if (newestFirst) {
-          chapters.reverse();
-        }
+        const empty = document.createElement("p");
 
-        chapters.forEach(number => {
+        empty.className = "empty-message";
+        empty.textContent =
+          "Os capítulos desta obra serão disponibilizados nesta seção.";
 
-          const chapter = document.createElement("a");
-          chapter.className = "chapter-item";
-
-          chapter.href =
-            "leitor.html?obra=" + encodeURIComponent(slug) +
-            "&capitulo=" + number;
-
-          const name = document.createElement("span");
-          name.className = "chapter-name";
-          name.textContent = "Capítulo " + number;
-
-          const date = document.createElement("span");
-          date.className = "chapter-date";
-          date.textContent =
-            work.chapterDates[number] || "Data não informada";
-
-          chapter.appendChild(name);
-          chapter.appendChild(date);
-
-          chapterList.appendChild(chapter);
-
-        });
-
+        chapterList.appendChild(empty);
       }
 
       sortButton.addEventListener("click", () => {
@@ -1504,7 +1451,7 @@
 
       renderChapters();
 
-      // FAVORITOS COMPARTILHADOS
+      // FAVORITOS
 
       const favoriteKey = "azury-scan-favorites";
       const favoriteButton = document.getElementById("favorite-button");
@@ -1521,7 +1468,6 @@
         if (!Array.isArray(favorites)) {
           favorites = [];
         }
-
       } catch (error) {
         favorites = [];
       }
@@ -1539,7 +1485,6 @@
         `;
 
         favoriteText.textContent = active ? "Favoritado" : "Favoritar";
-
       }
 
       favoriteButton.addEventListener("click", () => {
@@ -1569,13 +1514,11 @@
             if (!Array.isArray(favorites)) {
               favorites = [];
             }
-
           } catch (error) {
             favorites = [];
           }
 
           updateFavoriteButton();
-
         }
 
       });
@@ -1607,10 +1550,14 @@
           continueButton.hidden = true;
 
         }
-
       }
 
       startButton.addEventListener("click", () => {
+
+        if (work.chapters < 1) {
+          alert("Esta obra ainda não possui capítulos disponíveis.");
+          return;
+        }
 
         window.location.href =
           "leitor.html?obra=" + encodeURIComponent(slug) +
@@ -1742,6 +1689,7 @@
         if (comments.length === 0) {
 
           const empty = document.createElement("p");
+
           empty.className = "empty-message";
           empty.textContent =
             "Ainda não há comentários. Seja o primeiro a comentar!";
@@ -1812,7 +1760,6 @@
       });
 
       renderComments();
-
     }
 
     // PESQUISA DO CABEÇALHO
@@ -1832,8 +1779,11 @@
 
     });
 
+    // INICIAR
+
+    loadWork();
+
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </body>
 </html>
