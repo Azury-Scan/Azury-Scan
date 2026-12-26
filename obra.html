@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1336,7 +1337,7 @@
 
     // PREENCHER A PÁGINA DA OBRA
 
-    function renderWork(work) {
+    async function renderWork(work) {
 
       const slug = work.slug;
 
@@ -1358,9 +1359,6 @@
         work.rating.toFixed(1);
 
       document.getElementById("work-synopsis").textContent = work.synopsis;
-
-      document.getElementById("rating-big").textContent =
-        work.rating.toFixed(1);
 
       // CAPA
 
@@ -1604,13 +1602,16 @@
 
       });
 
-      // AVALIAÇÃO COM ESTRELAS
+      // AVALIAÇÃO COM ESTRELAS - SUPABASE
 
-      const ratingKey = "azury-scan-rating-" + slug;
       const starButtons = document.querySelectorAll(".star-button");
       const ratingFeedback = document.getElementById("rating-feedback");
+      const ratingBig = document.getElementById("rating-big");
 
-      let userRating = Number(localStorage.getItem(ratingKey)) || 0;
+      let userRating = 0;
+      let sendingRating = false;
+
+      // Atualizar a aparência das estrelas
 
       function updateStars() {
 
@@ -1628,21 +1629,151 @@
 
       }
 
+      // Buscar média das avaliações dos leitores
+
+      async function loadReaderRatings() {
+
+        const { data, error } = await supabaseClient
+          .from("work_ratings")
+          .select("rating")
+          .eq("work_id", work.id);
+
+        if (error) {
+          console.error("Erro ao carregar avaliações:", error);
+          ratingBig.textContent = "0.0";
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          ratingBig.textContent = "0.0";
+          return;
+        }
+
+        const total = data.reduce((sum, item) => {
+          return sum + Number(item.rating);
+        }, 0);
+
+        const average = total / data.length;
+
+        ratingBig.textContent = Math.min(5, average).toFixed(1);
+      }
+
+      // Buscar avaliação do usuário logado
+
+      async function loadMyRating() {
+
+        const { data: userData, error: userError } =
+          await supabaseClient.auth.getUser();
+
+        if (userError || !userData.user) {
+          userRating = 0;
+          updateStars();
+          return;
+        }
+
+        const { data, error } = await supabaseClient
+          .from("work_ratings")
+          .select("rating")
+          .eq("work_id", work.id)
+          .eq("user_id", userData.user.id)
+          .maybeSingle();
+
+        if (error) {
+          console.error("Erro ao carregar sua avaliação:", error);
+          userRating = 0;
+        } else {
+          userRating = Number(data?.rating) || 0;
+        }
+
+        updateStars();
+      }
+
+      // Enviar ou atualizar avaliação
+
+      async function saveRating(value) {
+
+        if (sendingRating) return;
+
+        const { data: userData, error: userError } =
+          await supabaseClient.auth.getUser();
+
+        if (userError || !userData.user) {
+          alert("Você precisa entrar na sua conta para avaliar esta obra.");
+          window.location.href = "conta.html";
+          return;
+        }
+
+        sendingRating = true;
+
+        starButtons.forEach(button => {
+          button.disabled = true;
+        });
+
+        ratingFeedback.textContent = "Salvando sua avaliação...";
+
+        const { error } = await supabaseClient
+          .from("work_ratings")
+          .upsert(
+            {
+              work_id: work.id,
+              user_id: userData.user.id,
+              rating: value,
+              updated_at: new Date().toISOString()
+            },
+            {
+              onConflict: "work_id,user_id"
+            }
+          );
+
+        if (error) {
+
+          console.error("Erro ao salvar avaliação:", error);
+
+          ratingFeedback.textContent =
+            "Não foi possível salvar. Tente novamente.";
+
+          alert("Não foi possível salvar sua avaliação. Tente novamente.");
+
+        } else {
+
+          userRating = value;
+          updateStars();
+
+          await loadReaderRatings();
+
+          ratingFeedback.textContent =
+            "Sua avaliação foi salva com " + value + " de 5 estrelas.";
+
+        }
+
+        sendingRating = false;
+
+        starButtons.forEach(button => {
+          button.disabled = false;
+        });
+
+      }
+
+      // Eventos das estrelas
+
       starButtons.forEach(button => {
 
         button.addEventListener("click", () => {
 
-          userRating = Number(button.dataset.rating);
+          const value = Number(button.dataset.rating);
 
-          localStorage.setItem(ratingKey, userRating);
+          if (value < 1 || value > 5) return;
 
-          updateStars();
+          saveRating(value);
 
         });
 
       });
 
-      updateStars();
+      // Carregar avaliações do Supabase
+
+      await loadReaderRatings();
+      await loadMyRating();
 
       // DENÚNCIA
 
