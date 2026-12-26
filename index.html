@@ -759,54 +759,49 @@
   <script>
     function moveCarousel(id, direction) {
       const carousel = document.getElementById(id);
+
       carousel.scrollBy({
         left: direction * 350,
         behavior: "smooth"
       });
     }
 
-    // OBRAS: MANTER OS DADOS IGUAIS AOS DO CATÁLOGO
+    // OBRAS
 
     const works = [
       {
         title: "Obra de exemplo 01",
         chapters: 35,
-        latest: 35,
         status: "Em andamento",
         symbol: "✦"
       },
       {
         title: "Obra de exemplo 02",
         chapters: 80,
-        latest: 80,
         status: "Completo",
         symbol: "☾"
       },
       {
         title: "Obra de exemplo 03",
         chapters: 42,
-        latest: 42,
         status: "Hiato",
         symbol: "❖"
       },
       {
         title: "Obra de exemplo 04",
         chapters: 26,
-        latest: 26,
         status: "Em andamento",
         symbol: "◇"
       },
       {
         title: "Obra de exemplo 05",
         chapters: 60,
-        latest: 60,
         status: "Completo",
         symbol: "✧"
       },
       {
         title: "Obra de exemplo 06",
         chapters: 18,
-        latest: 18,
         status: "Em andamento",
         symbol: "☼"
       }
@@ -819,7 +814,10 @@
 
     try {
       favorites = JSON.parse(localStorage.getItem(favoriteKey) || "[]");
-      if (!Array.isArray(favorites)) favorites = [];
+
+      if (!Array.isArray(favorites)) {
+        favorites = [];
+      }
     } catch (error) {
       favorites = [];
     }
@@ -832,6 +830,23 @@
       if (status === "Completo") return "complete";
       if (status === "Hiato") return "hiatus";
       return "";
+    }
+
+    // ATUALIZA TODOS OS CORAÇÕES DA MESMA OBRA
+
+    function updateFavoriteButtons() {
+      document.querySelectorAll(".favorite-btn").forEach(button => {
+        const title = button.dataset.title;
+        const active = favorites.includes(title);
+
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", active);
+
+        button.setAttribute(
+          "aria-label",
+          active ? "Remover dos favoritos" : "Adicionar aos favoritos"
+        );
+      });
     }
 
     function createWorkCard(work) {
@@ -852,22 +867,13 @@
       const button = document.createElement("button");
       button.className = "favorite-btn";
       button.type = "button";
+      button.dataset.title = work.title;
 
       button.innerHTML = `
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
         </svg>
       `;
-
-      function updateButton() {
-        const active = favorites.includes(work.title);
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-pressed", active);
-        button.setAttribute(
-          "aria-label",
-          active ? "Remover dos favoritos" : "Adicionar aos favoritos"
-        );
-      }
 
       button.addEventListener("click", () => {
         if (favorites.includes(work.title)) {
@@ -877,7 +883,7 @@
         }
 
         saveFavorites();
-        updateButton();
+        updateFavoriteButtons();
       });
 
       cover.append(symbol, coverLabel, button);
@@ -888,16 +894,15 @@
       const chapters = document.createElement("p");
       chapters.textContent = work.chapters + " capítulos";
 
-      const latest = document.createElement("p");
-      latest.textContent = "Último capítulo: " + work.latest;
-
       const status = document.createElement("span");
       status.className = "work-status " + statusClass(work.status);
       status.textContent = work.status;
 
-      card.append(cover, title, chapters, latest, status);
+      // AGORA OS CARDS MOSTRAM SOMENTE:
+      // NOME, QUANTIDADE DE CAPÍTULOS E STATUS
 
-      updateButton();
+      card.append(cover, title, chapters, status);
+
       return card;
     }
 
@@ -910,6 +915,8 @@
         section.appendChild(createWorkCard(work));
       });
     });
+
+    updateFavoriteButtons();
 
     // BUSCA DA PÁGINA INICIAL
 
