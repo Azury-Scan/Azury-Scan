@@ -1,1 +1,332 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apoie | Azury Scan</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #080b16;
+      --surface: #10172b;
+      --blue: #668cff;
+      --text: #ffffff;
+      --muted: #a5aec5;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+      background: #0b1020;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: auto;
+      padding: 22px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #fff;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 90px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .support-card {
+      width: 100%;
+      max-width: 720px;
+      padding: 60px 45px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    .support-icon {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(102,140,255,0.12);
+      border-radius: 22px;
+      color: var(--blue);
+      font-size: 36px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 43px);
+      margin-bottom: 20px;
+      letter-spacing: -1.5px;
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    .notice {
+      margin-top: 35px;
+      padding: 23px;
+      background: rgba(102,140,255,0.07);
+      border: 1px solid rgba(102,140,255,0.2);
+      border-radius: 13px;
+    }
+
+    .notice h2 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .notice p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .thanks {
+      margin-top: 30px;
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .thanks span {
+      color: var(--blue);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #0b1020;
+      padding: 35px 30px 20px;
+    }
+
+    .footer-main {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+    }
+
+    .footer-brand h2 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-navigation h3 {
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 35px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: #68738d;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 650px) {
+      .header-content {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      main {
+        padding: 55px 18px;
+      }
+
+      .support-card {
+        padding: 42px 23px;
+      }
+
+      .footer-main {
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .footer-navigation {
+        width: 100%;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="logo">Azury <span>Scan</span></a>
+
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="favoritos.html">Favoritos</a>
+        <a href="index.html#historico">Histórico</a>
+        <a href="apoio.html" class="active">Apoie</a>
+        <a href="index.html#conta">Minha conta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="support-card">
+
+      <div class="support-icon">♡</div>
+
+      <div class="eyebrow">Faça parte dessa história</div>
+
+      <h1>Apoie a Azury Scan!</h1>
+
+      <p class="description">
+        A Azury Scan está crescendo e cada pessoa que acompanha
+        nosso trabalho faz parte dessa jornada.
+        Existem várias formas de nos apoiar!
+      </p>
+
+      <div class="notice">
+        <h2>Ainda não temos uma chave Pix!</h2>
+
+        <p>
+          Mas você já pode apoiar a Azury Scan interagindo com
+          nossas publicações, acompanhando nossas redes sociais
+          e compartilhando nosso trabalho com outras pessoas.
+        </p>
+      </div>
+
+      <p class="thanks">
+        Todo apoio faz a diferença.<br>
+        <span>Obrigado por fazer parte do nosso universo! 💙</span>
+      </p>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <h2>Azury Scan</h2>
+        <p><a href="#">Discord ↗</a></p>
+      </div>
+
+      <div class="footer-navigation">
+        <h3>NAVEGAÇÃO</h3>
+
+        <div class="footer-links">
+          <a href="catalogo.html">Catálogo</a>
+          <a href="apoio.html">Apoie</a>
+          <a href="index.html#conta">Minha conta</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      AZURY SCAN © 2026
+    </div>
+  </footer>
+
+</body>
+</html>
