@@ -1,39 +1,1067 @@
 
-<footer>
-  <div class="footer-content">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | Azury Scan</title>
 
-    <div>
-      <div class="footer-brand">Azury Scan</div>
-      <a class="discord" href="#">Discord</a>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #080a0e;
+      --surface: #10141c;
+      --surface2: #171d28;
+      --blue: #579bff;
+      --text: #f2f4f8;
+      --muted: #8993a3;
+      --border: rgba(255,255,255,.08);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    header {
+      width: 100%;
+      min-height: 78px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #19375d, #579bff);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 21px;
+      box-shadow: 0 0 18px rgba(87,155,255,.18);
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      flex: 1;
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #aab2c0;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: .2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--blue);
+    }
+
+    nav svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .search {
+      width: 190px;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: white;
+      outline: none;
+      font-size: 12px;
+    }
+
+    .search:focus {
+      border-color: var(--blue);
+    }
+
+    .profile {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: #b8c5d8;
+      font-size: 17px;
+    }
+
+    main {
+      max-width: 1450px;
+      margin: auto;
+      padding: 55px 5% 80px;
+      min-height: 65vh;
+    }
+
+    .page-heading {
+      margin-bottom: 30px;
+    }
+
+    .page-heading h1 {
+      font-size: 32px;
+      margin-bottom: 9px;
+    }
+
+    .page-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .filters {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 32px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 17px;
+    }
+
+    .search-row input {
+      flex: 1;
+      min-width: 0;
+      background: #0b111a;
+      color: white;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 13px 15px;
+      outline: none;
+    }
+
+    .search-row input:focus,
+    .filter-group select:focus {
+      border-color: var(--blue);
+    }
+
+    .search-row button {
+      background: var(--blue);
+      color: #07111f;
+      border: none;
+      border-radius: 7px;
+      padding: 0 23px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .search-row button:hover {
+      background: #83b5ff;
+    }
+
+    .filter-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-group label {
+      color: #aab6c5;
+      font-size: 12px;
+    }
+
+    .filter-group select {
+      width: 100%;
+      padding: 12px;
+      background: #0b111a;
+      color: white;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .catalog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 15px;
+    }
+
+    .catalog-top h2 {
+      font-size: 19px;
+    }
+
+    #result-count {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 24px 17px;
+    }
+
+    .work-card {
+      min-width: 0;
+      position: relative;
+    }
+
+    .cover {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 15px;
+      background: linear-gradient(145deg, #183b60, #101722 70%);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .cover span {
+      font-size: 19px;
+      font-weight: bold;
+      line-height: 1.3;
+      text-shadow: 0 2px 8px #000;
+    }
+
+    .work-card:nth-child(2) .cover {
+      background: linear-gradient(145deg, #49345c, #15111f 75%);
+    }
+
+    .work-card:nth-child(3) .cover {
+      background: linear-gradient(145deg, #35534c, #101b19 75%);
+    }
+
+    .work-card:nth-child(4) .cover {
+      background: linear-gradient(145deg, #674044, #211318 75%);
+    }
+
+    .work-card:nth-child(5) .cover {
+      background: linear-gradient(145deg, #5b512e, #211e13 75%);
+    }
+
+    .work-card:nth-child(6) .cover {
+      background: linear-gradient(145deg, #304a70, #101722 75%);
+    }
+
+    /* CORAÇÃO DOS FAVORITOS */
+
+    .favorite-btn {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+      background: rgba(8,10,14,.85);
+      color: white;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 2;
+      transition: .2s;
+    }
+
+    .favorite-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: transparent;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: .2s;
+    }
+
+    .favorite-btn:hover {
+      border-color: var(--blue);
+      transform: scale(1.12);
+    }
+
+    .favorite-btn.active {
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .favorite-btn.active svg {
+      fill: currentColor;
+    }
+
+    .work-info {
+      padding-top: 11px;
+    }
+
+    .work-info h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .work-info p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .work-status {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 10px;
+      color: #83baff;
+      background: #193653;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .work-status.complete {
+      color: #85d6a6;
+      background: #173b2b;
+    }
+
+    .work-status.hiatus {
+      color: #f0c779;
+      background: #45351b;
+    }
+
+    .empty-message {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 60px 10px;
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      background: #0b0e14;
+      border-top: 1px solid var(--border);
+      padding: 35px 5% 20px;
+    }
+
+    .footer-content {
+      max-width: 1350px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      padding-bottom: 30px;
+    }
+
+    .footer-brand {
+      font-size: 19px;
+      font-weight: bold;
+      margin-bottom: 13px;
+    }
+
+    .discord {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-navigation h3 {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 13px;
+      color: #b8c0cc;
+      font-size: 13px;
+    }
+
+    .footer-links a:hover,
+    footer a:hover {
+      color: var(--blue);
+    }
+
+    .footer-bottom {
+      max-width: 1350px;
+      margin: auto;
+      padding-top: 19px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #788393;
+      font-size: 11px;
+    }
+
+    @media (max-width: 1050px) {
+      header {
+        gap: 18px;
+        padding: 0 3%;
+      }
+
+      nav {
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .search {
+        width: 145px;
+      }
+
+      .works-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      header {
+        min-height: auto;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .brand {
+        margin-right: auto;
+      }
+
+      .header-right {
+        margin-left: 0;
+      }
+
+      nav {
+        order: 3;
+        width: 100%;
+        flex: 1 1 100%;
+        overflow-x: auto;
+        padding: 5px 0;
+        gap: 21px;
+        scrollbar-width: none;
+      }
+
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .search {
+        width: 145px;
+      }
+
+      .filter-options {
+        grid-template-columns: 1fr;
+      }
+
+      .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 13px;
+      }
+
+      main {
+        padding-top: 35px;
+      }
+
+      .page-heading h1 {
+        font-size: 27px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .brand-name {
+        font-size: 17px;
+      }
+
+      .search {
+        width: 115px;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <div class="logo">✦</div>
+      <div class="brand-name">Azury <span>Scan</span></div>
+    </a>
+
+    <nav>
+      <a href="index.html">
+        <svg viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7"></path>
+          <path d="M5 9v12h14V9"></path>
+          <path d="M9 21v-7h6v7"></path>
+        </svg>
+        Início
+      </a>
+
+      <a href="catalogo.html" class="active">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-4-4"></path>
+        </svg>
+        Explorar
+      </a>
+
+      <a href="favoritos.html">
+        <svg viewBox="0 0 24 24">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+        </svg>
+        Favoritos
+      </a>
+
+      <a href="index.html#historico">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+          <path d="M3 4v5h5"></path>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+        Histórico
+      </a>
+
+      <a href="index.html#apoie">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.5-8 11-8 11Z"></path>
+          <path d="M12 8v7"></path>
+          <path d="M8.5 11.5h7"></path>
+        </svg>
+        Apoie
+      </a>
+    </nav>
+
+    <div class="header-right">
+      <input
+        class="search"
+        id="catalog-header-search"
+        type="search"
+        placeholder="Buscar..."
+        aria-label="Buscar obras no catálogo"
+      >
+      <a href="index.html#conta" class="profile" aria-label="Minha conta">♙</a>
     </div>
+  </header>
 
-    <div class="footer-navigation">
-      <h3>NAVEGAÇÃO</h3>
-      <div class="footer-links">
-        <a href="index.html">Início</a>
-        <a href="catalogo.html">Catálogo</a>
-        <a href="favoritos.html">Favoritos</a>
-        <a href="index.html#historico">Histórico</a>
+  <main>
+
+    <section class="page-heading">
+      <h1>Catálogo</h1>
+      <p>Explore histórias, encontre novas obras e acompanhe seus capítulos favoritos.</p>
+    </section>
+
+    <section class="filters">
+
+      <div class="search-row">
+        <input
+          type="search"
+          id="search"
+          placeholder="Pesquisar pelo título..."
+        >
+        <button id="search-button">Buscar</button>
       </div>
-    </div>
 
-    <div class="footer-navigation">
-      <h3>APOIE</h3>
-      <div class="footer-links">
-        <a href="index.html#apoie">Apoie o projeto</a>
+      <div class="filter-options">
+
+        <div class="filter-group">
+          <label for="genre">Gênero</label>
+          <select id="genre">
+            <option value="">Todos os gêneros</option>
+            <option>Ação</option>
+            <option>Artes marciais</option>
+            <option>Aventura</option>
+            <option>Comédia</option>
+            <option>Cultivo</option>
+            <option>Drama</option>
+            <option>Escolar</option>
+            <option>Esporte</option>
+            <option>Fantasia</option>
+            <option>Histórico</option>
+            <option>Isekai</option>
+            <option>Mistério</option>
+            <option>Reencarnação</option>
+            <option>Romance</option>
+            <option>Sistema</option>
+            <option>Slice of Life</option>
+            <option>Sobrenatural</option>
+            <option>Terror</option>
+            <option>Yaoi</option>
+            <option>Yuri</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sort">Ordenar por</label>
+          <select id="sort">
+            <option value="new">Novas obras</option>
+            <option value="chapters">Últimos capítulos</option>
+            <option value="views">Mais lidas</option>
+            <option value="trending">Em alta</option>
+            <option value="rating">Melhor nota</option>
+            <option value="az">A a Z</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="">Todos os status</option>
+            <option>Em andamento</option>
+            <option>Completo</option>
+            <option>Hiato</option>
+          </select>
+        </div>
+
       </div>
-    </div>
+    </section>
 
-    <div class="footer-navigation">
-      <h3>CONTA</h3>
-      <div class="footer-links">
-        <a href="index.html#conta">Minha conta</a>
+    <section>
+      <div class="catalog-top">
+        <h2>Todas as obras</h2>
+        <span id="result-count"></span>
       </div>
+
+      <div class="works-grid" id="works-grid">
+
+        <article class="work-card"
+          data-title="Obra de exemplo 01"
+          data-genre="Fantasia"
+          data-status="Em andamento"
+          data-chapters="35"
+          data-views="100"
+          data-trending="5"
+          data-rating="9.2">
+          <div class="cover">
+            <span>Obra de exemplo 01</span>
+            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="work-info">
+            <h3>Obra de exemplo 01</h3>
+            <p>35 capítulos</p>
+            <span class="work-status">Em andamento</span>
+          </div>
+        </article>
+
+        <article class="work-card"
+          data-title="Obra de exemplo 02"
+          data-genre="Romance"
+          data-status="Completo"
+          data-chapters="80"
+          data-views="250"
+          data-trending="8"
+          data-rating="9.7">
+          <div class="cover">
+            <span>Obra de exemplo 02</span>
+            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="work-info">
+            <h3>Obra de exemplo 02</h3>
+            <p>80 capítulos</p>
+            <span class="work-status complete">Completo</span>
+          </div>
+        </article>
+
+        <article class="work-card"
+          data-title="Obra de exemplo 03"
+          data-genre="Aventura"
+          data-status="Hiato"
+          data-chapters="42"
+          data-views="180"
+          data-trending="9"
+          data-rating="8.8">
+          <div class="cover">
+            <span>Obra de exemplo 03</span>
+            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="work-info">
+            <h3>Obra de exemplo 03</h3>
+            <p>42 capítulos</p>
+            <span class="work-status hiatus">Hiato</span>
+          </div>
+        </article>
+
+        <article class="work-card"
+          data-title="Obra de exemplo 04"
+          data-genre="Yaoi"
+          data-status="Em andamento"
+          data-chapters="26"
+          data-views="300"
+          data-trending="10"
+          data-rating="9.5">
+          <div class="cover">
+            <span>Obra de exemplo 04</span>
+            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="work-info">
+            <h3>Obra de exemplo 04</h3>
+            <p>26 capítulos</p>
+            <span class="work-status">Em andamento</span>
+          </div>
+        </article>
+
+        <article class="work-card"
+          data-title="Obra de exemplo 05"
+          data-genre="Mistério"
+          data-status="Completo"
+          data-chapters="60"
+          data-views="150"
+          data-trending="6"
+          data-rating="9.0">
+          <div class="cover">
+            <span>Obra de exemplo 05</span>
+            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="work-info">
+            <h3>Obra de exemplo 05</h3>
+            <p>60 capítulos</p>
+            <span class="work-status complete">Completo</span>
+          </div>
+        </article>
+
+        <article class="work-card"
+          data-title="Obra de exemplo 06"
+          data-genre="Isekai"
+          data-status="Em andamento"
+          data-chapters="18"
+          data-views="90"
+          data-trending="4"
+          data-rating="8.5">
+          <div class="cover">
+            <span>Obra de exemplo 06</span>
+            <button class="favorite-btn" type="button" aria-label="Adicionar aos favoritos" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="work-info">
+            <h3>Obra de exemplo 06</h3>
+            <p>18 capítulos</p>
+            <span class="work-status">Em andamento</span>
+          </div>
+        </article>
+
+        <p class="empty-message" id="empty-message">
+          Nenhuma obra encontrada. Tente mudar sua busca ou seus filtros.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+
+      <div>
+        <div class="footer-brand">Azury Scan</div>
+        <a class="discord" href="#">Discord</a>
+      </div>
+
+      <div class="footer-navigation">
+        <h3>NAVEGAÇÃO</h3>
+        <div class="footer-links">
+          <a href="index.html">Início</a>
+          <a href="catalogo.html">Catálogo</a>
+          <a href="favoritos.html">Favoritos</a>
+          <a href="index.html#historico">Histórico</a>
+        </div>
+      </div>
+
+      <div class="footer-navigation">
+        <h3>APOIE</h3>
+        <div class="footer-links">
+          <a href="index.html#apoie">Apoie o projeto</a>
+        </div>
+      </div>
+
+      <div class="footer-navigation">
+        <h3>CONTA</h3>
+        <div class="footer-links">
+          <a href="index.html#conta">Minha conta</a>
+        </div>
+      </div>
+
     </div>
 
-  </div>
+    <div class="footer-bottom">
+      <span>AZURY SCAN © 2026</span>
+    </div>
+  </footer>
 
-  <div class="footer-bottom">
-    <span>AZURY SCAN © 2026</span>
-  </div>
-</footer>
+  <script>
+    const search = document.getElementById("search");
+    const genre = document.getElementById("genre");
+    const sort = document.getElementById("sort");
+    const status = document.getElementById("status");
+    const grid = document.getElementById("works-grid");
+    const count = document.getElementById("result-count");
+    const empty = document.getElementById("empty-message");
+
+    const headerSearch = document.getElementById("catalog-header-search");
+    const searchButton = document.getElementById("search-button");
+
+    const favoriteKey = "azury-scan-favorites";
+
+    // CARREGAR FAVORITOS
+
+    let favorites = [];
+
+    try {
+      favorites = JSON.parse(
+        localStorage.getItem(favoriteKey) || "[]"
+      );
+
+      if (!Array.isArray(favorites)) {
+        favorites = [];
+      }
+    } catch (error) {
+      favorites = [];
+    }
+
+    const originalCards = [
+      ...document.querySelectorAll(".work-card")
+    ];
+
+    // FAVORITOS COMPARTILHADOS PELO NOME DA OBRA
+
+    function updateFavorites() {
+      originalCards.forEach(card => {
+        const title = card.dataset.title;
+        const button = card.querySelector(".favorite-btn");
+        const active = favorites.includes(title);
+
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", active);
+        button.setAttribute(
+          "aria-label",
+          active ? "Remover dos favoritos" : "Adicionar aos favoritos"
+        );
+      });
+    }
+
+    document.querySelectorAll(".favorite-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        const title = button.closest(".work-card").dataset.title;
+
+        if (favorites.includes(title)) {
+          favorites = favorites.filter(item => item !== title);
+        } else {
+          favorites.push(title);
+        }
+
+        localStorage.setItem(
+          favoriteKey,
+          JSON.stringify(favorites)
+        );
+
+        updateFavorites();
+      });
+    });
+
+    // FILTROS E ORDENAÇÃO
+
+    function filterWorks() {
+      const term = search.value.trim().toLowerCase();
+      const selectedGenre = genre.value;
+      const selectedStatus = status.value;
+
+      let visibleCards = originalCards.filter(card => {
+        const title = card.dataset.title.toLowerCase();
+
+        const matchesTitle = title.includes(term);
+        const matchesGenre =
+          !selectedGenre || card.dataset.genre === selectedGenre;
+        const matchesStatus =
+          !selectedStatus || card.dataset.status === selectedStatus;
+
+        return matchesTitle && matchesGenre && matchesStatus;
+      });
+
+      const sortValue = sort.value;
+
+      visibleCards.sort((a, b) => {
+        if (sortValue === "az") {
+          return a.dataset.title.localeCompare(b.dataset.title);
+        }
+
+        const fields = {
+          chapters: "chapters",
+          views: "views",
+          trending: "trending",
+          rating: "rating"
+        };
+
+        if (sortValue === "new") {
+          return originalCards.indexOf(a) - originalCards.indexOf(b);
+        }
+
+        const field = fields[sortValue];
+
+        return Number(b.dataset[field]) - Number(a.dataset[field]);
+      });
+
+      originalCards.forEach(card => {
+        card.style.display = "none";
+      });
+
+      visibleCards.forEach(card => {
+        card.style.display = "";
+        grid.insertBefore(card, empty);
+      });
+
+      count.textContent =
+        visibleCards.length +
+        (visibleCards.length === 1 ? " obra" : " obras");
+
+      empty.style.display =
+        visibleCards.length === 0 ? "block" : "none";
+    }
+
+    // SINCRONIZAR AS DUAS BUSCAS
+
+    function syncSearch(value) {
+      search.value = value;
+      headerSearch.value = value;
+      filterWorks();
+    }
+
+    search.addEventListener("input", () => {
+      syncSearch(search.value);
+    });
+
+    search.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        syncSearch(search.value);
+      }
+    });
+
+    searchButton.addEventListener("click", () => {
+      syncSearch(search.value);
+    });
+
+    headerSearch.addEventListener("input", () => {
+      syncSearch(headerSearch.value);
+    });
+
+    headerSearch.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        syncSearch(headerSearch.value);
+      }
+    });
+
+    genre.addEventListener("change", filterWorks);
+    status.addEventListener("change", filterWorks);
+    sort.addEventListener("change", filterWorks);
+
+    // RECEBER BUSCA DA PÁGINA INICIAL
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get("busca") || "";
+
+    if (initialQuery) {
+      search.value = initialQuery;
+      headerSearch.value = initialQuery;
+    }
+
+    updateFavorites();
+    filterWorks();
+  </script>
+
+</body>
+</html>
