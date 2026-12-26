@@ -1566,57 +1566,56 @@
     });
 
     // VERIFICAR SESSÃO EXISTENTE
-    async function initializeAccount() {
-      const { data, error } = await supabaseClient.auth.getSession();
+   async function initializeAccount() {
+  const { data, error } = await supabaseClient.auth.getSession();
 
-      if (error) {
-        showMessage("Não foi possível verificar sua sessão.", "error");
-        return;
-      }
+  if (error) {
+    showMessage("Não foi possível verificar sua sessão.", "error");
+    return;
+  }
 
-      if (data.session) {
-        await updateAccount(data.session.user);
-      } else {
-        updateHeaderProfile(null);
-      }
+  if (data.session) {
+    await updateAccount(data.session.user);
+  } else {
+    updateHeaderProfile(null);
+  }
 
-      // Verifica se o usuário chegou pelo link de recuperação
-      if (window.location.hash.includes("type=recovery")) {
-        authArea.classList.remove("hidden");
-        loggedArea.classList.add("hidden");
+  // Verifica se chegou pelo link de recuperação
+  if (window.location.hash.includes("type=recovery")) {
+    authArea.classList.remove("hidden");
+    loggedArea.classList.add("hidden");
 
-        loginForm.classList.add("hidden");
-        signupForm.classList.add("hidden");
-        recoveryForm.classList.add("hidden");
-        newPasswordForm.classList.remove("hidden");
+    loginForm.classList.add("hidden");
+    signupForm.classList.add("hidden");
+    recoveryForm.classList.add("hidden");
+    newPasswordForm.classList.remove("hidden");
 
-        googleLoginArea.classList.add("hidden");
+    googleLoginArea.classList.add("hidden");
 
-        loginTab.classList.add("hidden");
-        signupTab.classList.add("hidden");
-      }
-    }
+    loginTab.classList.add("hidden");
+    signupTab.classList.add("hidden");
+  }
+}
 
-    // ATUALIZA A TELA QUANDO O LOGIN MUDA
-    supabaseClient.auth.onAuthStateChange(function(event, session) {
-      if (event === "SIGNED_IN" && session) {
-        updateAccount(session.user);
-      }
+supabaseClient.auth.onAuthStateChange(async function(event, session) {
+  if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && session) {
+    await updateAccount(session.user);
+  }
 
-      if (event === "SIGNED_OUT") {
-        currentUser = null;
-        loggedArea.classList.add("hidden");
-        authArea.classList.remove("hidden");
-        updateHeaderProfile(null);
-        showLogin();
-      }
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+    loggedArea.classList.add("hidden");
+    authArea.classList.remove("hidden");
+    updateHeaderProfile(null);
+    showLogin();
+  }
 
-      if (event === "USER_UPDATED" && session) {
-        updateAccount(session.user);
-      }
-    });
+  if (event === "USER_UPDATED" && session) {
+    await updateAccount(session.user);
+  }
+});
 
-    initializeAccount();
+initializeAccount();
   </script>
 
 </body>
