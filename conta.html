@@ -155,7 +155,7 @@
       font-size: 17px;
     }
 
-    /* CONTEÚDO DA CONTA */
+    /* CONTEÚDO */
 
     main {
       flex: 1;
@@ -173,6 +173,10 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
+    }
+
+    .account-box:has(.profile-settings:not(.hidden)) {
+      max-width: 560px;
     }
 
     .account-box h1 {
@@ -314,20 +318,151 @@
       color: var(--blue);
     }
 
-    .account-info {
-      text-align: center;
+    /* PERFIL DA CONTA */
+
+    .profile-settings {
+      text-align: left;
     }
 
-    .account-info h2 {
-      margin-bottom: 10px;
+    .profile-settings h1 {
+      font-size: 27px;
+      margin-bottom: 27px;
     }
 
-    .account-info p {
+    .home-button {
+      display: inline-block;
       color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 28px;
+      transition: .2s;
+    }
+
+    .home-button:hover {
+      color: var(--blue);
+    }
+
+    .avatar-area {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      margin-bottom: 30px;
+    }
+
+    .avatar-preview {
+      width: 95px;
+      height: 95px;
+      border-radius: 50%;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      color: #aabbd2;
+      font-size: 38px;
+    }
+
+    .avatar-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .upload-button {
+      background: var(--blue);
+      color: #07111f;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .upload-button:hover {
+      background: #83b5ff;
+    }
+
+    .upload-button:disabled,
+    .remove-photo:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .remove-photo {
+      background: none;
+      border: none;
+      color: #858d99;
+      font-size: 11px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .remove-photo:hover {
+      color: var(--blue);
+    }
+
+    .profile-field {
+      margin-bottom: 18px;
+    }
+
+    .profile-field label {
+      display: block;
+      margin-bottom: 9px;
+      color: #cbd3e1;
+      font-size: 13px;
+    }
+
+    .profile-field input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      outline: none;
+      background: #0b0e14;
+      color: white;
       font-size: 14px;
-      margin-bottom: 25px;
-      line-height: 1.6;
+    }
+
+    .profile-field input:focus {
+      border-color: var(--blue);
+    }
+
+    .email-section {
+      border-top: 1px solid var(--border);
+      margin-top: 28px;
+      padding-top: 22px;
+    }
+
+    .email-section label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .email-section p {
+      color: #dce3ee;
+      font-size: 14px;
       overflow-wrap: anywhere;
+    }
+
+    .profile-settings .logout-button {
+      margin-top: 25px;
+      background: #202733;
+      color: #d5dce7;
+    }
+
+    .profile-settings .logout-button:hover {
+      background: #303b4c;
     }
 
     /* RODAPÉ */
@@ -494,6 +629,11 @@
 
       .account-box {
         padding: 25px 20px;
+      }
+
+      .avatar-preview {
+        width: 80px;
+        height: 80px;
       }
 
       .footer-bottom {
@@ -687,16 +827,83 @@
       </div>
 
       <!-- CONTA LOGADA -->
-      <div id="logged-area" class="account-info hidden">
-        <h1>Minha conta</h1>
-        <h2 id="user-name">Olá!</h2>
-        <p id="user-email"></p>
+      <div id="logged-area" class="profile-settings hidden">
+
+        <a href="index.html" class="home-button">
+          ← Voltar para o início
+        </a>
+
+        <h1>Conta</h1>
+
+        <div class="avatar-area">
+
+          <div class="avatar-preview" id="avatar-preview">
+            ♙
+          </div>
+
+          <div class="avatar-actions">
+
+            <input
+              type="file"
+              id="avatar-input"
+              accept="image/png,image/jpeg,image/webp"
+              class="hidden"
+            >
+
+            <button
+              type="button"
+              class="upload-button"
+              id="upload-avatar-button"
+            >
+              Enviar foto
+            </button>
+
+            <button
+              type="button"
+              class="remove-photo"
+              id="remove-avatar-button"
+            >
+              Remover foto
+            </button>
+
+          </div>
+        </div>
 
         <div id="logged-message" class="message"></div>
 
-        <button class="main-button" id="logout-button" type="button">
+        <form id="profile-form">
+
+          <div class="profile-field">
+            <label for="display-name">Nome de exibição</label>
+
+            <input
+              type="text"
+              id="display-name"
+              maxlength="30"
+              required
+              autocomplete="nickname"
+            >
+          </div>
+
+          <button class="main-button" id="save-profile-button" type="submit">
+            Salvar
+          </button>
+
+        </form>
+
+        <div class="email-section">
+          <label>E-mail conectado</label>
+          <p id="user-email"></p>
+        </div>
+
+        <button
+          class="main-button logout-button"
+          id="logout-button"
+          type="button"
+        >
           Sair da conta
         </button>
+
       </div>
 
     </section>
@@ -764,6 +971,14 @@
     const message = document.getElementById("message");
     const authArea = document.getElementById("auth-area");
     const loggedArea = document.getElementById("logged-area");
+
+    // ELEMENTOS DO PERFIL
+    const profileForm = document.getElementById("profile-form");
+    const displayNameInput = document.getElementById("display-name");
+    const avatarInput = document.getElementById("avatar-input");
+    const avatarPreview = document.getElementById("avatar-preview");
+
+    let currentUser = null;
 
     // MENSAGENS
     function showMessage(text, type = "success") {
@@ -913,7 +1128,7 @@
       const email = document.getElementById("recovery-email").value.trim();
 
       const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.origin + "/conta.html"
+        redirectTo: "https://azury-scan.github.io/Azury-Scan/conta.html"
       });
 
       if (error) {
@@ -956,18 +1171,223 @@
       showMessage("Senha alterada com sucesso! Faça login com sua nova senha.", "success");
     });
 
+    // MOSTRAR FOTO
+    function showAvatar(url) {
+      avatarPreview.innerHTML = "";
+
+      if (url) {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Foto de perfil";
+
+        img.onerror = function() {
+          avatarPreview.textContent = "♙";
+        };
+
+        avatarPreview.appendChild(img);
+      } else {
+        avatarPreview.textContent = "♙";
+      }
+    }
+
     // MOSTRAR CONTA LOGADA
     async function updateAccount(user) {
       if (!user) return;
 
+      currentUser = user;
+
       authArea.classList.add("hidden");
       loggedArea.classList.remove("hidden");
 
-      const name = user.user_metadata?.display_name || "Leitor";
+      displayNameInput.value =
+        user.user_metadata?.display_name || "Leitor";
 
-      document.getElementById("user-name").textContent = "Olá, " + name + "!";
-      document.getElementById("user-email").textContent = user.email;
+      document.getElementById("user-email").textContent =
+        user.email || "";
+
+      showAvatar(user.user_metadata?.avatar_url || null);
     }
+
+    // SALVAR NOME DE EXIBIÇÃO
+    profileForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const name = displayNameInput.value.trim();
+
+      if (!name) {
+        showLoggedMessage("Digite um nome de exibição.", "error");
+        return;
+      }
+
+      const button = document.getElementById("save-profile-button");
+
+      button.disabled = true;
+      button.textContent = "Salvando...";
+
+      const { data, error } = await supabaseClient.auth.updateUser({
+        data: {
+          display_name: name
+        }
+      });
+
+      button.disabled = false;
+      button.textContent = "Salvar";
+
+      if (error) {
+        showLoggedMessage("Não foi possível salvar o nome.", "error");
+        return;
+      }
+
+      currentUser = data.user;
+
+      showLoggedMessage("Nome de exibição atualizado!", "success");
+    });
+
+    // ABRIR SELEÇÃO DE FOTO
+    document.getElementById("upload-avatar-button")
+      .addEventListener("click", function() {
+        avatarInput.click();
+      });
+
+    // ENVIAR FOTO
+    avatarInput.addEventListener("change", async function() {
+      const file = avatarInput.files[0];
+
+      if (!file || !currentUser) return;
+
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ];
+
+      if (!allowedTypes.includes(file.type)) {
+        showLoggedMessage("Escolha uma imagem JPG, PNG ou WebP.", "error");
+        avatarInput.value = "";
+        return;
+      }
+
+      if (file.size > 3 * 1024 * 1024) {
+        showLoggedMessage("A imagem deve ter no máximo 3 MB.", "error");
+        avatarInput.value = "";
+        return;
+      }
+
+      const button = document.getElementById("upload-avatar-button");
+
+      button.disabled = true;
+      button.textContent = "Enviando...";
+
+      const extension = file.type === "image/jpeg"
+        ? "jpg"
+        : file.type.split("/")[1];
+
+      const path = currentUser.id + "/avatar." + extension;
+
+      const oldPath = currentUser.user_metadata?.avatar_path;
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from("avatars")
+        .upload(path, file, {
+          upsert: true,
+          contentType: file.type
+        });
+
+      if (uploadError) {
+        showLoggedMessage(
+          "Não foi possível enviar a foto. O armazenamento ainda precisa ser configurado.",
+          "error"
+        );
+
+        button.disabled = false;
+        button.textContent = "Enviar foto";
+        avatarInput.value = "";
+        return;
+      }
+
+      const { data: publicData } = supabaseClient.storage
+        .from("avatars")
+        .getPublicUrl(path);
+
+      const avatarUrl = publicData.publicUrl + "?t=" + Date.now();
+
+      const { data, error } = await supabaseClient.auth.updateUser({
+        data: {
+          avatar_url: avatarUrl,
+          avatar_path: path
+        }
+      });
+
+      if (error) {
+        showLoggedMessage(
+          "A foto foi enviada, mas não foi possível atualizar o perfil.",
+          "error"
+        );
+      } else {
+        currentUser = data.user;
+        showAvatar(avatarUrl);
+        showLoggedMessage("Foto de perfil atualizada!", "success");
+
+        if (oldPath && oldPath !== path) {
+          await supabaseClient.storage
+            .from("avatars")
+            .remove([oldPath]);
+        }
+      }
+
+      button.disabled = false;
+      button.textContent = "Enviar foto";
+      avatarInput.value = "";
+    });
+
+    // REMOVER FOTO
+    document.getElementById("remove-avatar-button")
+      .addEventListener("click", async function() {
+        if (!currentUser) return;
+
+        const path = currentUser.user_metadata?.avatar_path;
+
+        if (!path) {
+          showLoggedMessage("Você ainda não possui uma foto de perfil.", "error");
+          return;
+        }
+
+        const button = document.getElementById("remove-avatar-button");
+
+        button.disabled = true;
+        button.textContent = "Removendo...";
+
+        const { error: removeError } = await supabaseClient.storage
+          .from("avatars")
+          .remove([path]);
+
+        if (removeError) {
+          showLoggedMessage("Não foi possível remover a foto.", "error");
+          button.disabled = false;
+          button.textContent = "Remover foto";
+          return;
+        }
+
+        const { data, error } = await supabaseClient.auth.updateUser({
+          data: {
+            avatar_url: null,
+            avatar_path: null
+          }
+        });
+
+        button.disabled = false;
+        button.textContent = "Remover foto";
+
+        if (error) {
+          showLoggedMessage("Não foi possível atualizar o perfil.", "error");
+          return;
+        }
+
+        currentUser = data.user;
+        showAvatar(null);
+
+        showLoggedMessage("Foto removida com sucesso!", "success");
+      });
 
     // SAIR DA CONTA
     document.getElementById("logout-button").addEventListener("click", async function() {
@@ -978,11 +1398,13 @@
         return;
       }
 
+      currentUser = null;
       loggedArea.classList.add("hidden");
       authArea.classList.remove("hidden");
       showLogin();
       loginForm.reset();
       signupForm.reset();
+      showAvatar(null);
     });
 
     // VERIFICAR SESSÃO EXISTENTE
@@ -1014,15 +1436,20 @@
     }
 
     // ATUALIZA A TELA QUANDO O LOGIN MUDA
-    supabaseClient.auth.onAuthStateChange(async function(event, session) {
+    supabaseClient.auth.onAuthStateChange(function(event, session) {
       if (event === "SIGNED_IN" && session) {
-        await updateAccount(session.user);
+        updateAccount(session.user);
       }
 
       if (event === "SIGNED_OUT") {
+        currentUser = null;
         loggedArea.classList.add("hidden");
         authArea.classList.remove("hidden");
         showLogin();
+      }
+
+      if (event === "USER_UPDATED" && session) {
+        updateAccount(session.user);
       }
     });
 
