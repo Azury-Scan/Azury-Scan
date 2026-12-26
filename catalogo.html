@@ -728,6 +728,7 @@
       <div class="works-grid" id="works-grid">
 
         <article class="work-card"
+          data-slug="obra-de-exemplo-01"
           data-title="Obra de exemplo 01"
           data-genre="Fantasia"
           data-status="Em andamento"
@@ -751,6 +752,7 @@
         </article>
 
         <article class="work-card"
+          data-slug="obra-de-exemplo-02"
           data-title="Obra de exemplo 02"
           data-genre="Romance"
           data-status="Completo"
@@ -774,6 +776,7 @@
         </article>
 
         <article class="work-card"
+          data-slug="obra-de-exemplo-03"
           data-title="Obra de exemplo 03"
           data-genre="Aventura"
           data-status="Hiato"
@@ -797,6 +800,7 @@
         </article>
 
         <article class="work-card"
+          data-slug="obra-de-exemplo-04"
           data-title="Obra de exemplo 04"
           data-genre="Yaoi"
           data-status="Em andamento"
@@ -820,6 +824,7 @@
         </article>
 
         <article class="work-card"
+          data-slug="obra-de-exemplo-05"
           data-title="Obra de exemplo 05"
           data-genre="Mistério"
           data-status="Completo"
@@ -843,6 +848,7 @@
         </article>
 
         <article class="work-card"
+          data-slug="obra-de-exemplo-06"
           data-title="Obra de exemplo 06"
           data-genre="Isekai"
           data-status="Em andamento"
@@ -952,7 +958,9 @@
     }
 
     document.querySelectorAll(".favorite-btn").forEach(button => {
-      button.addEventListener("click", () => {
+      button.addEventListener("click", event => {
+        event.stopPropagation();
+
         const title = button.closest(".work-card").dataset.title;
 
         if (favorites.includes(title)) {
@@ -967,6 +975,25 @@
         );
 
         updateFavorites();
+      });
+    });
+
+    // CONECTAR CADA OBRA À SUA PÁGINA INDIVIDUAL
+
+    originalCards.forEach(card => {
+      card.style.cursor = "pointer";
+
+      card.addEventListener("click", event => {
+        if (event.target.closest(".favorite-btn")) {
+          return;
+        }
+
+        const slug = card.dataset.slug;
+
+        if (slug) {
+          window.location.href =
+            `obra.html?obra=${encodeURIComponent(slug)}`;
+        }
       });
     });
 
