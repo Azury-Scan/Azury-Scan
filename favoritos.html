@@ -156,7 +156,7 @@
     }
 
     .page-heading h1 span {
-      color: var(--blue);
+      color: #ffffff;
     }
 
     .page-heading p {
@@ -601,57 +601,24 @@
   </footer>
 
   <script>
-    // MESMA CHAVE USADA NA PÁGINA INICIAL E NO CATÁLOGO
-
     const favoriteKey = "azury-scan-favorites";
 
-    // INFORMAÇÕES DAS OBRAS
-
     const works = [
-      {
-        title: "Obra de exemplo 01",
-        chapters: 35,
-        status: "Em andamento"
-      },
-      {
-        title: "Obra de exemplo 02",
-        chapters: 80,
-        status: "Completo"
-      },
-      {
-        title: "Obra de exemplo 03",
-        chapters: 42,
-        status: "Hiato"
-      },
-      {
-        title: "Obra de exemplo 04",
-        chapters: 26,
-        status: "Em andamento"
-      },
-      {
-        title: "Obra de exemplo 05",
-        chapters: 60,
-        status: "Completo"
-      },
-      {
-        title: "Obra de exemplo 06",
-        chapters: 18,
-        status: "Em andamento"
-      }
+      { title: "Obra de exemplo 01", chapters: 35, status: "Em andamento" },
+      { title: "Obra de exemplo 02", chapters: 80, status: "Completo" },
+      { title: "Obra de exemplo 03", chapters: 42, status: "Hiato" },
+      { title: "Obra de exemplo 04", chapters: 26, status: "Em andamento" },
+      { title: "Obra de exemplo 05", chapters: 60, status: "Completo" },
+      { title: "Obra de exemplo 06", chapters: 18, status: "Em andamento" }
     ];
 
     const grid = document.getElementById("favorites-grid");
     const emptyState = document.getElementById("empty-state");
     const count = document.getElementById("favorite-count");
 
-    // CARREGAR FAVORITOS
-
     function getFavorites() {
       try {
-        const saved = JSON.parse(
-          localStorage.getItem(favoriteKey) || "[]"
-        );
-
+        const saved = JSON.parse(localStorage.getItem(favoriteKey) || "[]");
         return Array.isArray(saved) ? saved : [];
       } catch (error) {
         return [];
@@ -661,21 +628,14 @@
     let favorites = getFavorites();
 
     function saveFavorites() {
-      localStorage.setItem(
-        favoriteKey,
-        JSON.stringify(favorites)
-      );
+      localStorage.setItem(favoriteKey, JSON.stringify(favorites));
     }
-
-    // CLASSE DO STATUS
 
     function statusClass(status) {
       if (status === "Completo") return "complete";
       if (status === "Hiato") return "hiatus";
       return "";
     }
-
-    // CRIAR CARD
 
     function createFavoriteCard(work) {
       const card = document.createElement("article");
@@ -700,10 +660,7 @@
       `;
 
       button.addEventListener("click", () => {
-        favorites = favorites.filter(
-          title => title !== work.title
-        );
-
+        favorites = favorites.filter(title => title !== work.title);
         saveFavorites();
         renderFavorites();
       });
@@ -729,11 +686,8 @@
       return card;
     }
 
-    // MOSTRAR FAVORITOS
-
     function renderFavorites() {
       favorites = getFavorites();
-
       grid.innerHTML = "";
 
       const favoriteWorks = works.filter(work =>
@@ -758,8 +712,6 @@
       });
     }
 
-    // ATUALIZAR SE OS FAVORITOS FOREM ALTERADOS EM OUTRA ABA
-
     window.addEventListener("storage", event => {
       if (event.key === favoriteKey) {
         renderFavorites();
@@ -771,4 +723,3 @@
 
 </body>
 </html>
-
