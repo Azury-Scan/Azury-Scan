@@ -16,19 +16,20 @@
     }
 
     :root {
-      --bg: #090d16;
-      --card: #111827;
-      --blue: #6595e8;
-      --text: #f1f3f8;
-      --muted: #929bad;
-      --border: #263247;
+      --bg: #080a0e;
+      --surface: #10141c;
+      --surface-light: #171d28;
+      --blue: #579bff;
+      --text: #f2f4f8;
+      --muted: #8993a3;
+      --border: rgba(255,255,255,.08);
     }
 
     body {
-      min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      font-family: Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
@@ -38,46 +39,138 @@
       text-decoration: none;
     }
 
+    button, input {
+      font: inherit;
+    }
+
+    /* CABEÇALHO */
+
     header {
       width: 100%;
-      min-height: 75px;
-      padding: 0 7%;
+      min-height: 78px;
+      padding: 0 5%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,.07);
+      gap: 30px;
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .logo {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--blue);
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #19375d, #579bff);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 21px;
+      box-shadow: 0 0 18px rgba(87,155,255,.18);
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      color: #fff;
+    }
+
+    .brand-name span {
+      color: #fff;
     }
 
     nav {
       display: flex;
-      gap: 25px;
-      color: var(--muted);
-      font-size: 14px;
+      align-items: center;
+      gap: 23px;
+      flex: 1;
     }
 
-    nav a:hover {
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #aab2c0;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: .2s;
+    }
+
+    nav a:hover,
+    nav a.active {
       color: var(--blue);
     }
 
+    nav svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-left: auto;
+    }
+
+    .search {
+      width: 190px;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: white;
+      outline: none;
+      font-size: 12px;
+    }
+
+    .search:focus {
+      border-color: var(--blue);
+    }
+
+    .profile {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: #b8c5d8;
+      font-size: 17px;
+    }
+
+    /* CONTEÚDO DA CONTA */
+
     main {
       flex: 1;
+      width: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 55px 20px;
+      padding: 65px 5%;
     }
 
     .account-box {
       width: 100%;
       max-width: 440px;
       padding: 35px;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
     }
@@ -134,7 +227,7 @@
       border: 1px solid var(--border);
       border-radius: 7px;
       outline: none;
-      background: #0b1220;
+      background: #0b0e14;
       color: white;
       font-size: 14px;
     }
@@ -149,15 +242,16 @@
       border: none;
       border-radius: 7px;
       background: var(--blue);
-      color: #08111f;
+      color: #07111f;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
       margin-top: 5px;
+      transition: .2s;
     }
 
     .main-button:hover {
-      filter: brightness(1.1);
+      background: #83b5ff;
     }
 
     .main-button:disabled {
@@ -236,31 +330,175 @@
       overflow-wrap: anywhere;
     }
 
+    /* RODAPÉ */
+
     footer {
-      padding: 25px 7%;
-      border-top: 1px solid rgba(255,255,255,.07);
-      text-align: center;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 1px;
+      background: #0b0e14;
+      border-top: 1px solid var(--border);
+      padding: 35px 5% 20px;
     }
 
-    @media (max-width: 600px) {
+    .footer-main {
+      max-width: 1350px;
+      margin: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 35px;
+      padding-bottom: 30px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .footer-brand strong {
+      font-size: 19px;
+      color: #fff;
+    }
+
+    .footer-brand strong span {
+      color: #fff;
+    }
+
+    .discord-link {
+      color: #aab2c0;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .discord-link:hover {
+      color: var(--blue);
+    }
+
+    .footer-navigation {
+      text-align: left;
+    }
+
+    .footer-navigation h3 {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 13px;
+      color: #b8c0cc;
+    }
+
+    .footer-links a:hover {
+      color: var(--blue);
+    }
+
+    .footer-links .separator {
+      color: #46505f;
+    }
+
+    .footer-bottom {
+      max-width: 1350px;
+      margin: auto;
+      padding-top: 19px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 15px;
+      color: #788393;
+      font-size: 11px;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 1050px) {
       header {
-        padding: 0 5%;
+        gap: 18px;
+        padding: 0 3%;
       }
 
       nav {
-        gap: 12px;
+        gap: 13px;
+      }
+
+      nav a {
         font-size: 12px;
       }
 
-      .logo {
-        font-size: 19px;
+      .search {
+        width: 145px;
+      }
+    }
+
+    @media (max-width: 780px) {
+      header {
+        min-height: auto;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .brand {
+        margin-right: auto;
+      }
+
+      .header-right {
+        margin-left: 0;
+      }
+
+      nav {
+        order: 3;
+        width: 100%;
+        flex: 1 1 100%;
+        overflow-x: auto;
+        padding: 5px 0;
+        gap: 21px;
+        scrollbar-width: none;
+      }
+
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .search {
+        width: 145px;
+      }
+
+      main {
+        padding: 45px 5%;
+      }
+
+      .footer-main {
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .footer-navigation {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .brand-name {
+        font-size: 17px;
+      }
+
+      .search {
+        width: 115px;
       }
 
       .account-box {
         padding: 25px 20px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: center;
       }
     }
   </style>
@@ -268,439 +506,528 @@
 
 <body>
 
-<header>
-  <a href="index.html" class="logo">Azury Scan</a>
+  <!-- CABEÇALHO -->
+  <header>
+    <a href="index.html" class="brand">
+      <div class="logo">✦</div>
+      <div class="brand-name">Azury <span>Scan</span></div>
+    </a>
 
-  <nav>
-    <a href="index.html">Início</a>
-    <a href="catalogo.html">Catálogo</a>
-    <a href="apoio.html">Apoie</a>
-  </nav>
-</header>
+    <nav>
+      <a href="index.html">
+        <svg viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7"></path>
+          <path d="M5 9v12h14V9"></path>
+          <path d="M9 21v-7h6v7"></path>
+        </svg>
+        Início
+      </a>
 
-<main>
-  <section class="account-box">
+      <a href="catalogo.html">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-4-4"></path>
+        </svg>
+        Explorar
+      </a>
 
-    <div id="auth-area">
+      <a href="favoritos.html">
+        <svg viewBox="0 0 24 24">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+        </svg>
+        Favoritos
+      </a>
 
-      <h1>Minha conta</h1>
-      <p class="subtitle">
-        Entre ou crie sua conta para aproveitar melhor o Azury Scan.
-      </p>
+      <a href="#">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+          <path d="M3 4v5h5"></path>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+        Histórico
+      </a>
 
-      <div class="tabs">
-        <button class="tab active" id="login-tab" type="button">
-          Entrar
-        </button>
+      <a href="apoio.html">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.5-8 11-8 11Z"></path>
+          <path d="M12 8v7"></path>
+          <path d="M8.5 11.5h7"></path>
+        </svg>
+        Apoie
+      </a>
+    </nav>
 
-        <button class="tab" id="signup-tab" type="button">
-          Criar conta
+    <div class="header-right">
+      <input
+        class="search"
+        id="account-search"
+        type="search"
+        placeholder="Buscar..."
+        aria-label="Buscar obras no catálogo"
+      >
+
+      <a href="conta.html" class="profile" aria-label="Minha conta">♙</a>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO -->
+  <main>
+    <section class="account-box">
+
+      <div id="auth-area">
+
+        <h1>Minha conta</h1>
+        <p class="subtitle">
+          Entre ou crie sua conta para aproveitar melhor o Azury Scan.
+        </p>
+
+        <div class="tabs">
+          <button class="tab active" id="login-tab" type="button">
+            Entrar
+          </button>
+
+          <button class="tab" id="signup-tab" type="button">
+            Criar conta
+          </button>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <!-- LOGIN -->
+        <form id="login-form">
+          <div class="field">
+            <label for="login-email">E-mail</label>
+            <input id="login-email" type="email" required autocomplete="email">
+          </div>
+
+          <div class="field">
+            <label for="login-password">Senha</label>
+            <input id="login-password" type="password" required autocomplete="current-password">
+          </div>
+
+          <button class="forgot" id="forgot-button" type="button">
+            Esqueci minha senha
+          </button>
+
+          <button class="main-button" type="submit">
+            Entrar
+          </button>
+        </form>
+
+        <!-- CADASTRO -->
+        <form id="signup-form" class="hidden">
+          <div class="field">
+            <label for="signup-name">Nome de usuário</label>
+            <input id="signup-name" type="text" maxlength="30" required autocomplete="nickname">
+          </div>
+
+          <div class="field">
+            <label for="signup-email">E-mail</label>
+            <input id="signup-email" type="email" required autocomplete="email">
+          </div>
+
+          <div class="field">
+            <label for="signup-password">Senha</label>
+            <input id="signup-password" type="password" minlength="6" required autocomplete="new-password">
+          </div>
+
+          <div class="field">
+            <label for="signup-confirm">Confirmar senha</label>
+            <input id="signup-confirm" type="password" minlength="6" required autocomplete="new-password">
+          </div>
+
+          <button class="main-button" type="submit">
+            Criar minha conta
+          </button>
+        </form>
+
+        <!-- RECUPERAÇÃO DE SENHA -->
+        <form id="recovery-form" class="hidden">
+          <h1>Recuperar senha</h1>
+          <p class="subtitle">
+            Informe seu e-mail para receber o link de recuperação.
+          </p>
+
+          <div class="field">
+            <label for="recovery-email">E-mail</label>
+            <input id="recovery-email" type="email" required autocomplete="email">
+          </div>
+
+          <button class="main-button" type="submit">
+            Enviar link
+          </button>
+
+          <button class="back-link" id="back-login" type="button">
+            Voltar para o login
+          </button>
+        </form>
+
+        <!-- NOVA SENHA -->
+        <form id="new-password-form" class="hidden">
+          <h1>Nova senha</h1>
+          <p class="subtitle">
+            Digite sua nova senha abaixo.
+          </p>
+
+          <div class="field">
+            <label for="new-password">Nova senha</label>
+            <input id="new-password" type="password" minlength="6" required autocomplete="new-password">
+          </div>
+
+          <div class="field">
+            <label for="new-password-confirm">Confirmar nova senha</label>
+            <input id="new-password-confirm" type="password" minlength="6" required autocomplete="new-password">
+          </div>
+
+          <button class="main-button" type="submit">
+            Salvar nova senha
+          </button>
+        </form>
+
+      </div>
+
+      <!-- CONTA LOGADA -->
+      <div id="logged-area" class="account-info hidden">
+        <h1>Minha conta</h1>
+        <h2 id="user-name">Olá!</h2>
+        <p id="user-email"></p>
+
+        <div id="logged-message" class="message"></div>
+
+        <button class="main-button" id="logout-button" type="button">
+          Sair da conta
         </button>
       </div>
 
-      <div id="message" class="message"></div>
+    </section>
+  </main>
 
-      <!-- LOGIN -->
-      <form id="login-form">
-        <div class="field">
-          <label for="login-email">E-mail</label>
-          <input id="login-email" type="email" required autocomplete="email">
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <strong>Azury <span>Scan</span></strong>
+        <a class="discord-link" href="#">Discord ↗</a>
+      </div>
+
+      <div class="footer-navigation">
+        <h3>NAVEGAÇÃO</h3>
+
+        <div class="footer-links">
+          <a href="catalogo.html">Catálogo</a>
+          <span class="separator">|</span>
+          <a href="apoio.html">Apoie</a>
+          <span class="separator">|</span>
+          <a href="conta.html">Minha conta</a>
         </div>
-
-        <div class="field">
-          <label for="login-password">Senha</label>
-          <input id="login-password" type="password" required autocomplete="current-password">
-        </div>
-
-        <button class="forgot" id="forgot-button" type="button">
-          Esqueci minha senha
-        </button>
-
-        <button class="main-button" type="submit">
-          Entrar
-        </button>
-      </form>
-
-      <!-- CADASTRO -->
-      <form id="signup-form" class="hidden">
-        <div class="field">
-          <label for="signup-name">Nome de usuário</label>
-          <input id="signup-name" type="text" maxlength="30" required autocomplete="nickname">
-        </div>
-
-        <div class="field">
-          <label for="signup-email">E-mail</label>
-          <input id="signup-email" type="email" required autocomplete="email">
-        </div>
-
-        <div class="field">
-          <label for="signup-password">Senha</label>
-          <input id="signup-password" type="password" minlength="6" required autocomplete="new-password">
-        </div>
-
-        <div class="field">
-          <label for="signup-confirm">Confirmar senha</label>
-          <input id="signup-confirm" type="password" minlength="6" required autocomplete="new-password">
-        </div>
-
-        <button class="main-button" type="submit">
-          Criar minha conta
-        </button>
-      </form>
-
-      <!-- RECUPERAÇÃO DE SENHA -->
-      <form id="recovery-form" class="hidden">
-        <h1>Recuperar senha</h1>
-        <p class="subtitle">
-          Informe seu e-mail para receber o link de recuperação.
-        </p>
-
-        <div class="field">
-          <label for="recovery-email">E-mail</label>
-          <input id="recovery-email" type="email" required autocomplete="email">
-        </div>
-
-        <button class="main-button" type="submit">
-          Enviar link
-        </button>
-
-        <button class="back-link" id="back-login" type="button">
-          Voltar para o login
-        </button>
-      </form>
-
-      <!-- NOVA SENHA -->
-      <form id="new-password-form" class="hidden">
-        <h1>Nova senha</h1>
-        <p class="subtitle">
-          Digite sua nova senha abaixo.
-        </p>
-
-        <div class="field">
-          <label for="new-password">Nova senha</label>
-          <input id="new-password" type="password" minlength="6" required autocomplete="new-password">
-        </div>
-
-        <div class="field">
-          <label for="new-password-confirm">Confirmar nova senha</label>
-          <input id="new-password-confirm" type="password" minlength="6" required autocomplete="new-password">
-        </div>
-
-        <button class="main-button" type="submit">
-          Salvar nova senha
-        </button>
-      </form>
-
+      </div>
     </div>
 
-    <!-- CONTA LOGADA -->
-    <div id="logged-area" class="account-info hidden">
-      <h1>Minha conta</h1>
-      <h2 id="user-name">Olá!</h2>
-      <p id="user-email"></p>
-
-      <div id="logged-message" class="message"></div>
-
-      <button class="main-button" id="logout-button" type="button">
-        Sair da conta
-      </button>
+    <div class="footer-bottom">
+      <span>AZURY SCAN © 2026</span>
     </div>
+  </footer>
 
-  </section>
-</main>
+  <script>
+    // CONFIGURAÇÃO DO SUPABASE
+    const SUPABASE_URL = "https://zcynhhpcztmjaszejqbn.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_rQqi4U3L4XZG068RTzIqUw_tcZFaC4a";
 
-<footer>
-  AZURY SCAN © 2026
-</footer>
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-<script>
-  // CONFIGURAÇÃO DO SUPABASE
-  const SUPABASE_URL = "https://zcynhhpcztmjaszejqbn.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_rQqi4U3L4XZG068RTzIqUw_tcZFaC4a";
+    // BUSCA DO CABEÇALHO
+    const accountSearch = document.getElementById("account-search");
 
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+    accountSearch.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        const query = accountSearch.value.trim();
 
-  // ELEMENTOS
-  const loginTab = document.getElementById("login-tab");
-  const signupTab = document.getElementById("signup-tab");
-
-  const loginForm = document.getElementById("login-form");
-  const signupForm = document.getElementById("signup-form");
-  const recoveryForm = document.getElementById("recovery-form");
-  const newPasswordForm = document.getElementById("new-password-form");
-
-  const message = document.getElementById("message");
-  const authArea = document.getElementById("auth-area");
-  const loggedArea = document.getElementById("logged-area");
-
-  // MENSAGENS
-  function showMessage(text, type = "success") {
-    message.textContent = text;
-    message.className = "message " + type;
-  }
-
-  function clearMessage() {
-    message.textContent = "";
-    message.className = "message";
-  }
-
-  function showLoggedMessage(text, type = "success") {
-    const box = document.getElementById("logged-message");
-    box.textContent = text;
-    box.className = "message " + type;
-  }
-
-  // ALTERNAR LOGIN E CADASTRO
-  function showLogin() {
-    clearMessage();
-
-    loginForm.classList.remove("hidden");
-    signupForm.classList.add("hidden");
-    recoveryForm.classList.add("hidden");
-    newPasswordForm.classList.add("hidden");
-
-    loginTab.classList.add("active");
-    signupTab.classList.remove("active");
-    loginTab.classList.remove("hidden");
-    signupTab.classList.remove("hidden");
-  }
-
-  function showSignup() {
-    clearMessage();
-
-    loginForm.classList.add("hidden");
-    signupForm.classList.remove("hidden");
-    recoveryForm.classList.add("hidden");
-    newPasswordForm.classList.add("hidden");
-
-    loginTab.classList.remove("active");
-    signupTab.classList.add("active");
-    loginTab.classList.remove("hidden");
-    signupTab.classList.remove("hidden");
-  }
-
-  loginTab.addEventListener("click", showLogin);
-  signupTab.addEventListener("click", showSignup);
-
-  // CADASTRO
-  signupForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-    clearMessage();
-
-    const name = document.getElementById("signup-name").value.trim();
-    const email = document.getElementById("signup-email").value.trim();
-    const password = document.getElementById("signup-password").value;
-    const confirm = document.getElementById("signup-confirm").value;
-
-    if (password !== confirm) {
-      showMessage("As senhas não coincidem.", "error");
-      return;
-    }
-
-    const button = signupForm.querySelector("button[type='submit']");
-    button.disabled = true;
-    button.textContent = "Criando conta...";
-
-    const { data, error } = await supabaseClient.auth.signUp({
-      email: email,
-      password: password,
-      options: {
-        data: {
-          display_name: name
-        },
-        emailRedirectTo: window.location.origin + "/conta.html"
+        if (query) {
+          window.location.href =
+            "catalogo.html?busca=" + encodeURIComponent(query);
+        }
       }
     });
 
-    button.disabled = false;
-    button.textContent = "Criar minha conta";
+    // ELEMENTOS
+    const loginTab = document.getElementById("login-tab");
+    const signupTab = document.getElementById("signup-tab");
 
-    if (error) {
-      showMessage(error.message, "error");
-      return;
+    const loginForm = document.getElementById("login-form");
+    const signupForm = document.getElementById("signup-form");
+    const recoveryForm = document.getElementById("recovery-form");
+    const newPasswordForm = document.getElementById("new-password-form");
+
+    const message = document.getElementById("message");
+    const authArea = document.getElementById("auth-area");
+    const loggedArea = document.getElementById("logged-area");
+
+    // MENSAGENS
+    function showMessage(text, type = "success") {
+      message.textContent = text;
+      message.className = "message " + type;
     }
 
-    if (data.session) {
-      showMessage("Conta criada com sucesso!", "success");
-      await updateAccount(data.session.user);
-    } else {
-      showMessage(
-        "Cadastro realizado! Confira seu e-mail e clique no link de confirmação para ativar sua conta.",
-        "success"
-      );
-      signupForm.reset();
+    function clearMessage() {
+      message.textContent = "";
+      message.className = "message";
     }
-  });
 
-  // LOGIN
-  loginForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-    clearMessage();
+    function showLoggedMessage(text, type = "success") {
+      const box = document.getElementById("logged-message");
+      box.textContent = text;
+      box.className = "message " + type;
+    }
 
-    const email = document.getElementById("login-email").value.trim();
-    const password = document.getElementById("login-password").value;
+    // ALTERNAR LOGIN E CADASTRO
+    function showLogin() {
+      clearMessage();
 
-    const button = loginForm.querySelector("button[type='submit']");
-    button.disabled = true;
-    button.textContent = "Entrando...";
+      loginForm.classList.remove("hidden");
+      signupForm.classList.add("hidden");
+      recoveryForm.classList.add("hidden");
+      newPasswordForm.classList.add("hidden");
 
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: password
+      loginTab.classList.add("active");
+      signupTab.classList.remove("active");
+      loginTab.classList.remove("hidden");
+      signupTab.classList.remove("hidden");
+    }
+
+    function showSignup() {
+      clearMessage();
+
+      loginForm.classList.add("hidden");
+      signupForm.classList.remove("hidden");
+      recoveryForm.classList.add("hidden");
+      newPasswordForm.classList.add("hidden");
+
+      loginTab.classList.remove("active");
+      signupTab.classList.add("active");
+      loginTab.classList.remove("hidden");
+      signupTab.classList.remove("hidden");
+    }
+
+    loginTab.addEventListener("click", showLogin);
+    signupTab.addEventListener("click", showSignup);
+
+    // CADASTRO
+    signupForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      clearMessage();
+
+      const name = document.getElementById("signup-name").value.trim();
+      const email = document.getElementById("signup-email").value.trim();
+      const password = document.getElementById("signup-password").value;
+      const confirm = document.getElementById("signup-confirm").value;
+
+      if (password !== confirm) {
+        showMessage("As senhas não coincidem.", "error");
+        return;
+      }
+
+      const button = signupForm.querySelector("button[type='submit']");
+      button.disabled = true;
+      button.textContent = "Criando conta...";
+
+      const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: {
+            display_name: name
+          },
+          emailRedirectTo: window.location.origin + "/conta.html"
+        }
+      });
+
+      button.disabled = false;
+      button.textContent = "Criar minha conta";
+
+      if (error) {
+        showMessage(error.message, "error");
+        return;
+      }
+
+      if (data.session) {
+        showMessage("Conta criada com sucesso!", "success");
+        await updateAccount(data.session.user);
+      } else {
+        showMessage(
+          "Cadastro realizado! Confira seu e-mail e clique no link de confirmação para ativar sua conta.",
+          "success"
+        );
+        signupForm.reset();
+      }
     });
 
-    button.disabled = false;
-    button.textContent = "Entrar";
+    // LOGIN
+    loginForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      clearMessage();
 
-    if (error) {
-      showMessage("Não foi possível entrar. Confira seu e-mail e sua senha e tente novamente.", "error");
-      return;
-    }
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
 
-    await updateAccount(data.user);
-  });
+      const button = loginForm.querySelector("button[type='submit']");
+      button.disabled = true;
+      button.textContent = "Entrando...";
 
-  // ESQUECI MINHA SENHA
-  document.getElementById("forgot-button").addEventListener("click", function() {
-    clearMessage();
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
 
-    loginForm.classList.add("hidden");
-    signupForm.classList.add("hidden");
-    recoveryForm.classList.remove("hidden");
-    newPasswordForm.classList.add("hidden");
+      button.disabled = false;
+      button.textContent = "Entrar";
 
-    loginTab.classList.add("hidden");
-    signupTab.classList.add("hidden");
-  });
+      if (error) {
+        showMessage("Não foi possível entrar. Confira seu e-mail e sua senha e tente novamente.", "error");
+        return;
+      }
 
-  // ENVIAR LINK DE RECUPERAÇÃO
-  recoveryForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-    clearMessage();
-
-    const email = document.getElementById("recovery-email").value.trim();
-
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin + "/conta.html"
+      await updateAccount(data.user);
     });
 
-    if (error) {
-      showMessage(error.message, "error");
-      return;
-    }
-
-    showMessage(
-      "Se esse e-mail estiver cadastrado, você receberá um link para redefinir sua senha.",
-      "success"
-    );
-  });
-
-  document.getElementById("back-login").addEventListener("click", showLogin);
-
-  // SALVAR NOVA SENHA
-  newPasswordForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-    clearMessage();
-
-    const password = document.getElementById("new-password").value;
-    const confirm = document.getElementById("new-password-confirm").value;
-
-    if (password !== confirm) {
-      showMessage("As senhas não coincidem.", "error");
-      return;
-    }
-
-    const { error } = await supabaseClient.auth.updateUser({
-      password: password
-    });
-
-    if (error) {
-      showMessage(error.message, "error");
-      return;
-    }
-
-    showMessage("Senha alterada com sucesso! Você já pode entrar com ela.", "success");
-    newPasswordForm.reset();
-    showLogin();
-    showMessage("Senha alterada com sucesso! Faça login com sua nova senha.", "success");
-  });
-
-  // MOSTRAR CONTA LOGADA
-  async function updateAccount(user) {
-    if (!user) return;
-
-    authArea.classList.add("hidden");
-    loggedArea.classList.remove("hidden");
-
-    const name = user.user_metadata?.display_name || "Leitor";
-
-    document.getElementById("user-name").textContent = "Olá, " + name + "!";
-    document.getElementById("user-email").textContent = user.email;
-  }
-
-  // SAIR DA CONTA
-  document.getElementById("logout-button").addEventListener("click", async function() {
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
-      showLoggedMessage("Não foi possível sair da conta.", "error");
-      return;
-    }
-
-    loggedArea.classList.add("hidden");
-    authArea.classList.remove("hidden");
-    showLogin();
-    loginForm.reset();
-    signupForm.reset();
-  });
-
-  // VERIFICAR SESSÃO EXISTENTE
-  async function initializeAccount() {
-    const { data, error } = await supabaseClient.auth.getSession();
-
-    if (error) {
-      showMessage("Não foi possível verificar sua sessão.", "error");
-      return;
-    }
-
-    if (data.session) {
-      await updateAccount(data.session.user);
-    }
-
-    // Verifica se o usuário chegou pelo link de recuperação
-    if (window.location.hash.includes("type=recovery")) {
-      authArea.classList.remove("hidden");
-      loggedArea.classList.add("hidden");
+    // ESQUECI MINHA SENHA
+    document.getElementById("forgot-button").addEventListener("click", function() {
+      clearMessage();
 
       loginForm.classList.add("hidden");
       signupForm.classList.add("hidden");
-      recoveryForm.classList.add("hidden");
-      newPasswordForm.classList.remove("hidden");
+      recoveryForm.classList.remove("hidden");
+      newPasswordForm.classList.add("hidden");
 
       loginTab.classList.add("hidden");
       signupTab.classList.add("hidden");
-    }
-  }
+    });
 
-  // ATUALIZA A TELA QUANDO O LOGIN MUDA
-  supabaseClient.auth.onAuthStateChange(async function(event, session) {
-    if (event === "SIGNED_IN" && session) {
-      await updateAccount(session.user);
+    // ENVIAR LINK DE RECUPERAÇÃO
+    recoveryForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      clearMessage();
+
+      const email = document.getElementById("recovery-email").value.trim();
+
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + "/conta.html"
+      });
+
+      if (error) {
+        showMessage(error.message, "error");
+        return;
+      }
+
+      showMessage(
+        "Se esse e-mail estiver cadastrado, você receberá um link para redefinir sua senha.",
+        "success"
+      );
+    });
+
+    document.getElementById("back-login").addEventListener("click", showLogin);
+
+    // SALVAR NOVA SENHA
+    newPasswordForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      clearMessage();
+
+      const password = document.getElementById("new-password").value;
+      const confirm = document.getElementById("new-password-confirm").value;
+
+      if (password !== confirm) {
+        showMessage("As senhas não coincidem.", "error");
+        return;
+      }
+
+      const { error } = await supabaseClient.auth.updateUser({
+        password: password
+      });
+
+      if (error) {
+        showMessage(error.message, "error");
+        return;
+      }
+
+      newPasswordForm.reset();
+      showLogin();
+      showMessage("Senha alterada com sucesso! Faça login com sua nova senha.", "success");
+    });
+
+    // MOSTRAR CONTA LOGADA
+    async function updateAccount(user) {
+      if (!user) return;
+
+      authArea.classList.add("hidden");
+      loggedArea.classList.remove("hidden");
+
+      const name = user.user_metadata?.display_name || "Leitor";
+
+      document.getElementById("user-name").textContent = "Olá, " + name + "!";
+      document.getElementById("user-email").textContent = user.email;
     }
 
-    if (event === "SIGNED_OUT") {
+    // SAIR DA CONTA
+    document.getElementById("logout-button").addEventListener("click", async function() {
+      const { error } = await supabaseClient.auth.signOut();
+
+      if (error) {
+        showLoggedMessage("Não foi possível sair da conta.", "error");
+        return;
+      }
+
       loggedArea.classList.add("hidden");
       authArea.classList.remove("hidden");
       showLogin();
-    }
-  });
+      loginForm.reset();
+      signupForm.reset();
+    });
 
-  initializeAccount();
-</script>
+    // VERIFICAR SESSÃO EXISTENTE
+    async function initializeAccount() {
+      const { data, error } = await supabaseClient.auth.getSession();
+
+      if (error) {
+        showMessage("Não foi possível verificar sua sessão.", "error");
+        return;
+      }
+
+      if (data.session) {
+        await updateAccount(data.session.user);
+      }
+
+      // Verifica se o usuário chegou pelo link de recuperação
+      if (window.location.hash.includes("type=recovery")) {
+        authArea.classList.remove("hidden");
+        loggedArea.classList.add("hidden");
+
+        loginForm.classList.add("hidden");
+        signupForm.classList.add("hidden");
+        recoveryForm.classList.add("hidden");
+        newPasswordForm.classList.remove("hidden");
+
+        loginTab.classList.add("hidden");
+        signupTab.classList.add("hidden");
+      }
+    }
+
+    // ATUALIZA A TELA QUANDO O LOGIN MUDA
+    supabaseClient.auth.onAuthStateChange(async function(event, session) {
+      if (event === "SIGNED_IN" && session) {
+        await updateAccount(session.user);
+      }
+
+      if (event === "SIGNED_OUT") {
+        loggedArea.classList.add("hidden");
+        authArea.classList.remove("hidden");
+        showLogin();
+      }
+    });
+
+    initializeAccount();
+  </script>
 
 </body>
 </html>
-
