@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -37,8 +38,6 @@
     button, input {
       font: inherit;
     }
-
-    /* CABEÇALHO */
 
     header {
       width: 100%;
@@ -150,8 +149,6 @@
       font-size: 17px;
     }
 
-    /* CONTEÚDO PRINCIPAL */
-
     main {
       max-width: 1450px;
       margin: auto;
@@ -212,8 +209,6 @@
       background: #83b5ff;
       transform: translateY(-2px);
     }
-
-    /* SEÇÕES E CARROSSEIS */
 
     .section {
       margin-bottom: 52px;
@@ -316,19 +311,18 @@
       letter-spacing: 2px;
     }
 
-    /* BOTÃO DE FAVORITOS */
+    /* CORAÇÃO DOS FAVORITOS */
 
     .favorite-btn {
       position: absolute;
       top: 9px;
       right: 9px;
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border: 1px solid rgba(255,255,255,.18);
       border-radius: 50%;
       background: rgba(8,10,14,.85);
       color: white;
-      font-size: 20px;
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -336,14 +330,29 @@
       transition: .2s;
     }
 
+    .favorite-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: transparent;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: .2s;
+    }
+
     .favorite-btn:hover {
       border-color: var(--blue);
-      transform: scale(1.08);
+      transform: scale(1.12);
     }
 
     .favorite-btn.active {
       color: var(--blue);
       border-color: var(--blue);
+    }
+
+    .favorite-btn.active svg {
+      fill: currentColor;
     }
 
     .work-card h3 {
@@ -356,9 +365,28 @@
       font-size: 11px;
       color: var(--muted);
       margin-top: 5px;
+      line-height: 1.5;
     }
 
-    /* CONTINUAR LENDO */
+    .work-status {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: #193653;
+      color: #83baff;
+    }
+
+    .work-status.complete {
+      background: #173b2b;
+      color: #85d6a6;
+    }
+
+    .work-status.hiatus {
+      background: #45351b;
+      color: #f0c779;
+    }
 
     .continue-card {
       display: flex;
@@ -392,8 +420,6 @@
       color: var(--muted);
       line-height: 1.6;
     }
-
-    /* RODAPÉ */
 
     footer {
       background: #0b0e14;
@@ -476,8 +502,6 @@
       color: #788393;
       font-size: 11px;
     }
-
-    /* RESPONSIVIDADE */
 
     @media (max-width: 1050px) {
       header {
@@ -584,13 +608,13 @@
 <body>
 
   <header>
-    <a href="#" class="brand">
+    <a href="index.html" class="brand">
       <div class="logo">✦</div>
       <div class="brand-name">Azury <span>Scan</span></div>
     </a>
 
     <nav>
-      <a href="#" class="active">
+      <a href="index.html" class="active">
         <svg viewBox="0 0 24 24">
           <path d="m3 10 9-7 9 7"></path>
           <path d="M5 9v12h14V9"></path>
@@ -607,7 +631,7 @@
         Explorar
       </a>
 
-      <a href="#">
+      <a href="favoritos.html">
         <svg viewBox="0 0 24 24">
           <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
         </svg>
@@ -681,33 +705,7 @@
           <button onclick="moveCarousel('chapters', 1)">›</button>
         </div>
       </div>
-
-      <div class="carousel" id="chapters">
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">✦</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>Nova história</h3><p>Capítulo 01</p>
-        </article>
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">☾</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>Nova história</h3><p>Capítulo 02</p>
-        </article>
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">❖</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>Nova história</h3><p>Capítulo 03</p>
-        </article>
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">◇</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>Nova história</h3><p>Capítulo 04</p>
-        </article>
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">✧</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>Nova história</h3><p>Capítulo 05</p>
-        </article>
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">☼</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>Nova história</h3><p>Capítulo 06</p>
-        </article>
-      </div>
+      <div class="carousel" id="chapters"></div>
     </section>
 
     <section class="section">
@@ -718,29 +716,7 @@
           <button onclick="moveCarousel('newWorks', 1)">›</button>
         </div>
       </div>
-
-      <div class="carousel" id="newWorks">
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">♧</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>Nova obra</h3><p>Em andamento</p>
-        </article>
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">☾</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>Nova obra</h3><p>Em andamento</p>
-        </article>
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">✧</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>Nova obra</h3><p>Em andamento</p>
-        </article>
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">◇</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>Nova obra</h3><p>Em andamento</p>
-        </article>
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">✦</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>Nova obra</h3><p>Em andamento</p>
-        </article>
-      </div>
+      <div class="carousel" id="newWorks"></div>
     </section>
 
     <section class="section">
@@ -751,36 +727,13 @@
           <button onclick="moveCarousel('popular', 1)">›</button>
         </div>
       </div>
-
-      <div class="carousel" id="popular">
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">♜</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>História popular</h3><p>Em destaque</p>
-        </article>
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">☽</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>História popular</h3><p>Em destaque</p>
-        </article>
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">❖</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>História popular</h3><p>Em destaque</p>
-        </article>
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">✦</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>História popular</h3><p>Em destaque</p>
-        </article>
-        <article class="work-card">
-          <div class="cover"><span class="cover-symbol">◇</span><span class="cover-label">AZURY SCAN</span></div>
-          <h3>História popular</h3><p>Em destaque</p>
-        </article>
-      </div>
+      <div class="carousel" id="popular"></div>
     </section>
 
   </main>
 
   <footer>
     <div class="footer-main">
-
       <div class="footer-brand">
         <strong>Azury <span>Scan</span></strong>
         <a class="discord-link" href="#">Discord ↗</a>
@@ -796,7 +749,6 @@
           <a href="#">Minha conta</a>
         </div>
       </div>
-
     </div>
 
     <div class="footer-bottom">
@@ -813,6 +765,152 @@
       });
     }
 
+    // OBRAS: MANTER OS DADOS IGUAIS AOS DO CATÁLOGO
+
+    const works = [
+      {
+        title: "Obra de exemplo 01",
+        chapters: 35,
+        latest: 35,
+        status: "Em andamento",
+        symbol: "✦"
+      },
+      {
+        title: "Obra de exemplo 02",
+        chapters: 80,
+        latest: 80,
+        status: "Completo",
+        symbol: "☾"
+      },
+      {
+        title: "Obra de exemplo 03",
+        chapters: 42,
+        latest: 42,
+        status: "Hiato",
+        symbol: "❖"
+      },
+      {
+        title: "Obra de exemplo 04",
+        chapters: 26,
+        latest: 26,
+        status: "Em andamento",
+        symbol: "◇"
+      },
+      {
+        title: "Obra de exemplo 05",
+        chapters: 60,
+        latest: 60,
+        status: "Completo",
+        symbol: "✧"
+      },
+      {
+        title: "Obra de exemplo 06",
+        chapters: 18,
+        latest: 18,
+        status: "Em andamento",
+        symbol: "☼"
+      }
+    ];
+
+    // FAVORITOS COMPARTILHADOS COM O CATÁLOGO
+
+    const favoriteKey = "azury-scan-favorites";
+    let favorites = [];
+
+    try {
+      favorites = JSON.parse(localStorage.getItem(favoriteKey) || "[]");
+      if (!Array.isArray(favorites)) favorites = [];
+    } catch (error) {
+      favorites = [];
+    }
+
+    function saveFavorites() {
+      localStorage.setItem(favoriteKey, JSON.stringify(favorites));
+    }
+
+    function statusClass(status) {
+      if (status === "Completo") return "complete";
+      if (status === "Hiato") return "hiatus";
+      return "";
+    }
+
+    function createWorkCard(work) {
+      const card = document.createElement("article");
+      card.className = "work-card";
+
+      const cover = document.createElement("div");
+      cover.className = "cover";
+
+      const symbol = document.createElement("span");
+      symbol.className = "cover-symbol";
+      symbol.textContent = work.symbol;
+
+      const coverLabel = document.createElement("span");
+      coverLabel.className = "cover-label";
+      coverLabel.textContent = "AZURY SCAN";
+
+      const button = document.createElement("button");
+      button.className = "favorite-btn";
+      button.type = "button";
+
+      button.innerHTML = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-8.5-5.2-8.5-11.2A5.1 5.1 0 0 1 12 6.1a5.1 5.1 0 0 1 8.5 3.7C20.5 15.8 12 21 12 21Z"/>
+        </svg>
+      `;
+
+      function updateButton() {
+        const active = favorites.includes(work.title);
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", active);
+        button.setAttribute(
+          "aria-label",
+          active ? "Remover dos favoritos" : "Adicionar aos favoritos"
+        );
+      }
+
+      button.addEventListener("click", () => {
+        if (favorites.includes(work.title)) {
+          favorites = favorites.filter(item => item !== work.title);
+        } else {
+          favorites.push(work.title);
+        }
+
+        saveFavorites();
+        updateButton();
+      });
+
+      cover.append(symbol, coverLabel, button);
+
+      const title = document.createElement("h3");
+      title.textContent = work.title;
+
+      const chapters = document.createElement("p");
+      chapters.textContent = work.chapters + " capítulos";
+
+      const latest = document.createElement("p");
+      latest.textContent = "Último capítulo: " + work.latest;
+
+      const status = document.createElement("span");
+      status.className = "work-status " + statusClass(work.status);
+      status.textContent = work.status;
+
+      card.append(cover, title, chapters, latest, status);
+
+      updateButton();
+      return card;
+    }
+
+    // AS TRÊS SEÇÕES MOSTRAM AS MESMAS OBRAS
+
+    ["chapters", "newWorks", "popular"].forEach(sectionId => {
+      const section = document.getElementById(sectionId);
+
+      works.forEach(work => {
+        section.appendChild(createWorkCard(work));
+      });
+    });
+
     // BUSCA DA PÁGINA INICIAL
 
     const homeSearch = document.getElementById("home-search");
@@ -826,56 +924,6 @@
             "catalogo.html?busca=" + encodeURIComponent(query);
         }
       }
-    });
-
-    // SISTEMA DE FAVORITOS
-
-    const favoriteKey = "azury-scan-favorites";
-
-    let favorites = JSON.parse(
-      localStorage.getItem(favoriteKey) || "[]"
-    );
-
-    document.querySelectorAll(".carousel").forEach(carousel => {
-      const cards = carousel.querySelectorAll(".work-card");
-
-      cards.forEach((card, index) => {
-        const workId = carousel.id + "-" + (index + 1);
-
-        const button = document.createElement("button");
-        button.className = "favorite-btn";
-        button.type = "button";
-
-        function updateButton() {
-          const active = favorites.includes(workId);
-
-          button.textContent = active ? "★" : "☆";
-          button.classList.toggle("active", active);
-          button.setAttribute("aria-pressed", active);
-          button.setAttribute(
-            "aria-label",
-            active ? "Remover dos favoritos" : "Adicionar aos favoritos"
-          );
-        }
-
-        button.addEventListener("click", () => {
-          if (favorites.includes(workId)) {
-            favorites = favorites.filter(item => item !== workId);
-          } else {
-            favorites.push(workId);
-          }
-
-          localStorage.setItem(
-            favoriteKey,
-            JSON.stringify(favorites)
-          );
-
-          updateButton();
-        });
-
-        card.querySelector(".cover").appendChild(button);
-        updateButton();
-      });
     });
   </script>
 
