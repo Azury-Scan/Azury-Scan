@@ -230,6 +230,26 @@
       color: #fff;
     }
 
+    /* BOTÃO VER TODAS + SETINHAS */
+
+    .section-actions {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
+
+    .view-all {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      transition: color .2s;
+      white-space: nowrap;
+    }
+
+    .view-all:hover {
+      color: var(--blue);
+    }
+
     .carousel-controls {
       display: flex;
       gap: 8px;
@@ -597,6 +617,27 @@
         font-size: 29px;
       }
 
+      .section-heading h2 {
+        font-size: 18px;
+      }
+
+      .section-actions {
+        gap: 9px;
+      }
+
+      .view-all {
+        font-size: 11px;
+      }
+
+      .carousel-controls {
+        gap: 5px;
+      }
+
+      .carousel-controls button {
+        width: 30px;
+        height: 30px;
+      }
+
       .footer-bottom {
         flex-direction: column;
         align-items: center;
@@ -700,33 +741,51 @@
     <section class="section" id="catalogo">
       <div class="section-heading">
         <h2>Novos <span>capítulos</span></h2>
-        <div class="carousel-controls">
-          <button onclick="moveCarousel('chapters', -1)">‹</button>
-          <button onclick="moveCarousel('chapters', 1)">›</button>
+
+        <div class="section-actions">
+          <a href="catalogo.html" class="view-all">Ver todas</a>
+
+          <div class="carousel-controls">
+            <button onclick="moveCarousel('chapters', -1)">‹</button>
+            <button onclick="moveCarousel('chapters', 1)">›</button>
+          </div>
         </div>
       </div>
+
       <div class="carousel" id="chapters"></div>
     </section>
 
     <section class="section">
       <div class="section-heading">
         <h2>Novas <span>obras</span></h2>
-        <div class="carousel-controls">
-          <button onclick="moveCarousel('newWorks', -1)">‹</button>
-          <button onclick="moveCarousel('newWorks', 1)">›</button>
+
+        <div class="section-actions">
+          <a href="catalogo.html" class="view-all">Ver todas</a>
+
+          <div class="carousel-controls">
+            <button onclick="moveCarousel('newWorks', -1)">‹</button>
+            <button onclick="moveCarousel('newWorks', 1)">›</button>
+          </div>
         </div>
       </div>
+
       <div class="carousel" id="newWorks"></div>
     </section>
 
     <section class="section">
       <div class="section-heading">
         <h2>Mais <span>lidos</span></h2>
-        <div class="carousel-controls">
-          <button onclick="moveCarousel('popular', -1)">‹</button>
-          <button onclick="moveCarousel('popular', 1)">›</button>
+
+        <div class="section-actions">
+          <a href="catalogo.html" class="view-all">Ver todas</a>
+
+          <div class="carousel-controls">
+            <button onclick="moveCarousel('popular', -1)">‹</button>
+            <button onclick="moveCarousel('popular', 1)">›</button>
+          </div>
         </div>
       </div>
+
       <div class="carousel" id="popular"></div>
     </section>
 
@@ -898,9 +957,6 @@
       status.className = "work-status " + statusClass(work.status);
       status.textContent = work.status;
 
-      // AGORA OS CARDS MOSTRAM SOMENTE:
-      // NOME, QUANTIDADE DE CAPÍTULOS E STATUS
-
       card.append(cover, title, chapters, status);
 
       return card;
@@ -936,4 +992,3 @@
 
 </body>
 </html>
-```
