@@ -168,7 +168,7 @@
       font-size: 14px;
     }
 
-    /* PESQUISA E FILTROS SEM PAINEL CINZA */
+    /* PESQUISA E FILTROS */
 
     .filters {
       background: transparent;
@@ -589,20 +589,24 @@
         grid-template-columns: 1fr;
       }
 
-      /* CELULAR - CARDS MAIORES */
+      /* CELULAR - CARDS MAIORES E CAPAS VERTICAIS */
 
       .works-grid {
-        grid-template-columns: repeat(auto-fill, 150px);
-        justify-content: center;
-        gap: 22px 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-content: stretch;
+        gap: 25px 14px;
       }
 
       .work-card {
-        width: 150px;
+        width: 100%;
+        min-width: 0;
       }
 
       .cover {
-        height: 208px;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 2 / 3;
+        border-radius: 9px;
       }
 
       main {
@@ -624,6 +628,11 @@
     }
 
     @media (max-width: 430px) {
+      main {
+        padding-left: 4%;
+        padding-right: 4%;
+      }
+
       .brand-name {
         font-size: 17px;
       }
