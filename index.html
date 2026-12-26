@@ -352,6 +352,8 @@
       font-size: 10px;
       color: rgba(255,255,255,.7);
       letter-spacing: 2px;
+      z-index: 1;
+      pointer-events: none;
     }
 
     .favorite-btn {
@@ -407,6 +409,27 @@
       color: var(--muted);
       margin-top: 5px;
       line-height: 1.5;
+    }
+
+    .work-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .work-info p {
+      min-width: 0;
+    }
+
+    .work-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      white-space: nowrap;
+      margin-top: 5px;
     }
 
     .work-status {
@@ -727,7 +750,13 @@
         placeholder="Buscar..."
         aria-label="Buscar obras no catálogo"
       >
-      <a href="conta.html" class="profile" id="header-profile" aria-label="Minha conta"><svg class="profile-placeholder" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.2" fill="currentColor"></circle><path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z" fill="currentColor"></path></svg></a>
+
+      <a href="conta.html" class="profile" id="header-profile" aria-label="Minha conta">
+        <svg class="profile-placeholder" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="7.5" r="4.2" fill="currentColor"></circle>
+          <path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z" fill="currentColor"></path>
+        </svg>
+      </a>
     </div>
   </header>
 
@@ -836,9 +865,13 @@
     </div>
   </footer>
 
+  <!-- OBRAS E FAVORITOS -->
+
   <script>
     function moveCarousel(id, direction) {
       const carousel = document.getElementById(id);
+
+      if (!carousel) return;
 
       carousel.scrollBy({
         left: direction * 350,
@@ -846,46 +879,15 @@
       });
     }
 
-    // OBRAS
+    // CONEXÃO COM O SUPABASE
 
-    const works = [
-      {
-        title: "Obra de exemplo 01",
-        chapters: 35,
-        status: "Em andamento",
-        symbol: "✦"
-      },
-      {
-        title: "Obra de exemplo 02",
-        chapters: 80,
-        status: "Completo",
-        symbol: "☾"
-      },
-      {
-        title: "Obra de exemplo 03",
-        chapters: 42,
-        status: "Hiato",
-        symbol: "❖"
-      },
-      {
-        title: "Obra de exemplo 04",
-        chapters: 26,
-        status: "Em andamento",
-        symbol: "◇"
-      },
-      {
-        title: "Obra de exemplo 05",
-        chapters: 60,
-        status: "Completo",
-        symbol: "✧"
-      },
-      {
-        title: "Obra de exemplo 06",
-        chapters: 18,
-        status: "Em andamento",
-        symbol: "☼"
-      }
-    ];
+    const HOME_SUPABASE_URL = "https://zcynhhpcztmjaszejqbn.supabase.co";
+    const HOME_SUPABASE_KEY = "sb_publishable_rQqi4U3L4XZG068RTzIqUw_tcZFaC4a";
+
+    const homeSupabase = window.supabase.createClient(
+      HOME_SUPABASE_URL,
+      HOME_SUPABASE_KEY
+    );
 
     // FAVORITOS COMPARTILHADOS COM O CATÁLOGO
 
@@ -912,7 +914,7 @@
       return "";
     }
 
-    // ATUALIZA TODOS OS CORAÇÕES DA MESMA OBRA
+    // ATUALIZA TODOS OS CORAÇÕES
 
     function updateFavoriteButtons() {
       document.querySelectorAll(".favorite-btn").forEach(button => {
@@ -929,27 +931,54 @@
       });
     }
 
+    // CRIA O CARTÃO DA OBRA
+
     function createWorkCard(work) {
       const card = document.createElement("article");
       card.className = "work-card";
 
-      // CLIQUE NO CARTÃO ABRE A PÁGINA INDIVIDUAL DA OBRA
+      // ABRE A PÁGINA INDIVIDUAL PELO SLUG
 
       card.addEventListener("click", () => {
         window.location.href =
-          "obra.html?obra=" + encodeURIComponent(work.title);
+          "obra.html?obra=" + encodeURIComponent(work.slug);
       });
 
       const cover = document.createElement("div");
       cover.className = "cover";
 
-      const symbol = document.createElement("span");
-      symbol.className = "cover-symbol";
-      symbol.textContent = work.symbol;
+      // CAPA DA OBRA
+
+      if (work.cover_url) {
+        const image = document.createElement("img");
+
+        image.src = work.cover_url;
+        image.alt = "Capa de " + work.title;
+
+        image.style.width = "100%";
+        image.style.height = "100%";
+        image.style.objectFit = "cover";
+        image.style.position = "absolute";
+        image.style.inset = "0";
+
+        image.onerror = () => {
+          image.remove();
+        };
+
+        cover.appendChild(image);
+      } else {
+        const symbol = document.createElement("span");
+        symbol.className = "cover-symbol";
+        symbol.textContent = "✦";
+
+        cover.appendChild(symbol);
+      }
 
       const coverLabel = document.createElement("span");
       coverLabel.className = "cover-label";
       coverLabel.textContent = "AZURY SCAN";
+
+      // BOTÃO DE FAVORITOS
 
       const button = document.createElement("button");
       button.className = "favorite-btn";
@@ -963,7 +992,6 @@
       `;
 
       button.addEventListener("click", event => {
-        // Impede que o clique no coração abra a obra.
         event.stopPropagation();
 
         if (favorites.includes(work.title)) {
@@ -976,34 +1004,95 @@
         updateFavoriteButtons();
       });
 
-      cover.append(symbol, coverLabel, button);
+      cover.append(coverLabel, button);
+
+      // TÍTULO
 
       const title = document.createElement("h3");
       title.textContent = work.title;
 
+      // INFORMAÇÕES: CAPÍTULOS E AVALIAÇÃO
+
+      const info = document.createElement("div");
+      info.className = "work-info";
+
       const chapters = document.createElement("p");
-      chapters.textContent = work.chapters + " capítulos";
+      chapters.textContent =
+        (work.chapter_count || 0) + " capítulos";
+
+      const rating = document.createElement("span");
+      rating.className = "work-rating";
+
+      const ratingValue = Number(work.rating);
+
+      rating.textContent = "⭐ " +
+        (Number.isFinite(ratingValue) ? ratingValue.toFixed(1) : "0.0");
+
+      info.append(chapters, rating);
+
+      // STATUS
 
       const status = document.createElement("span");
-      status.className = "work-status " + statusClass(work.status);
-      status.textContent = work.status;
+      status.className =
+        "work-status " + statusClass(work.status);
 
-      card.append(cover, title, chapters, status);
+      status.textContent = work.status || "Em andamento";
+
+      card.append(cover, title, info, status);
 
       return card;
     }
 
-    // AS TRÊS SEÇÕES MOSTRAM AS MESMAS OBRAS
+    // BUSCA AS OBRAS PUBLICADAS NO SUPABASE
 
-    ["chapters", "newWorks", "popular"].forEach(sectionId => {
-      const section = document.getElementById(sectionId);
+    async function loadNewWorks() {
+      const section = document.getElementById("newWorks");
 
-      works.forEach(work => {
+      section.innerHTML = `
+        <p style="color:#8993a3;font-size:13px;">
+          Carregando obras...
+        </p>
+      `;
+
+      const { data, error } = await homeSupabase
+        .from("works")
+        .select("id, title, slug, status, chapter_count, cover_url, rating, created_at")
+        .eq("published", true)
+        .order("created_at", { ascending: false })
+        .limit(12);
+
+      if (error) {
+        console.error("Erro ao carregar obras:", error);
+
+        section.innerHTML = `
+          <p style="color:#8993a3;font-size:13px;">
+            Não foi possível carregar as obras. Tente novamente mais tarde.
+          </p>
+        `;
+
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        section.innerHTML = `
+          <p style="color:#8993a3;font-size:13px;">
+            Ainda não há obras publicadas.
+          </p>
+        `;
+
+        return;
+      }
+
+      section.innerHTML = "";
+
+      data.forEach(work => {
         section.appendChild(createWorkCard(work));
       });
-    });
 
-    updateFavoriteButtons();
+      updateFavoriteButtons();
+    }
+
+    loadNewWorks();
 
     // BUSCA DA PÁGINA INICIAL
 
