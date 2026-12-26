@@ -1293,18 +1293,19 @@
           contentType: file.type
         });
 
-      if (uploadError) {
-        showLoggedMessage(
-          "Não foi possível enviar a foto. O armazenamento ainda precisa ser configurado.",
-          "error"
-        );
+     if (uploadError) {
+  console.error("Erro ao enviar foto:", uploadError);
 
-        button.disabled = false;
-        button.textContent = "Enviar foto";
-        avatarInput.value = "";
-        return;
-      }
+  showLoggedMessage(
+    "Erro no envio: " + uploadError.message,
+    "error"
+  );
 
+  button.disabled = false;
+  button.textContent = "Enviar foto";
+  avatarInput.value = "";
+  return;
+}
       const { data: publicData } = supabaseClient.storage
         .from("avatars")
         .getPublicUrl(path);
