@@ -1,1 +1,1539 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administração | Azury Scan</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #080a0e;
+      --surface: #10141c;
+      --surface-light: #171d28;
+      --blue: #579bff;
+      --text: #f2f4f8;
+      --muted: #8993a3;
+      --border: rgba(255,255,255,.08);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    header {
+      width: 100%;
+      min-height: 78px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      background: #0b0e14;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #19375d, #579bff);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 21px;
+      box-shadow: 0 0 18px rgba(87,155,255,.18);
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      flex: 1;
+    }
+
+    nav a {
+      color: #aab2c0;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: .2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--blue);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-left: auto;
+    }
+
+    .profile {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: #b8c5d8;
+      flex-shrink: 0;
+    }
+
+    .profile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-placeholder {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1250px;
+      margin: auto;
+      padding: 55px 5%;
+    }
+
+    .page-heading {
+      margin-bottom: 30px;
+    }
+
+    .page-heading h1 {
+      font-size: 28px;
+      margin-bottom: 9px;
+    }
+
+    .page-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 27px;
+      margin-bottom: 25px;
+    }
+
+    .panel h2 {
+      font-size: 19px;
+      margin-bottom: 22px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .stat {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 27px;
+      margin-top: 8px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #cbd3e1;
+      font-size: 13px;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      outline: none;
+      background: #0b0e14;
+      color: white;
+      font-size: 14px;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--blue);
+    }
+
+    .field textarea {
+      min-height: 125px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .field select option {
+      background: #10141c;
+    }
+
+    .field small {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 18px;
+    }
+
+    .cover-area {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .cover-preview {
+      width: 115px;
+      height: 150px;
+      border-radius: 8px;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .cover-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cover-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .cover-actions p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .danger-button {
+      border: none;
+      border-radius: 7px;
+      padding: 12px 17px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .primary-button {
+      background: var(--blue);
+      color: #07111f;
+    }
+
+    .primary-button:hover {
+      background: #83b5ff;
+    }
+
+    .secondary-button {
+      background: #202733;
+      color: #d5dce7;
+    }
+
+    .secondary-button:hover {
+      background: #303b4c;
+    }
+
+    .danger-button {
+      background: rgba(220,75,75,.14);
+      color: #ff9999;
+    }
+
+    .danger-button:hover {
+      background: rgba(220,75,75,.25);
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 23px;
+    }
+
+    .checkbox-field {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #cbd3e1;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .checkbox-field input {
+      accent-color: var(--blue);
+      width: 16px;
+      height: 16px;
+    }
+
+    .message {
+      display: none;
+      padding: 13px;
+      border-radius: 7px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .message.success {
+      display: block;
+      background: rgba(60,170,120,.12);
+      color: #83d9ad;
+      border: 1px solid rgba(60,170,120,.25);
+    }
+
+    .message.error {
+      display: block;
+      background: rgba(220,75,75,.12);
+      color: #ff9999;
+      border: 1px solid rgba(220,75,75,.25);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .access-box {
+      max-width: 500px;
+      margin: 70px auto;
+      text-align: center;
+    }
+
+    .access-box h1 {
+      margin-bottom: 12px;
+      font-size: 24px;
+    }
+
+    .access-box p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .access-box a {
+      color: var(--blue);
+    }
+
+    .works-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .work-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 13px;
+      background: #0b0e14;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .work-cover {
+      width: 55px;
+      height: 72px;
+      background: var(--surface-light);
+      border-radius: 5px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .work-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .work-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .work-info h3 {
+      font-size: 14px;
+      margin-bottom: 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .work-info p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .work-status {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 10px;
+      color: #83d9ad;
+    }
+
+    .work-status.draft {
+      color: #e8bc72;
+    }
+
+    .work-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .work-actions button {
+      padding: 8px 11px;
+      font-size: 11px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      background: #0b0e14;
+      border-top: 1px solid var(--border);
+      padding: 35px 5% 20px;
+    }
+
+    .footer-main {
+      max-width: 1350px;
+      margin: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 35px;
+      padding-bottom: 30px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .footer-brand strong {
+      font-size: 19px;
+    }
+
+    .discord-link {
+      color: #aab2c0;
+      font-size: 13px;
+    }
+
+    .footer-navigation h3 {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 13px;
+      font-size: 13px;
+      color: #b8c0cc;
+    }
+
+    .footer-links a:hover {
+      color: var(--blue);
+    }
+
+    .footer-bottom {
+      max-width: 1350px;
+      margin: auto;
+      padding-top: 19px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: #788393;
+      font-size: 11px;
+    }
+
+    @media (max-width: 780px) {
+      header {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      nav {
+        order: 3;
+        width: 100%;
+        flex: 1 1 100%;
+        overflow-x: auto;
+        gap: 21px;
+        padding: 5px 0;
+      }
+
+      main {
+        padding: 40px 5%;
+      }
+
+      .footer-main {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .form-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 20px;
+      }
+
+      .work-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .work-actions {
+        width: 100%;
+        flex-direction: row;
+      }
+
+      .cover-preview {
+        width: 90px;
+        height: 120px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="brand">
+    <div class="logo">✦</div>
+    <div class="brand-name">Azury <span>Scan</span></div>
+  </a>
+
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="catalogo.html">Explorar</a>
+    <a href="favoritos.html">Favoritos</a>
+    <a href="apoio.html">Apoie</a>
+    <a href="admin.html" class="active">Administração</a>
+  </nav>
+
+  <div class="header-right">
+    <a href="conta.html" class="profile" id="header-profile" aria-label="Minha conta">
+      <svg class="profile-placeholder" viewBox="0 0 24 24">
+        <circle cx="12" cy="7.5" r="4.2"></circle>
+        <path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z"></path>
+      </svg>
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <section id="loading-area" class="access-box">
+    <h1>Verificando acesso...</h1>
+    <p>Aguarde enquanto verificamos sua conta.</p>
+  </section>
+
+  <section id="access-area" class="access-box hidden">
+    <h1 id="access-title">Acesso restrito</h1>
+    <p id="access-message">
+      Você precisa entrar na sua conta para acessar esta página.
+    </p>
+    <a href="conta.html">Ir para minha conta</a>
+  </section>
+
+  <section id="admin-area" class="hidden">
+
+    <div class="page-heading">
+      <h1>Painel administrativo</h1>
+      <p>Gerencie as obras do catálogo do Azury Scan.</p>
+    </div>
+
+    <div id="admin-message" class="message"></div>
+
+    <div class="stats">
+      <div class="stat">
+        <span>Obras cadastradas</span>
+        <strong id="total-works">0</strong>
+      </div>
+
+      <div class="stat">
+        <span>Obras publicadas</span>
+        <strong id="published-works">0</strong>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h2 id="form-title">Cadastrar nova obra</h2>
+
+      <form id="work-form">
+
+        <div class="field">
+          <label for="work-title">Título da obra *</label>
+          <input id="work-title" type="text" maxlength="150" required>
+        </div>
+
+        <div class="field">
+          <label for="work-alternative">Título alternativo</label>
+          <input id="work-alternative" type="text" maxlength="150">
+        </div>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="work-type">Tipo</label>
+            <select id="work-type">
+              <option value="Mangá">Mangá</option>
+              <option value="Manhwa">Manhwa</option>
+              <option value="Manhua">Manhua</option>
+              <option value="Webtoon">Webtoon</option>
+              <option value="HQ">HQ</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="work-status">Status</label>
+            <select id="work-status">
+              <option value="Em andamento">Em andamento</option>
+              <option value="Concluído">Concluído</option>
+              <option value="Hiato">Hiato</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="work-author">Autor</label>
+            <input id="work-author" type="text" maxlength="100">
+          </div>
+
+          <div class="field">
+            <label for="work-artist">Artista</label>
+            <input id="work-artist" type="text" maxlength="100">
+          </div>
+
+          <div class="field">
+            <label for="work-chapters">Quantidade de capítulos</label>
+            <input id="work-chapters" type="number" min="0" step="1" value="0">
+          </div>
+
+          <div class="field">
+            <label for="work-rating">Avaliação</label>
+            <input id="work-rating" type="number" min="0" max="10" step="0.1" value="0">
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label for="work-genres">Gêneros</label>
+          <input
+            id="work-genres"
+            type="text"
+            placeholder="Romance, Fantasia, Drama..."
+          >
+          <small>Separe os gêneros por vírgulas.</small>
+        </div>
+
+        <div class="field">
+          <label for="work-synopsis">Sinopse</label>
+          <textarea id="work-synopsis" maxlength="5000"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Capa da obra</label>
+
+          <div class="cover-area">
+            <div class="cover-preview" id="cover-preview">
+              Nenhuma capa
+            </div>
+
+            <div class="cover-actions">
+              <input
+                type="file"
+                id="cover-input"
+                class="file-input"
+                accept="image/png,image/jpeg,image/webp"
+              >
+
+              <button
+                type="button"
+                class="secondary-button"
+                id="choose-cover-button"
+              >
+                Escolher imagem
+              </button>
+
+              <p>JPG, PNG ou WebP.<br>Máximo de 5 MB.</p>
+            </div>
+          </div>
+        </div>
+
+        <label class="checkbox-field">
+          <input type="checkbox" id="work-published">
+          Publicar obra no catálogo
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button" id="save-button">
+            Cadastrar obra
+          </button>
+
+          <button
+            type="button"
+            class="secondary-button hidden"
+            id="cancel-edit-button"
+          >
+            Cancelar edição
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Obras cadastradas</h2>
+
+      <div id="works-list" class="works-list">
+        <div class="empty-state">Carregando obras...</div>
+      </div>
+    </section>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <strong>Azury <span>Scan</span></strong>
+      <a class="discord-link" href="#">Discord ↗</a>
+    </div>
+
+    <div class="footer-navigation">
+      <h3>NAVEGAÇÃO</h3>
+
+      <div class="footer-links">
+        <a href="catalogo.html">Catálogo</a>
+        <span>|</span>
+        <a href="apoio.html">Apoie</a>
+        <span>|</span>
+        <a href="conta.html">Minha conta</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    AZURY SCAN © 2026
+  </div>
+</footer>
+
+<script>
+  // ==========================================
+  // SUPABASE
+  // ==========================================
+
+  const SUPABASE_URL = "https://zcynhhpcztmjaszejqbn.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_rQqi4U3L4XZG068RTzIqUw_tcZFaC4a";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        flowType: "pkce",
+        storage: window.localStorage
+      }
+    }
+  );
+
+
+  // ==========================================
+  // ELEMENTOS
+  // ==========================================
+
+  const loadingArea = document.getElementById("loading-area");
+  const accessArea = document.getElementById("access-area");
+  const accessTitle = document.getElementById("access-title");
+  const accessMessage = document.getElementById("access-message");
+  const adminArea = document.getElementById("admin-area");
+
+  const adminMessage = document.getElementById("admin-message");
+  const headerProfile = document.getElementById("header-profile");
+
+  const workForm = document.getElementById("work-form");
+  const coverInput = document.getElementById("cover-input");
+  const coverPreview = document.getElementById("cover-preview");
+
+  const worksList = document.getElementById("works-list");
+
+  let currentUser = null;
+  let allWorks = [];
+  let editingWorkId = null;
+  let selectedCover = null;
+  let currentCoverUrl = null;
+
+
+  // ==========================================
+  // FOTO DO PERFIL
+  // ==========================================
+
+  function userPlaceholder() {
+    return '<svg class="profile-placeholder" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.2"></circle><path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z"></path></svg>';
+  }
+
+  function updateHeaderProfile(user) {
+    const avatarUrl = user?.user_metadata?.avatar_url;
+
+    if (!avatarUrl) {
+      headerProfile.innerHTML = userPlaceholder();
+      return;
+    }
+
+    const img = document.createElement("img");
+    img.src = avatarUrl;
+    img.alt = "Minha conta";
+
+    img.onerror = function() {
+      headerProfile.innerHTML = userPlaceholder();
+    };
+
+    headerProfile.innerHTML = "";
+    headerProfile.appendChild(img);
+  }
+
+
+  // ==========================================
+  // MENSAGENS
+  // ==========================================
+
+  function showMessage(text, type = "success") {
+    adminMessage.textContent = text;
+    adminMessage.className = "message " + type;
+  }
+
+  function clearMessage() {
+    adminMessage.textContent = "";
+    adminMessage.className = "message";
+  }
+
+
+  // ==========================================
+  // ACESSO
+  // ==========================================
+
+  function showAccess(title, description) {
+    loadingArea.classList.add("hidden");
+    adminArea.classList.add("hidden");
+    accessArea.classList.remove("hidden");
+
+    accessTitle.textContent = title;
+    accessMessage.textContent = description;
+  }
+
+  async function checkAdminAccess(user) {
+    if (!user) {
+      showAccess(
+        "Faça login",
+        "Entre na sua conta do Azury Scan para verificar sua autorização."
+      );
+      return false;
+    }
+
+    currentUser = user;
+    updateHeaderProfile(user);
+
+    const { data, error } = await supabaseClient
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Erro ao verificar administrador:", error);
+
+      showAccess(
+        "Não foi possível verificar",
+        "Ocorreu um erro ao verificar sua autorização. Tente novamente."
+      );
+
+      return false;
+    }
+
+    if (!data) {
+      showAccess(
+        "Acesso negado",
+        "Sua conta está conectada, mas não possui autorização para administrar o Azury Scan."
+      );
+
+      return false;
+    }
+
+    loadingArea.classList.add("hidden");
+    accessArea.classList.add("hidden");
+    adminArea.classList.remove("hidden");
+
+    await loadWorks();
+
+    return true;
+  }
+
+
+  // ==========================================
+  // SLUG
+  // ==========================================
+
+  function createSlug(title) {
+    return title
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+
+  // ==========================================
+  // PRÉVIA DA CAPA
+  // ==========================================
+
+  function showCover(url) {
+    coverPreview.innerHTML = "";
+
+    if (!url) {
+      coverPreview.textContent = "Nenhuma capa";
+      return;
+    }
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "Prévia da capa";
+
+    img.onerror = function() {
+      coverPreview.textContent = "Imagem indisponível";
+    };
+
+    coverPreview.appendChild(img);
+  }
+
+  document.getElementById("choose-cover-button")
+    .addEventListener("click", function() {
+      coverInput.click();
+    });
+
+  coverInput.addEventListener("change", function() {
+    const file = coverInput.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      showMessage("Escolha uma imagem JPG, PNG ou WebP.", "error");
+      coverInput.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      showMessage("A capa deve ter no máximo 5 MB.", "error");
+      coverInput.value = "";
+      return;
+    }
+
+    selectedCover = file;
+
+    const previewUrl = URL.createObjectURL(file);
+    showCover(previewUrl);
+
+    clearMessage();
+  });
+
+
+  // ==========================================
+  // ENVIAR CAPA PARA O STORAGE
+  // ==========================================
+
+  async function uploadCover(file, slug) {
+    const extension = file.type === "image/jpeg"
+      ? "jpg"
+      : file.type.split("/")[1];
+
+    const path =
+      slug + "-" + Date.now() + "." + extension;
+
+    const { error } = await supabaseClient.storage
+      .from("covers")
+      .upload(path, file, {
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (error) throw error;
+
+    const { data } = supabaseClient.storage
+      .from("covers")
+      .getPublicUrl(path);
+
+    return data.publicUrl;
+  }
+
+
+  // ==========================================
+  // CARREGAR OBRAS
+  // ==========================================
+
+  async function loadWorks() {
+    worksList.innerHTML =
+      '<div class="empty-state">Carregando obras...</div>';
+
+    const { data, error } = await supabaseClient
+      .from("works")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Erro ao carregar obras:", error);
+
+      worksList.innerHTML =
+        '<div class="empty-state">Não foi possível carregar as obras: ' +
+        escapeHTML(error.message) + '</div>';
+
+      return;
+    }
+
+    allWorks = data || [];
+
+    document.getElementById("total-works").textContent =
+      allWorks.length;
+
+    document.getElementById("published-works").textContent =
+      allWorks.filter(work => work.published).length;
+
+    renderWorks();
+  }
+
+
+  // ==========================================
+  // PROTEGER TEXTO HTML
+  // ==========================================
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char];
+    });
+  }
+
+
+  // ==========================================
+  // MOSTRAR LISTA DE OBRAS
+  // ==========================================
+
+  function renderWorks() {
+    worksList.innerHTML = "";
+
+    if (!allWorks.length) {
+      worksList.innerHTML =
+        '<div class="empty-state">Nenhuma obra cadastrada ainda.</div>';
+      return;
+    }
+
+    allWorks.forEach(function(work) {
+      const item = document.createElement("div");
+      item.className = "work-item";
+
+      const cover = document.createElement("div");
+      cover.className = "work-cover";
+
+      if (work.cover_url) {
+        const img = document.createElement("img");
+        img.src = work.cover_url;
+        img.alt = "Capa de " + work.title;
+        cover.appendChild(img);
+      }
+
+      const info = document.createElement("div");
+      info.className = "work-info";
+
+      const title = document.createElement("h3");
+      title.textContent = work.title;
+
+      const details = document.createElement("p");
+      details.textContent =
+        (work.type || "Obra") + " • " +
+        (work.status || "Status não informado") + " • " +
+        (work.chapter_count || 0) + " capítulos";
+
+      const status = document.createElement("span");
+      status.className = "work-status" +
+        (work.published ? "" : " draft");
+
+      status.textContent = work.published
+        ? "Publicada"
+        : "Rascunho";
+
+      info.appendChild(title);
+      info.appendChild(details);
+      info.appendChild(status);
+
+      const actions = document.createElement("div");
+      actions.className = "work-actions";
+
+      const editButton = document.createElement("button");
+      editButton.className = "secondary-button";
+      editButton.textContent = "Editar";
+      editButton.addEventListener("click", function() {
+        editWork(work.id);
+      });
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "danger-button";
+      deleteButton.textContent = "Excluir";
+      deleteButton.addEventListener("click", function() {
+        deleteWork(work.id);
+      });
+
+      actions.appendChild(editButton);
+      actions.appendChild(deleteButton);
+
+      item.appendChild(cover);
+      item.appendChild(info);
+      item.appendChild(actions);
+
+      worksList.appendChild(item);
+    });
+  }
+
+
+  // ==========================================
+  // LIMPAR FORMULÁRIO
+  // ==========================================
+
+  function resetWorkForm() {
+    workForm.reset();
+
+    editingWorkId = null;
+    selectedCover = null;
+    currentCoverUrl = null;
+
+    coverInput.value = "";
+    showCover(null);
+
+    document.getElementById("form-title").textContent =
+      "Cadastrar nova obra";
+
+    document.getElementById("save-button").textContent =
+      "Cadastrar obra";
+
+    document.getElementById("cancel-edit-button")
+      .classList.add("hidden");
+
+    document.getElementById("work-chapters").value = 0;
+    document.getElementById("work-rating").value = 0;
+  }
+
+  document.getElementById("cancel-edit-button")
+    .addEventListener("click", function() {
+      resetWorkForm();
+      clearMessage();
+    });
+
+
+  // ==========================================
+  // EDITAR OBRA
+  // ==========================================
+
+  function editWork(id) {
+    const work = allWorks.find(item => item.id === id);
+
+    if (!work) return;
+
+    editingWorkId = id;
+    selectedCover = null;
+    currentCoverUrl = work.cover_url || null;
+
+    document.getElementById("work-title").value =
+      work.title || "";
+
+    document.getElementById("work-alternative").value =
+      work.alternative_title || "";
+
+    document.getElementById("work-type").value =
+      work.type || "Mangá";
+
+    document.getElementById("work-status").value =
+      work.status || "Em andamento";
+
+    document.getElementById("work-author").value =
+      work.author || "";
+
+    document.getElementById("work-artist").value =
+      work.artist || "";
+
+    document.getElementById("work-chapters").value =
+      work.chapter_count || 0;
+
+    document.getElementById("work-rating").value =
+      work.rating || 0;
+
+    document.getElementById("work-genres").value =
+      Array.isArray(work.genres)
+        ? work.genres.join(", ")
+        : "";
+
+    document.getElementById("work-synopsis").value =
+      work.synopsis || "";
+
+    document.getElementById("work-published").checked =
+      Boolean(work.published);
+
+    showCover(currentCoverUrl);
+
+    document.getElementById("form-title").textContent =
+      "Editar obra";
+
+    document.getElementById("save-button").textContent =
+      "Salvar alterações";
+
+    document.getElementById("cancel-edit-button")
+      .classList.remove("hidden");
+
+    clearMessage();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+
+  // ==========================================
+  // SALVAR OBRA
+  // ==========================================
+
+  workForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    clearMessage();
+
+    const title = document.getElementById("work-title").value.trim();
+
+    if (!title) {
+      showMessage("Digite o título da obra.", "error");
+      return;
+    }
+
+    const slug = createSlug(title);
+
+    if (!slug) {
+      showMessage("Não foi possível criar o identificador da obra.", "error");
+      return;
+    }
+
+    const rating = Number(
+      document.getElementById("work-rating").value
+    );
+
+    const chapters = Number(
+      document.getElementById("work-chapters").value
+    );
+
+    if (!Number.isFinite(rating) || rating < 0 || rating > 10) {
+      showMessage("A avaliação deve ficar entre 0 e 10.", "error");
+      return;
+    }
+
+    if (!Number.isInteger(chapters) || chapters < 0) {
+      showMessage("A quantidade de capítulos deve ser um número inteiro igual ou maior que zero.", "error");
+      return;
+    }
+
+    const button = document.getElementById("save-button");
+
+    button.disabled = true;
+    button.textContent = "Salvando...";
+
+    try {
+      let coverUrl = currentCoverUrl;
+
+      if (selectedCover) {
+        button.textContent = "Enviando capa...";
+
+        coverUrl = await uploadCover(selectedCover, slug);
+      }
+
+      const genres = document.getElementById("work-genres")
+        .value
+        .split(",")
+        .map(genre => genre.trim())
+        .filter(Boolean);
+
+      const workData = {
+        title: title,
+        slug: slug,
+        alternative_title:
+          document.getElementById("work-alternative").value.trim() || null,
+        type: document.getElementById("work-type").value,
+        status: document.getElementById("work-status").value,
+        author: document.getElementById("work-author").value.trim() || null,
+        artist: document.getElementById("work-artist").value.trim() || null,
+        synopsis: document.getElementById("work-synopsis").value.trim() || null,
+        cover_url: coverUrl,
+        genres: genres,
+        rating: rating,
+        chapter_count: chapters,
+        published: document.getElementById("work-published").checked,
+        updated_at: new Date().toISOString()
+      };
+
+      button.textContent = "Gravando no banco...";
+
+      let result;
+
+      if (editingWorkId) {
+        result = await supabaseClient
+          .from("works")
+          .update(workData)
+          .eq("id", editingWorkId);
+      } else {
+        result = await supabaseClient
+          .from("works")
+          .insert(workData);
+      }
+
+      if (result.error) throw result.error;
+
+      showMessage(
+        editingWorkId
+          ? "Obra atualizada com sucesso!"
+          : "Obra cadastrada com sucesso!",
+        "success"
+      );
+
+      resetWorkForm();
+      await loadWorks();
+
+    } catch (error) {
+      console.error("Erro ao salvar obra:", error);
+
+      showMessage(
+        "Não foi possível salvar a obra: " + error.message,
+        "error"
+      );
+
+    } finally {
+      button.disabled = false;
+
+      if (editingWorkId) {
+        button.textContent = "Salvar alterações";
+      } else {
+        button.textContent = "Cadastrar obra";
+      }
+    }
+  });
+
+
+  // ==========================================
+  // EXCLUIR OBRA
+  // ==========================================
+
+  async function deleteWork(id) {
+    const work = allWorks.find(item => item.id === id);
+
+    if (!work) return;
+
+    const confirmed = confirm(
+      'Tem certeza de que deseja excluir "' +
+      work.title +
+      '"? Essa ação não pode ser desfeita.'
+    );
+
+    if (!confirmed) return;
+
+    try {
+      const { error } = await supabaseClient
+        .from("works")
+        .delete()
+        .eq("id", id);
+
+      if (error) throw error;
+
+      showMessage("Obra excluída com sucesso!", "success");
+
+      if (editingWorkId === id) {
+        resetWorkForm();
+      }
+
+      await loadWorks();
+
+    } catch (error) {
+      console.error("Erro ao excluir obra:", error);
+
+      showMessage(
+        "Não foi possível excluir a obra: " + error.message,
+        "error"
+      );
+    }
+  }
+
+
+  // ==========================================
+  // INICIALIZAÇÃO
+  // ==========================================
+
+  async function initializeAdmin() {
+    try {
+      const { data, error } =
+        await supabaseClient.auth.getSession();
+
+      if (error) throw error;
+
+      await checkAdminAccess(data.session?.user || null);
+
+    } catch (error) {
+      console.error("Erro ao verificar acesso:", error);
+
+      showAccess(
+        "Erro ao carregar painel",
+        "Não foi possível verificar sua sessão. " + error.message
+      );
+    }
+  }
+
+
+  // ==========================================
+  // ALTERAÇÕES DE LOGIN
+  // ==========================================
+
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") {
+      currentUser = null;
+
+      showAccess(
+        "Faça login",
+        "Entre na sua conta do Azury Scan para acessar o painel."
+      );
+    }
+
+    if (event === "SIGNED_IN" && session) {
+      checkAdminAccess(session.user);
+    }
+  });
+
+
+  initializeAdmin();
+
+</script>
+
+</body>
+</html>
+
