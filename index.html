@@ -634,7 +634,13 @@
     </nav>
 
     <div class="header-right">
-      <input class="search" type="search" placeholder="Buscar...">
+      <input
+        class="search"
+        id="home-search"
+        type="search"
+        placeholder="Buscar..."
+        aria-label="Buscar obras no catálogo"
+      >
       <a href="#" class="profile" aria-label="Minha conta">♙</a>
     </div>
   </header>
@@ -806,6 +812,21 @@
         behavior: "smooth"
       });
     }
+
+    // BUSCA DA PÁGINA INICIAL
+
+    const homeSearch = document.getElementById("home-search");
+
+    homeSearch.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        const query = homeSearch.value.trim();
+
+        if (query) {
+          window.location.href =
+            "catalogo.html?busca=" + encodeURIComponent(query);
+        }
+      }
+    });
 
     // SISTEMA DE FAVORITOS
 
