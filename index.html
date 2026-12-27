@@ -432,7 +432,7 @@
       margin-top: 5px;
     }
 
-    /* STATUS DAS OBRAS - IGUAL AO CATÁLOGO */
+    /* STATUS DAS OBRAS */
 
     .work-status {
       display: inline-flex;
@@ -904,24 +904,107 @@
       HOME_SUPABASE_KEY
     );
 
-    // FAVORITOS COMPARTILHADOS COM O CATÁLOGO
+    // FAVORITOS NO SUPABASE
 
-    const favoriteKey = "azury-scan-favorites";
     let favorites = [];
+    let currentHomeUser = null;
 
-    try {
-      favorites = JSON.parse(localStorage.getItem(favoriteKey) || "[]");
+    // CARREGA OS FAVORITOS DO USUÁRIO
 
-      if (!Array.isArray(favorites)) {
+    async function loadFavorites() {
+      if (!currentHomeUser) {
         favorites = [];
+        updateFavoriteButtons();
+        return;
       }
-    } catch (error) {
-      favorites = [];
+
+      const { data, error } = await homeSupabase
+        .from("favorites")
+        .select("work_id")
+        .eq("user_id", currentHomeUser.id);
+
+      if (error) {
+        console.error("Erro ao carregar favoritos:", error);
+        favorites = [];
+        updateFavoriteButtons();
+        return;
+      }
+
+      favorites = (data || []).map(item => String(item.work_id));
+
+      updateFavoriteButtons();
     }
 
-    function saveFavorites() {
-      localStorage.setItem(favoriteKey, JSON.stringify(favorites));
+    // ATUALIZA TODOS OS CORAÇÕES
+
+    function updateFavoriteButtons() {
+      document.querySelectorAll(".favorite-btn").forEach(button => {
+        const workId = button.dataset.workId;
+        const active = favorites.includes(String(workId));
+
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+
+        button.setAttribute(
+          "aria-label",
+          active ? "Remover dos favoritos" : "Adicionar aos favoritos"
+        );
+      });
     }
+
+    // ADICIONA OU REMOVE UMA OBRA DOS FAVORITOS
+
+    async function toggleFavorite(workId, button) {
+      if (!currentHomeUser) {
+        alert("Entre na sua conta para adicionar obras aos favoritos.");
+        return;
+      }
+
+      workId = String(workId);
+
+      button.disabled = true;
+
+      const alreadyFavorite = favorites.includes(workId);
+
+      if (alreadyFavorite) {
+        const { error } = await homeSupabase
+          .from("favorites")
+          .delete()
+          .eq("user_id", currentHomeUser.id)
+          .eq("work_id", workId);
+
+        if (error) {
+          console.error("Erro ao remover favorito:", error);
+          alert("Não foi possível remover dos favoritos. Tente novamente.");
+          button.disabled = false;
+          return;
+        }
+
+        favorites = favorites.filter(id => id !== workId);
+
+      } else {
+        const { error } = await homeSupabase
+          .from("favorites")
+          .insert({
+            user_id: currentHomeUser.id,
+            work_id: workId
+          });
+
+        if (error) {
+          console.error("Erro ao adicionar favorito:", error);
+          alert("Não foi possível adicionar aos favoritos. Tente novamente.");
+          button.disabled = false;
+          return;
+        }
+
+        favorites.push(workId);
+      }
+
+      updateFavoriteButtons();
+      button.disabled = false;
+    }
+
+    // CLASSE DO STATUS
 
     function statusClass(status) {
       const normalized = String(status || "").trim().toLowerCase();
@@ -937,23 +1020,6 @@
       }
 
       return "";
-    }
-
-    // ATUALIZA TODOS OS CORAÇÕES
-
-    function updateFavoriteButtons() {
-      document.querySelectorAll(".favorite-btn").forEach(button => {
-        const title = button.dataset.title;
-        const active = favorites.includes(title);
-
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-pressed", active);
-
-        button.setAttribute(
-          "aria-label",
-          active ? "Remover dos favoritos" : "Adicionar aos favoritos"
-        );
-      });
     }
 
     // CRIA O CARTÃO DA OBRA
@@ -1008,7 +1074,7 @@
       const button = document.createElement("button");
       button.className = "favorite-btn";
       button.type = "button";
-      button.dataset.title = work.title;
+      button.dataset.workId = work.id;
 
       button.innerHTML = `
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1018,15 +1084,7 @@
 
       button.addEventListener("click", event => {
         event.stopPropagation();
-
-        if (favorites.includes(work.title)) {
-          favorites = favorites.filter(item => item !== work.title);
-        } else {
-          favorites.push(work.title);
-        }
-
-        saveFavorites();
-        updateFavoriteButtons();
+        toggleFavorite(work.id, button);
       });
 
       cover.append(coverLabel, button);
@@ -1117,7 +1175,29 @@
       updateFavoriteButtons();
     }
 
-    loadNewWorks();
+    // INICIALIZA A PÁGINA
+
+    async function initializeHome() {
+      const { data, error } = await homeSupabase.auth.getUser();
+
+      if (error) {
+        console.error("Erro ao verificar usuário:", error);
+      }
+
+      currentHomeUser = data?.user || null;
+
+      await loadFavorites();
+      await loadNewWorks();
+    }
+
+    initializeHome();
+
+    // ACOMPANHA MUDANÇAS DE LOGIN E LOGOUT
+
+    homeSupabase.auth.onAuthStateChange((_event, session) => {
+      currentHomeUser = session?.user || null;
+      loadFavorites();
+    });
 
     // BUSCA DA PÁGINA INICIAL
 
