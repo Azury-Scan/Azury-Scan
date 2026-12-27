@@ -773,6 +773,126 @@
       font-size: 13px;
     }
 
+    /* JANELA DE DENÚNCIA */
+
+    .report-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, .78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .report-modal[hidden] {
+      display: none;
+    }
+
+    .report-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #10141c;
+      border: 1px solid rgba(87,155,255,.2);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 15px 50px rgba(0,0,0,.5);
+    }
+
+    .report-box h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .report-description {
+      color: #8993a3;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .report-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 17px;
+    }
+
+    .report-field label {
+      font-size: 12px;
+      color: #dce4ef;
+      font-weight: bold;
+    }
+
+    .report-field select,
+    .report-field textarea {
+      width: 100%;
+      background: #0b0e14;
+      color: white;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 7px;
+      padding: 12px;
+      outline: none;
+      font-size: 13px;
+    }
+
+    .report-field select:focus,
+    .report-field textarea:focus {
+      border-color: var(--blue);
+    }
+
+    .report-field textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .report-target {
+      padding: 11px;
+      border-radius: 7px;
+      background: #171d28;
+      color: #aeb8c7;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 17px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .report-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .report-actions button {
+      border-radius: 6px;
+      padding: 11px 16px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .report-cancel {
+      background: transparent;
+      color: #b9c2cf;
+      border: 1px solid var(--border);
+    }
+
+    .report-submit {
+      background: var(--blue);
+      color: #07111f;
+      border: none;
+    }
+
+    .report-submit:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
     /* RODAPÉ */
 
     footer {
@@ -928,6 +1048,9 @@
       .chapter-date { font-size: 10px; }
       .rating-area { gap: 20px; }
       .comment-replies { margin-left: 10px; padding-left: 10px; }
+
+      .report-box { padding: 20px; }
+      .report-actions { flex-wrap: wrap; }
     }
 
     @media (max-width: 430px) {
@@ -1795,12 +1918,6 @@
       await loadReaderRatings();
       await loadMyRating();
 
-      // DENÚNCIA
-
-      document.getElementById("report-button").addEventListener("click", () => {
-        alert("O sistema de denúncias ainda está sendo preparado pela Azury Scan.");
-      });
-
       // ==================================================
       // COMENTÁRIOS - SUPABASE
       // ==================================================
@@ -1879,6 +1996,255 @@
           "Leitor"
         );
       }
+
+      // ==================================================
+      // SISTEMA DE DENÚNCIAS
+      // ==================================================
+
+      let activeReportTarget = null;
+      let sendingReport = false;
+
+      const reportModal = document.createElement("div");
+
+      reportModal.className = "report-modal";
+      reportModal.id = "report-modal";
+      reportModal.hidden = true;
+
+      reportModal.innerHTML = `
+        <div class="report-box" role="dialog" aria-modal="true"
+             aria-labelledby="report-modal-title">
+
+          <h2 id="report-modal-title">Denunciar conteúdo</h2>
+
+          <p class="report-description">
+            Informe o motivo da denúncia. Nossa equipe de moderação
+            poderá analisar o conteúdo enviado.
+          </p>
+
+          <div class="report-target" id="report-target"></div>
+
+          <form id="report-form">
+
+            <div class="report-field">
+              <label for="report-reason">Motivo da denúncia</label>
+
+              <select id="report-reason" required>
+                <option value="">Selecione um motivo</option>
+                <option value="Conteúdo inadequado">Conteúdo inadequado</option>
+                <option value="Ofensas ou assédio">Ofensas ou assédio</option>
+                <option value="Spam">Spam</option>
+                <option value="Plágio">Plágio</option>
+                <option value="Informações incorretas">Informações incorretas</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+
+            <div class="report-field">
+              <label for="report-description">
+                Explique o motivo (opcional)
+              </label>
+
+              <textarea
+                id="report-description"
+                maxlength="1000"
+                placeholder="Conte um pouco mais sobre o problema..."
+              ></textarea>
+            </div>
+
+            <div class="report-actions">
+
+              <button type="button" class="report-cancel" id="report-cancel">
+                Cancelar
+              </button>
+
+              <button type="submit" class="report-submit" id="report-submit">
+                Enviar denúncia
+              </button>
+
+            </div>
+
+          </form>
+        </div>
+      `;
+
+      document.body.appendChild(reportModal);
+
+      const reportForm = document.getElementById("report-form");
+      const reportTarget = document.getElementById("report-target");
+      const reportReason = document.getElementById("report-reason");
+      const reportDescription = document.getElementById("report-description");
+      const reportSubmit = document.getElementById("report-submit");
+
+      function closeReportModal() {
+
+        reportModal.hidden = true;
+        reportForm.reset();
+        activeReportTarget = null;
+        sendingReport = false;
+        reportSubmit.disabled = false;
+        reportSubmit.textContent = "Enviar denúncia";
+
+      }
+
+      document.getElementById("report-cancel").addEventListener("click", () => {
+        closeReportModal();
+      });
+
+      reportModal.addEventListener("click", event => {
+        if (event.target === reportModal) {
+          closeReportModal();
+        }
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !reportModal.hidden) {
+          closeReportModal();
+        }
+      });
+
+      // Abrir denúncia de obra ou comentário
+
+      async function openReportModal(target) {
+
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        if (error || !data.user) {
+          alert("Você precisa entrar na sua conta para denunciar conteúdo.");
+          window.location.href = "conta.html";
+          return;
+        }
+
+        if (
+          target.type === "comment" &&
+          target.comment.user_id === data.user.id
+        ) {
+          alert("Você não pode denunciar seu próprio comentário.");
+          return;
+        }
+
+        activeReportTarget = target;
+
+        if (target.type === "work") {
+
+          document.getElementById("report-modal-title").textContent =
+            "Denunciar obra";
+
+          reportTarget.textContent = "Obra: " + work.title;
+
+        } else {
+
+          document.getElementById("report-modal-title").textContent =
+            "Denunciar comentário";
+
+          reportTarget.textContent =
+            "Obra: " + work.title +
+            "\nAutor: " + (target.comment.author_name || "Leitor") +
+            "\nComentário: " + (target.comment.content || "");
+
+        }
+
+        reportModal.hidden = false;
+        reportReason.focus();
+
+      }
+
+      // Enviar denúncia
+
+      reportForm.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        if (sendingReport || !activeReportTarget) return;
+
+        const reason = reportReason.value;
+        const description = reportDescription.value.trim();
+
+        if (!reason) {
+          alert("Selecione o motivo da denúncia.");
+          return;
+        }
+
+        const { data, error: userError } =
+          await supabaseClient.auth.getUser();
+
+        if (userError || !data.user) {
+          alert("Sua sessão expirou. Entre novamente na sua conta.");
+          window.location.href = "conta.html";
+          return;
+        }
+
+        const user = data.user;
+        const isWorkReport = activeReportTarget.type === "work";
+
+        const reportedComment = isWorkReport
+          ? null
+          : activeReportTarget.comment;
+
+        const reportData = {
+          report_type: isWorkReport ? "work" : "comment",
+
+          reporter_id: user.id,
+          reporter_name: getCommentAuthor(user),
+
+          reported_user_id: reportedComment
+            ? reportedComment.user_id
+            : null,
+
+          reported_name: reportedComment
+            ? reportedComment.author_name || "Leitor"
+            : null,
+
+          work_id: work.id,
+          work_title: work.title,
+
+          comment_id: reportedComment
+            ? reportedComment.id
+            : null,
+
+          reported_content: reportedComment
+            ? reportedComment.content
+            : null,
+
+          reason: reason,
+          description: description || null
+        };
+
+        sendingReport = true;
+        reportSubmit.disabled = true;
+        reportSubmit.textContent = "Enviando...";
+
+        const { error } = await supabaseClient
+          .from("content_reports")
+          .insert(reportData);
+
+        if (error) {
+
+          console.error("Erro ao enviar denúncia:", error);
+
+          if (error.code === "23505") {
+            alert("Você já denunciou este conteúdo anteriormente.");
+          } else {
+            alert("Não foi possível enviar sua denúncia. Tente novamente.");
+          }
+
+          sendingReport = false;
+          reportSubmit.disabled = false;
+          reportSubmit.textContent = "Enviar denúncia";
+
+          return;
+        }
+
+        closeReportModal();
+
+        alert("Denúncia enviada! Obrigado por ajudar a manter a Azury Scan segura.");
+
+      });
+
+      // Botão de denúncia da obra
+
+      document.getElementById("report-button").addEventListener("click", () => {
+        openReportModal({ type: "work" });
+      });
 
       // Obter foto de perfil do usuário
 
@@ -2387,6 +2753,27 @@
           );
 
           actions.appendChild(likeCount);
+
+        }
+
+        // Denunciar comentário ou resposta
+
+        if (!isOwnComment) {
+
+          const reportCommentButton = document.createElement("button");
+
+          reportCommentButton.type = "button";
+          reportCommentButton.className = "comment-action danger";
+          reportCommentButton.textContent = "Denunciar";
+
+          reportCommentButton.addEventListener("click", () => {
+            openReportModal({
+              type: "comment",
+              comment: comment
+            });
+          });
+
+          actions.appendChild(reportCommentButton);
 
         }
 
