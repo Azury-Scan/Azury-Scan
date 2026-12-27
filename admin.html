@@ -5,15 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administração | Azury Scan</title>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
       --bg: #080a0e;
@@ -34,14 +29,8 @@
       flex-direction: column;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, textarea, select {
-      font: inherit;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
 
     header {
       width: 100%;
@@ -57,13 +46,7 @@
       z-index: 10;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .logo {
       width: 39px;
       height: 39px;
@@ -75,40 +58,18 @@
       font-size: 21px;
       box-shadow: 0 0 18px rgba(87,155,255,.18);
     }
+    .brand-name { font-size: 19px; font-weight: 700; letter-spacing: .3px; color: white; }
 
-    .brand-name {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: .3px;
-      color: white;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 23px;
-      flex: 1;
-    }
-
+    nav { display: flex; align-items: center; gap: 23px; flex: 1; }
     nav a {
       color: #aab2c0;
       font-size: 13px;
       white-space: nowrap;
       transition: .2s;
     }
+    nav a:hover, nav a.active { color: var(--blue); }
 
-    nav a:hover,
-    nav a.active {
-      color: var(--blue);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      margin-left: auto;
-    }
-
+    .header-right { display: flex; align-items: center; gap: 15px; margin-left: auto; }
     .profile {
       width: 35px;
       height: 35px;
@@ -121,18 +82,8 @@
       color: #b8c5d8;
       flex-shrink: 0;
     }
-
-    .profile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .profile-placeholder {
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
-    }
+    .profile img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-placeholder { width: 20px; height: 20px; fill: currentColor; }
 
     main {
       flex: 1;
@@ -142,20 +93,9 @@
       padding: 55px 5%;
     }
 
-    .page-heading {
-      margin-bottom: 30px;
-    }
-
-    .page-heading h1 {
-      font-size: 28px;
-      margin-bottom: 9px;
-    }
-
-    .page-heading p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
-    }
+    .page-heading { margin-bottom: 30px; }
+    .page-heading h1 { font-size: 28px; margin-bottom: 9px; }
+    .page-heading p { color: var(--muted); font-size: 14px; line-height: 1.6; }
 
     .panel {
       background: var(--surface);
@@ -164,11 +104,7 @@
       padding: 27px;
       margin-bottom: 25px;
     }
-
-    .panel h2 {
-      font-size: 19px;
-      margin-bottom: 22px;
-    }
+    .panel h2 { font-size: 19px; margin-bottom: 22px; }
 
     .stats {
       display: grid;
@@ -176,39 +112,18 @@
       gap: 15px;
       margin-bottom: 25px;
     }
-
     .stat {
       background: var(--surface-light);
       border: 1px solid var(--border);
       padding: 20px;
       border-radius: 10px;
     }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .stat strong { display: block; font-size: 27px; margin-top: 8px; }
 
-    .stat span {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 27px;
-      margin-top: 8px;
-    }
-
-    .field {
-      margin-bottom: 18px;
-    }
-
-    .field label {
-      display: block;
-      margin-bottom: 8px;
-      color: #cbd3e1;
-      font-size: 13px;
-    }
-
-    .field input,
-    .field textarea,
-    .field select {
+    .field { margin-bottom: 18px; }
+    .field label { display: block; margin-bottom: 8px; color: #cbd3e1; font-size: 13px; }
+    .field input, .field textarea, .field select {
       width: 100%;
       padding: 13px 14px;
       border: 1px solid var(--border);
@@ -218,44 +133,13 @@
       color: white;
       font-size: 14px;
     }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--blue); }
+    .field textarea { min-height: 125px; resize: vertical; line-height: 1.6; }
+    .field select option { background: #10141c; }
+    .field small { display: block; margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.5; }
 
-    .field input:focus,
-    .field textarea:focus,
-    .field select:focus {
-      border-color: var(--blue);
-    }
-
-    .field textarea {
-      min-height: 125px;
-      resize: vertical;
-      line-height: 1.6;
-    }
-
-    .field select option {
-      background: #10141c;
-    }
-
-    .field small {
-      display: block;
-      margin-top: 7px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0 18px;
-    }
-
-    .cover-area {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      margin-bottom: 20px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 18px; }
+    .cover-area { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
     .cover-preview {
       width: 115px;
       height: 150px;
@@ -270,33 +154,12 @@
       text-align: center;
       flex-shrink: 0;
     }
+    .cover-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .cover-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .cover-actions p { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .file-input { display: none; }
 
-    .cover-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .cover-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .cover-actions p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    .file-input {
-      display: none;
-    }
-
-    .primary-button,
-    .secondary-button,
-    .danger-button {
+    .primary-button, .secondary-button, .danger-button {
       border: none;
       border-radius: 7px;
       padding: 12px 17px;
@@ -305,46 +168,15 @@
       cursor: pointer;
       transition: .2s;
     }
+    .primary-button { background: var(--blue); color: #07111f; }
+    .primary-button:hover { background: #83b5ff; }
+    .secondary-button { background: #202733; color: #d5dce7; }
+    .secondary-button:hover { background: #303b4c; }
+    .danger-button { background: rgba(220,75,75,.14); color: #ff9999; }
+    .danger-button:hover { background: rgba(220,75,75,.25); }
+    button:disabled { opacity: .55; cursor: wait; }
 
-    .primary-button {
-      background: var(--blue);
-      color: #07111f;
-    }
-
-    .primary-button:hover {
-      background: #83b5ff;
-    }
-
-    .secondary-button {
-      background: #202733;
-      color: #d5dce7;
-    }
-
-    .secondary-button:hover {
-      background: #303b4c;
-    }
-
-    .danger-button {
-      background: rgba(220,75,75,.14);
-      color: #ff9999;
-    }
-
-    .danger-button:hover {
-      background: rgba(220,75,75,.25);
-    }
-
-    button:disabled {
-      opacity: .55;
-      cursor: wait;
-    }
-
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 23px;
-    }
-
+    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
     .checkbox-field {
       display: flex;
       align-items: center;
@@ -353,12 +185,7 @@
       font-size: 13px;
       margin-top: 8px;
     }
-
-    .checkbox-field input {
-      accent-color: var(--blue);
-      width: 16px;
-      height: 16px;
-    }
+    .checkbox-field input { accent-color: var(--blue); width: 16px; height: 16px; }
 
     .message {
       display: none;
@@ -369,53 +196,26 @@
       line-height: 1.5;
       overflow-wrap: anywhere;
     }
-
     .message.success {
       display: block;
       background: rgba(60,170,120,.12);
       color: #83d9ad;
       border: 1px solid rgba(60,170,120,.25);
     }
-
     .message.error {
       display: block;
       background: rgba(220,75,75,.12);
       color: #ff9999;
       border: 1px solid rgba(220,75,75,.25);
     }
+    .hidden { display: none !important; }
 
-    .hidden {
-      display: none !important;
-    }
+    .access-box { max-width: 500px; margin: 70px auto; text-align: center; }
+    .access-box h1 { margin-bottom: 12px; font-size: 24px; }
+    .access-box p { color: var(--muted); font-size: 14px; line-height: 1.7; margin-bottom: 22px; }
+    .access-box a { color: var(--blue); }
 
-    .access-box {
-      max-width: 500px;
-      margin: 70px auto;
-      text-align: center;
-    }
-
-    .access-box h1 {
-      margin-bottom: 12px;
-      font-size: 24px;
-    }
-
-    .access-box p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-      margin-bottom: 22px;
-    }
-
-    .access-box a {
-      color: var(--blue);
-    }
-
-    .works-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    .works-list { display: flex; flex-direction: column; gap: 12px; }
     .work-item {
       display: flex;
       align-items: center;
@@ -425,7 +225,6 @@
       border: 1px solid var(--border);
       border-radius: 9px;
     }
-
     .work-cover {
       width: 55px;
       height: 72px;
@@ -434,65 +233,146 @@
       overflow: hidden;
       flex-shrink: 0;
     }
+    .work-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .work-info { flex: 1; min-width: 0; }
+    .work-info h3 { font-size: 14px; margin-bottom: 7px; overflow-wrap: anywhere; }
+    .work-info p { color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .work-status { display: inline-block; margin-top: 7px; font-size: 10px; color: #83d9ad; }
+    .work-status.draft { color: #e8bc72; }
+    .work-actions { display: flex; flex-direction: column; gap: 7px; }
+    .work-actions button { padding: 8px 11px; font-size: 11px; }
+    .empty-state { text-align: center; padding: 30px 10px; color: var(--muted); font-size: 13px; }
 
-    .work-cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    /* DENÚNCIAS */
+
+    .reports-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
     }
 
-    .work-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .work-info h3 {
-      font-size: 14px;
-      margin-bottom: 7px;
-      overflow-wrap: anywhere;
-    }
-
-    .work-info p {
+    .reports-toolbar p {
       color: var(--muted);
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.5;
     }
 
-    .work-status {
-      display: inline-block;
-      margin-top: 7px;
-      font-size: 10px;
-      color: #83d9ad;
-    }
-
-    .work-status.draft {
-      color: #e8bc72;
-    }
-
-    .work-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .work-actions button {
-      padding: 8px 11px;
-      font-size: 11px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 30px 10px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    footer {
+    .reports-toolbar select {
+      min-width: 180px;
+      padding: 11px 13px;
       background: #0b0e14;
-      border-top: 1px solid var(--border);
-      padding: 35px 5% 20px;
+      color: white;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      outline: none;
     }
 
+    .reports-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .report-card {
+      background: #0b0e14;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 18px;
+    }
+
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .report-top h3 { font-size: 15px; margin-bottom: 7px; }
+    .report-meta { color: var(--muted); font-size: 11px; line-height: 1.7; }
+
+    .report-type {
+      display: inline-block;
+      color: #a9cfff;
+      background: rgba(87,155,255,.12);
+      border: 1px solid rgba(87,155,255,.2);
+      padding: 5px 9px;
+      border-radius: 5px;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .report-status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 5px;
+      font-size: 10px;
+      margin-top: 8px;
+    }
+
+    .report-status.pending { color: #e8bc72; background: rgba(232,188,114,.1); }
+    .report-status.resolved { color: #83d9ad; background: rgba(60,170,120,.12); }
+    .report-status.rejected { color: #ff9999; background: rgba(220,75,75,.12); }
+
+    .report-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 15px 0;
+    }
+
+    .report-detail {
+      background: #121823;
+      border-radius: 7px;
+      padding: 11px;
+      min-width: 0;
+    }
+
+    .report-detail.full { grid-column: 1 / -1; }
+
+    .report-detail span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 6px;
+    }
+
+    .report-detail strong {
+      display: block;
+      color: #e1e7f0;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      font-weight: 500;
+    }
+
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .report-actions button,
+    .report-actions a {
+      border: none;
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .report-open { background: #202733; color: #d5dce7; }
+    .report-resolve { background: rgba(60,170,120,.15); color: #83d9ad; }
+    .report-reject { background: rgba(220,75,75,.14); color: #ff9999; }
+
+    footer { background: #0b0e14; border-top: 1px solid var(--border); padding: 35px 5% 20px; }
     .footer-main {
       max-width: 1350px;
       margin: auto;
@@ -502,40 +382,12 @@
       gap: 35px;
       padding-bottom: 30px;
     }
-
-    .footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-
-    .footer-brand strong {
-      font-size: 19px;
-    }
-
-    .discord-link {
-      color: #aab2c0;
-      font-size: 13px;
-    }
-
-    .footer-navigation h3 {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 2px;
-      margin-bottom: 14px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 13px;
-      font-size: 13px;
-      color: #b8c0cc;
-    }
-
-    .footer-links a:hover {
-      color: var(--blue);
-    }
-
+    .footer-brand { display: flex; flex-direction: column; gap: 13px; }
+    .footer-brand strong { font-size: 19px; }
+    .discord-link { color: #aab2c0; font-size: 13px; }
+    .footer-navigation h3 { font-size: 11px; color: var(--muted); letter-spacing: 2px; margin-bottom: 14px; }
+    .footer-links { display: flex; gap: 13px; font-size: 13px; color: #b8c0cc; }
+    .footer-links a:hover { color: var(--blue); }
     .footer-bottom {
       max-width: 1350px;
       margin: auto;
@@ -547,54 +399,20 @@
     }
 
     @media (max-width: 780px) {
-      header {
-        padding: 15px 5%;
-        flex-wrap: wrap;
-        gap: 15px;
-      }
-
-      nav {
-        order: 3;
-        width: 100%;
-        flex: 1 1 100%;
-        overflow-x: auto;
-        gap: 21px;
-        padding: 5px 0;
-      }
-
-      main {
-        padding: 40px 5%;
-      }
-
-      .footer-main {
-        flex-direction: column;
-      }
+      header { padding: 15px 5%; flex-wrap: wrap; gap: 15px; }
+      nav { order: 3; width: 100%; flex: 1 1 100%; overflow-x: auto; gap: 21px; padding: 5px 0; }
+      main { padding: 40px 5%; }
+      .footer-main { flex-direction: column; }
     }
 
     @media (max-width: 520px) {
-      .form-grid,
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .panel {
-        padding: 20px;
-      }
-
-      .work-item {
-        align-items: flex-start;
-        flex-wrap: wrap;
-      }
-
-      .work-actions {
-        width: 100%;
-        flex-direction: row;
-      }
-
-      .cover-preview {
-        width: 90px;
-        height: 120px;
-      }
+      .form-grid, .stats, .report-details { grid-template-columns: 1fr; }
+      .report-detail.full { grid-column: auto; }
+      .panel { padding: 20px; }
+      .work-item { align-items: flex-start; flex-wrap: wrap; }
+      .work-actions { width: 100%; flex-direction: row; }
+      .cover-preview { width: 90px; height: 120px; }
+      .report-top { flex-direction: column; }
     }
   </style>
 </head>
@@ -644,7 +462,7 @@
 
     <div class="page-heading">
       <h1>Painel administrativo</h1>
-      <p>Gerencie as obras do catálogo do Azury Scan.</p>
+      <p>Gerencie as obras e as denúncias recebidas pelo Azury Scan.</p>
     </div>
 
     <div id="admin-message" class="message"></div>
@@ -654,7 +472,6 @@
         <span>Obras cadastradas</span>
         <strong id="total-works">0</strong>
       </div>
-
       <div class="stat">
         <span>Obras publicadas</span>
         <strong id="published-works">0</strong>
@@ -665,7 +482,6 @@
       <h2 id="form-title">Cadastrar nova obra</h2>
 
       <form id="work-form">
-
         <div class="field">
           <label for="work-title">Título da obra *</label>
           <input id="work-title" type="text" maxlength="150" required>
@@ -677,7 +493,6 @@
         </div>
 
         <div class="form-grid">
-
           <div class="field">
             <label for="work-type">Tipo</label>
             <select id="work-type">
@@ -719,16 +534,11 @@
             <label for="work-rating">Avaliação</label>
             <input id="work-rating" type="number" min="0" max="10" step="0.1" value="0">
           </div>
-
         </div>
 
         <div class="field">
           <label for="work-genres">Gêneros</label>
-          <input
-            id="work-genres"
-            type="text"
-            placeholder="Romance, Fantasia, Drama..."
-          >
+          <input id="work-genres" type="text" placeholder="Romance, Fantasia, Drama...">
           <small>Separe os gêneros por vírgulas.</small>
         </div>
 
@@ -739,28 +549,13 @@
 
         <div class="field">
           <label>Capa da obra</label>
-
           <div class="cover-area">
-            <div class="cover-preview" id="cover-preview">
-              Nenhuma capa
-            </div>
-
+            <div class="cover-preview" id="cover-preview">Nenhuma capa</div>
             <div class="cover-actions">
-              <input
-                type="file"
-                id="cover-input"
-                class="file-input"
-                accept="image/png,image/jpeg,image/webp"
-              >
-
-              <button
-                type="button"
-                class="secondary-button"
-                id="choose-cover-button"
-              >
+              <input type="file" id="cover-input" class="file-input" accept="image/png,image/jpeg,image/webp">
+              <button type="button" class="secondary-button" id="choose-cover-button">
                 Escolher imagem
               </button>
-
               <p>JPG, PNG ou WebP.<br>Máximo de 5 MB.</p>
             </div>
           </div>
@@ -772,32 +567,43 @@
         </label>
 
         <div class="form-actions">
-          <button type="submit" class="primary-button" id="save-button">
-            Cadastrar obra
-          </button>
-
-          <button
-            type="button"
-            class="secondary-button hidden"
-            id="cancel-edit-button"
-          >
+          <button type="submit" class="primary-button" id="save-button">Cadastrar obra</button>
+          <button type="button" class="secondary-button hidden" id="cancel-edit-button">
             Cancelar edição
           </button>
         </div>
-
       </form>
     </section>
 
     <section class="panel">
       <h2>Obras cadastradas</h2>
-
       <div id="works-list" class="works-list">
         <div class="empty-state">Carregando obras...</div>
       </div>
     </section>
 
-  </section>
+    <!-- PAINEL DE DENÚNCIAS -->
 
+    <section class="panel" id="reports-panel">
+      <h2>Denúncias recebidas</h2>
+
+      <div class="reports-toolbar">
+        <p>Consulte as denúncias enviadas pelos leitores e atualize o andamento de cada caso.</p>
+
+        <select id="report-filter">
+          <option value="pending">Pendentes</option>
+          <option value="resolved">Resolvidas</option>
+          <option value="rejected">Rejeitadas</option>
+          <option value="all">Todas as denúncias</option>
+        </select>
+      </div>
+
+      <div id="reports-list" class="reports-list">
+        <div class="empty-state">Carregando denúncias...</div>
+      </div>
+    </section>
+
+  </section>
 </main>
 
 <footer>
@@ -809,7 +615,6 @@
 
     <div class="footer-navigation">
       <h3>NAVEGAÇÃO</h3>
-
       <div class="footer-links">
         <a href="catalogo.html">Catálogo</a>
         <span>|</span>
@@ -820,9 +625,7 @@
     </div>
   </div>
 
-  <div class="footer-bottom">
-    AZURY SCAN © 2026
-  </div>
+  <div class="footer-bottom">AZURY SCAN © 2026</div>
 </footer>
 
 <script>
@@ -847,7 +650,6 @@
     }
   );
 
-
   // ==========================================
   // ELEMENTOS
   // ==========================================
@@ -864,15 +666,17 @@
   const workForm = document.getElementById("work-form");
   const coverInput = document.getElementById("cover-input");
   const coverPreview = document.getElementById("cover-preview");
-
   const worksList = document.getElementById("works-list");
+
+  const reportsList = document.getElementById("reports-list");
+  const reportFilter = document.getElementById("report-filter");
 
   let currentUser = null;
   let allWorks = [];
+  let allReports = [];
   let editingWorkId = null;
   let selectedCover = null;
   let currentCoverUrl = null;
-
 
   // ==========================================
   // FOTO DO PERFIL
@@ -902,7 +706,6 @@
     headerProfile.appendChild(img);
   }
 
-
   // ==========================================
   // MENSAGENS
   // ==========================================
@@ -916,7 +719,6 @@
     adminMessage.textContent = "";
     adminMessage.className = "message";
   }
-
 
   // ==========================================
   // ACESSO
@@ -951,12 +753,10 @@
 
     if (error) {
       console.error("Erro ao verificar administrador:", error);
-
       showAccess(
         "Não foi possível verificar",
         "Ocorreu um erro ao verificar sua autorização. Tente novamente."
       );
-
       return false;
     }
 
@@ -965,7 +765,6 @@
         "Acesso negado",
         "Sua conta está conectada, mas não possui autorização para administrar o Azury Scan."
       );
-
       return false;
     }
 
@@ -974,10 +773,10 @@
     adminArea.classList.remove("hidden");
 
     await loadWorks();
+    await loadReports();
 
     return true;
   }
-
 
   // ==========================================
   // SLUG
@@ -992,7 +791,6 @@
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
   }
-
 
   // ==========================================
   // PRÉVIA DA CAPA
@@ -1024,14 +822,9 @@
 
   coverInput.addEventListener("change", function() {
     const file = coverInput.files[0];
-
     if (!file) return;
 
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp"
-    ];
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
 
     if (!allowedTypes.includes(file.type)) {
       showMessage("Escolha uma imagem JPG, PNG ou WebP.", "error");
@@ -1046,13 +839,10 @@
     }
 
     selectedCover = file;
-
     const previewUrl = URL.createObjectURL(file);
     showCover(previewUrl);
-
     clearMessage();
   });
-
 
   // ==========================================
   // ENVIAR CAPA PARA O STORAGE
@@ -1063,8 +853,7 @@
       ? "jpg"
       : file.type.split("/")[1];
 
-    const path =
-      slug + "-" + Date.now() + "." + extension;
+    const path = slug + "-" + Date.now() + "." + extension;
 
     const { error } = await supabaseClient.storage
       .from("covers")
@@ -1082,14 +871,12 @@
     return data.publicUrl;
   }
 
-
   // ==========================================
   // CARREGAR OBRAS
   // ==========================================
 
   async function loadWorks() {
-    worksList.innerHTML =
-      '<div class="empty-state">Carregando obras...</div>';
+    worksList.innerHTML = '<div class="empty-state">Carregando obras...</div>';
 
     const { data, error } = await supabaseClient
       .from("works")
@@ -1098,25 +885,20 @@
 
     if (error) {
       console.error("Erro ao carregar obras:", error);
-
       worksList.innerHTML =
         '<div class="empty-state">Não foi possível carregar as obras: ' +
         escapeHTML(error.message) + '</div>';
-
       return;
     }
 
     allWorks = data || [];
 
-    document.getElementById("total-works").textContent =
-      allWorks.length;
-
+    document.getElementById("total-works").textContent = allWorks.length;
     document.getElementById("published-works").textContent =
       allWorks.filter(work => work.published).length;
 
     renderWorks();
   }
-
 
   // ==========================================
   // PROTEGER TEXTO HTML
@@ -1133,7 +915,6 @@
       }[char];
     });
   }
-
 
   // ==========================================
   // MOSTRAR LISTA DE OBRAS
@@ -1175,12 +956,8 @@
         (work.chapter_count || 0) + " capítulos";
 
       const status = document.createElement("span");
-      status.className = "work-status" +
-        (work.published ? "" : " draft");
-
-      status.textContent = work.published
-        ? "Publicada"
-        : "Rascunho";
+      status.className = "work-status" + (work.published ? "" : " draft");
+      status.textContent = work.published ? "Publicada" : "Rascunho";
 
       info.appendChild(title);
       info.appendChild(details);
@@ -1214,6 +991,255 @@
     });
   }
 
+  // ==========================================
+  // DENÚNCIAS: CARREGAR
+  // ==========================================
+
+  async function loadReports() {
+    reportsList.innerHTML =
+      '<div class="empty-state">Carregando denúncias...</div>';
+
+    const { data, error } = await supabaseClient
+      .from("content_reports")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Erro ao carregar denúncias:", error);
+
+      reportsList.innerHTML =
+        '<div class="empty-state">Não foi possível carregar as denúncias. ' +
+        escapeHTML(error.message) +
+        '</div>';
+
+      return;
+    }
+
+    allReports = data || [];
+    renderReports();
+  }
+
+  // ==========================================
+  // DENÚNCIAS: DATA E STATUS
+  // ==========================================
+
+  function formatReportDate(value) {
+    if (!value) return "Data não informada";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "Data não informada";
+
+    return date.toLocaleString("pt-BR", {
+      dateStyle: "short",
+      timeStyle: "short"
+    });
+  }
+
+  function getReportStatusLabel(status) {
+    if (status === "resolved") return "Resolvida";
+    if (status === "rejected") return "Rejeitada";
+    return "Pendente";
+  }
+
+  function getReportTypeLabel(type) {
+    return type === "comment" ? "Comentário" : "Obra";
+  }
+
+  // ==========================================
+  // DENÚNCIAS: MOSTRAR
+  // ==========================================
+
+  function renderReports() {
+    reportsList.innerHTML = "";
+
+    const filter = reportFilter.value;
+
+    const filteredReports = allReports.filter(report => {
+      return filter === "all" || report.status === filter;
+    });
+
+    if (!filteredReports.length) {
+      reportsList.innerHTML =
+        '<div class="empty-state">Nenhuma denúncia encontrada nesta categoria.</div>';
+      return;
+    }
+
+    filteredReports.forEach(report => {
+      const card = document.createElement("article");
+      card.className = "report-card";
+
+      const top = document.createElement("div");
+      top.className = "report-top";
+
+      const heading = document.createElement("div");
+
+      const title = document.createElement("h3");
+      title.textContent = report.report_type === "comment"
+        ? "Denúncia de comentário"
+        : "Denúncia de obra";
+
+      const meta = document.createElement("div");
+      meta.className = "report-meta";
+      meta.textContent =
+        "Recebida em " + formatReportDate(report.created_at);
+
+      const status = document.createElement("span");
+      status.className = "report-status " +
+        (report.status || "pending");
+      status.textContent = getReportStatusLabel(report.status);
+
+      heading.appendChild(title);
+      heading.appendChild(meta);
+      heading.appendChild(status);
+
+      const type = document.createElement("span");
+      type.className = "report-type";
+      type.textContent = getReportTypeLabel(report.report_type);
+
+      top.appendChild(heading);
+      top.appendChild(type);
+
+      const details = document.createElement("div");
+      details.className = "report-details";
+
+      addReportDetail(details, "Obra denunciada", report.work_title || "Obra não identificada");
+      addReportDetail(details, "Quem denunciou", report.reporter_name || "Leitor");
+      addReportDetail(details, "Motivo", report.reason || "Não informado");
+
+      if (report.report_type === "comment") {
+        addReportDetail(details, "Autor do comentário", report.reported_name || "Leitor");
+        addReportDetail(details, "Comentário denunciado", report.reported_content || "Conteúdo não disponível", true);
+      }
+
+      addReportDetail(
+        details,
+        "Explicação enviada",
+        report.description || "Nenhuma explicação adicional.",
+        true
+      );
+
+      const actions = document.createElement("div");
+      actions.className = "report-actions";
+
+      const openButton = document.createElement("a");
+      openButton.className = "report-open";
+      openButton.textContent = "Abrir obra";
+      openButton.href = getWorkReportUrl(report);
+      openButton.target = "_blank";
+      openButton.rel = "noopener noreferrer";
+      actions.appendChild(openButton);
+
+      if (report.status !== "resolved") {
+        const resolveButton = document.createElement("button");
+        resolveButton.className = "report-resolve";
+        resolveButton.textContent = "Marcar como resolvida";
+        resolveButton.addEventListener("click", function() {
+          updateReportStatus(report.id, "resolved");
+        });
+        actions.appendChild(resolveButton);
+      }
+
+      if (report.status !== "rejected") {
+        const rejectButton = document.createElement("button");
+        rejectButton.className = "report-reject";
+        rejectButton.textContent = "Rejeitar denúncia";
+        rejectButton.addEventListener("click", function() {
+          updateReportStatus(report.id, "rejected");
+        });
+        actions.appendChild(rejectButton);
+      }
+
+      if (report.status !== "pending") {
+        const pendingButton = document.createElement("button");
+        pendingButton.className = "report-open";
+        pendingButton.textContent = "Voltar para pendente";
+        pendingButton.addEventListener("click", function() {
+          updateReportStatus(report.id, "pending");
+        });
+        actions.appendChild(pendingButton);
+      }
+
+      card.appendChild(top);
+      card.appendChild(details);
+      card.appendChild(actions);
+
+      reportsList.appendChild(card);
+    });
+  }
+
+  function addReportDetail(container, label, value, full = false) {
+    const detail = document.createElement("div");
+    detail.className = "report-detail" + (full ? " full" : "");
+
+    const title = document.createElement("span");
+    title.textContent = label;
+
+    const content = document.createElement("strong");
+    content.textContent = value ?? "Não informado";
+
+    detail.appendChild(title);
+    detail.appendChild(content);
+    container.appendChild(detail);
+  }
+
+  function getWorkReportUrl(report) {
+    const work = allWorks.find(item => item.id === report.work_id);
+    const slug = work?.slug;
+
+    if (!slug) return "obra.html";
+
+    let url = "obra.html?slug=" + encodeURIComponent(slug);
+
+    if (report.comment_id) {
+      url += "#comentario-" + encodeURIComponent(report.comment_id);
+    }
+
+    return url;
+  }
+
+  // ==========================================
+  // DENÚNCIAS: ALTERAR STATUS
+  // ==========================================
+
+  async function updateReportStatus(reportId, newStatus) {
+    const labels = {
+      pending: "pendente",
+      resolved: "resolvida",
+      rejected: "rejeitada"
+    };
+
+    const confirmed = confirm(
+      "Deseja realmente marcar esta denúncia como " +
+      labels[newStatus] + "?"
+    );
+
+    if (!confirmed) return;
+
+    const { error } = await supabaseClient
+      .from("content_reports")
+      .update({
+        status: newStatus,
+        updated_at: new Date().toISOString()
+      })
+      .eq("id", reportId);
+
+    if (error) {
+      console.error("Erro ao atualizar denúncia:", error);
+
+      alert(
+        "Não foi possível atualizar esta denúncia. " +
+        "Verifique se sua conta tem permissão para moderar denúncias.\n\n" +
+        error.message
+      );
+
+      return;
+    }
+
+    await loadReports();
+  }
+
+  reportFilter.addEventListener("change", renderReports);
 
   // ==========================================
   // LIMPAR FORMULÁRIO
@@ -1229,11 +1255,8 @@
     coverInput.value = "";
     showCover(null);
 
-    document.getElementById("form-title").textContent =
-      "Cadastrar nova obra";
-
-    document.getElementById("save-button").textContent =
-      "Cadastrar obra";
+    document.getElementById("form-title").textContent = "Cadastrar nova obra";
+    document.getElementById("save-button").textContent = "Cadastrar obra";
 
     document.getElementById("cancel-edit-button")
       .classList.add("hidden");
@@ -1248,74 +1271,45 @@
       clearMessage();
     });
 
-
   // ==========================================
   // EDITAR OBRA
   // ==========================================
 
   function editWork(id) {
     const work = allWorks.find(item => item.id === id);
-
     if (!work) return;
 
     editingWorkId = id;
     selectedCover = null;
     currentCoverUrl = work.cover_url || null;
 
-    document.getElementById("work-title").value =
-      work.title || "";
-
-    document.getElementById("work-alternative").value =
-      work.alternative_title || "";
-
-    document.getElementById("work-type").value =
-      work.type || "Mangá";
-
-    document.getElementById("work-status").value =
-      work.status || "Em andamento";
-
-    document.getElementById("work-author").value =
-      work.author || "";
-
-    document.getElementById("work-artist").value =
-      work.artist || "";
-
-    document.getElementById("work-chapters").value =
-      work.chapter_count || 0;
-
-    document.getElementById("work-rating").value =
-      work.rating || 0;
+    document.getElementById("work-title").value = work.title || "";
+    document.getElementById("work-alternative").value = work.alternative_title || "";
+    document.getElementById("work-type").value = work.type || "Mangá";
+    document.getElementById("work-status").value = work.status || "Em andamento";
+    document.getElementById("work-author").value = work.author || "";
+    document.getElementById("work-artist").value = work.artist || "";
+    document.getElementById("work-chapters").value = work.chapter_count || 0;
+    document.getElementById("work-rating").value = work.rating || 0;
 
     document.getElementById("work-genres").value =
-      Array.isArray(work.genres)
-        ? work.genres.join(", ")
-        : "";
+      Array.isArray(work.genres) ? work.genres.join(", ") : "";
 
-    document.getElementById("work-synopsis").value =
-      work.synopsis || "";
-
-    document.getElementById("work-published").checked =
-      Boolean(work.published);
+    document.getElementById("work-synopsis").value = work.synopsis || "";
+    document.getElementById("work-published").checked = Boolean(work.published);
 
     showCover(currentCoverUrl);
 
-    document.getElementById("form-title").textContent =
-      "Editar obra";
-
-    document.getElementById("save-button").textContent =
-      "Salvar alterações";
+    document.getElementById("form-title").textContent = "Editar obra";
+    document.getElementById("save-button").textContent = "Salvar alterações";
 
     document.getElementById("cancel-edit-button")
       .classList.remove("hidden");
 
     clearMessage();
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
-
 
   // ==========================================
   // SALVAR OBRA
@@ -1339,13 +1333,8 @@
       return;
     }
 
-    const rating = Number(
-      document.getElementById("work-rating").value
-    );
-
-    const chapters = Number(
-      document.getElementById("work-chapters").value
-    );
+    const rating = Number(document.getElementById("work-rating").value);
+    const chapters = Number(document.getElementById("work-chapters").value);
 
     if (!Number.isFinite(rating) || rating < 0 || rating > 10) {
       showMessage("A avaliação deve ficar entre 0 e 10.", "error");
@@ -1358,7 +1347,6 @@
     }
 
     const button = document.getElementById("save-button");
-
     button.disabled = true;
     button.textContent = "Salvando...";
 
@@ -1367,7 +1355,6 @@
 
       if (selectedCover) {
         button.textContent = "Enviando capa...";
-
         coverUrl = await uploadCover(selectedCover, slug);
       }
 
@@ -1380,8 +1367,7 @@
       const workData = {
         title: title,
         slug: slug,
-        alternative_title:
-          document.getElementById("work-alternative").value.trim() || null,
+        alternative_title: document.getElementById("work-alternative").value.trim() || null,
         type: document.getElementById("work-type").value,
         status: document.getElementById("work-status").value,
         author: document.getElementById("work-author").value.trim() || null,
@@ -1413,9 +1399,7 @@
       if (result.error) throw result.error;
 
       showMessage(
-        editingWorkId
-          ? "Obra atualizada com sucesso!"
-          : "Obra cadastrada com sucesso!",
+        editingWorkId ? "Obra atualizada com sucesso!" : "Obra cadastrada com sucesso!",
         "success"
       );
 
@@ -1424,23 +1408,13 @@
 
     } catch (error) {
       console.error("Erro ao salvar obra:", error);
-
-      showMessage(
-        "Não foi possível salvar a obra: " + error.message,
-        "error"
-      );
+      showMessage("Não foi possível salvar a obra: " + error.message, "error");
 
     } finally {
       button.disabled = false;
-
-      if (editingWorkId) {
-        button.textContent = "Salvar alterações";
-      } else {
-        button.textContent = "Cadastrar obra";
-      }
+      button.textContent = editingWorkId ? "Salvar alterações" : "Cadastrar obra";
     }
   });
-
 
   // ==========================================
   // EXCLUIR OBRA
@@ -1448,7 +1422,6 @@
 
   async function deleteWork(id) {
     const work = allWorks.find(item => item.id === id);
-
     if (!work) return;
 
     const confirmed = confirm(
@@ -1469,22 +1442,16 @@
 
       showMessage("Obra excluída com sucesso!", "success");
 
-      if (editingWorkId === id) {
-        resetWorkForm();
-      }
+      if (editingWorkId === id) resetWorkForm();
 
       await loadWorks();
+      await loadReports();
 
     } catch (error) {
       console.error("Erro ao excluir obra:", error);
-
-      showMessage(
-        "Não foi possível excluir a obra: " + error.message,
-        "error"
-      );
+      showMessage("Não foi possível excluir a obra: " + error.message, "error");
     }
   }
-
 
   // ==========================================
   // INICIALIZAÇÃO
@@ -1492,8 +1459,7 @@
 
   async function initializeAdmin() {
     try {
-      const { data, error } =
-        await supabaseClient.auth.getSession();
+      const { data, error } = await supabaseClient.auth.getSession();
 
       if (error) throw error;
 
@@ -1508,7 +1474,6 @@
       );
     }
   }
-
 
   // ==========================================
   // ALTERAÇÕES DE LOGIN
@@ -1529,11 +1494,8 @@
     }
   });
 
-
   initializeAdmin();
-
 </script>
 
 </body>
 </html>
-
