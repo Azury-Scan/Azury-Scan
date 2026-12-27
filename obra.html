@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -31,8 +30,6 @@
     a { color: inherit; text-decoration: none; }
     button, input, textarea { font: inherit; }
     button { cursor: pointer; }
-
-    /* CABEÇALHO */
 
     header {
       width: 100%;
@@ -154,8 +151,6 @@
       flex-shrink: 0;
     }
 
-    /* CONTEÚDO */
-
     main {
       max-width: 1250px;
       margin: auto;
@@ -170,8 +165,6 @@
     }
 
     .breadcrumb a:hover { color: var(--blue); }
-
-    /* INFORMAÇÕES DA OBRA */
 
     .work-banner {
       display: grid;
@@ -292,8 +285,6 @@
       line-height: 1.8;
     }
 
-    /* BOTÕES */
-
     .work-buttons {
       display: flex;
       flex-wrap: wrap;
@@ -351,8 +342,6 @@
       stroke-width: 1.5;
     }
 
-    /* SEÇÕES */
-
     .content-section {
       margin-top: 38px;
       padding-top: 27px;
@@ -363,8 +352,6 @@
       font-size: 20px;
       margin-bottom: 20px;
     }
-
-    /* CAPÍTULOS */
 
     .chapter-heading {
       display: flex;
@@ -431,8 +418,6 @@
       font-size: 11px;
       white-space: nowrap;
     }
-
-    /* AVALIAÇÃO */
 
     .rating-heading {
       display: flex;
@@ -514,8 +499,6 @@
       font-size: 11px;
       min-height: 14px;
     }
-
-    /* COMENTÁRIOS */
 
     .comments-intro {
       color: #b5bfce;
@@ -609,8 +592,6 @@
       gap: 8px;
     }
 
-    /* FOTO DE PERFIL NOS COMENTÁRIOS */
-
     .comment-author {
       display: flex;
       align-items: center;
@@ -693,9 +674,7 @@
     }
 
     .comment-action:hover { color: var(--blue); }
-
     .comment-action.liked { color: #579bff; }
-
     .comment-action.danger:hover { color: #ff7777; }
 
     .comment-replies {
@@ -707,13 +686,8 @@
       gap: 10px;
     }
 
-    .comment-replies .comment-card {
-      padding: 12px 0;
-    }
-
-    .comment-replies .comment-card:first-child {
-      border-top: none;
-    }
+    .comment-replies .comment-card { padding: 12px 0; }
+    .comment-replies .comment-card:first-child { border-top: none; }
 
     .deleted-comment {
       color: #788393 !important;
@@ -773,8 +747,6 @@
       font-size: 13px;
     }
 
-    /* JANELA DE DENÚNCIA */
-
     .report-modal {
       position: fixed;
       inset: 0;
@@ -786,9 +758,7 @@
       padding: 20px;
     }
 
-    .report-modal[hidden] {
-      display: none;
-    }
+    .report-modal[hidden] { display: none; }
 
     .report-box {
       width: 100%;
@@ -840,9 +810,7 @@
     }
 
     .report-field select:focus,
-    .report-field textarea:focus {
-      border-color: var(--blue);
-    }
+    .report-field textarea:focus { border-color: var(--blue); }
 
     .report-field textarea {
       min-height: 110px;
@@ -892,8 +860,6 @@
       opacity: .5;
       cursor: not-allowed;
     }
-
-    /* RODAPÉ */
 
     footer {
       background: #0b0e14;
@@ -965,8 +931,6 @@
       color: #788393;
       font-size: 11px;
     }
-
-    /* RESPONSIVIDADE */
 
     @media (max-width: 1050px) {
       header { gap: 18px; padding: 0 3%; }
@@ -1203,8 +1167,6 @@
 
     </section>
 
-    <!-- BOTÕES -->
-
     <div class="work-buttons">
 
       <button class="primary-button" id="start-button">
@@ -1230,8 +1192,6 @@
 
     </div>
 
-    <!-- CAPÍTULOS -->
-
     <section class="content-section" id="chapters-section">
 
       <div class="chapter-heading">
@@ -1255,8 +1215,6 @@
       <div class="chapter-list" id="chapter-list"></div>
 
     </section>
-
-    <!-- AVALIAÇÃO -->
 
     <section class="content-section" id="rating-section">
 
@@ -1298,8 +1256,6 @@
       </div>
 
     </section>
-
-    <!-- COMENTÁRIOS -->
 
     <section class="content-section" id="comments-section">
 
@@ -1624,31 +1580,19 @@
 
       renderChapters();
 
-      // FAVORITOS
+      // FAVORITOS - SUPABASE
 
-      const favoriteKey = "azury-scan-favorites";
       const favoriteButton = document.getElementById("favorite-button");
       const favoriteIcon = document.getElementById("favorite-icon");
       const favoriteText = document.getElementById("favorite-text");
 
-      let favorites = [];
-
-      try {
-        favorites = JSON.parse(
-          localStorage.getItem(favoriteKey) || "[]"
-        );
-
-        if (!Array.isArray(favorites)) favorites = [];
-
-      } catch (error) {
-        favorites = [];
-      }
+      let isFavorited = false;
+      let favoriteLoading = false;
+      let favoriteUser = null;
 
       function updateFavoriteButton() {
 
-        const active = favorites.includes(work.title);
-
-        favoriteButton.classList.toggle("active", active);
+        favoriteButton.classList.toggle("active", isFavorited);
 
         favoriteIcon.innerHTML = `
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1656,43 +1600,107 @@
           </svg>
         `;
 
-        favoriteText.textContent = active ? "Favoritado" : "Favoritar";
+        favoriteText.textContent = isFavorited
+          ? "Favoritado"
+          : "Favoritar";
+
       }
 
-      favoriteButton.addEventListener("click", () => {
+      async function loadFavoriteState() {
 
-        if (favorites.includes(work.title)) {
-          favorites = favorites.filter(item => item !== work.title);
-        } else {
-          favorites.push(work.title);
+        const { data: userData, error: userError } =
+          await supabaseClient.auth.getUser();
+
+        if (userError || !userData.user) {
+          favoriteUser = null;
+          isFavorited = false;
+          updateFavoriteButton();
+          return;
         }
 
-        localStorage.setItem(
-          favoriteKey,
-          JSON.stringify(favorites)
-        );
+        favoriteUser = userData.user;
 
+        const { data, error } = await supabaseClient
+          .from("work_favorites")
+          .select("work_id")
+          .eq("user_id", favoriteUser.id)
+          .eq("work_id", work.id)
+          .maybeSingle();
+
+        if (error) {
+          console.error("Erro ao verificar favorito:", error);
+          return;
+        }
+
+        isFavorited = !!data;
         updateFavoriteButton();
 
-      });
+      }
 
-      window.addEventListener("storage", event => {
+      async function toggleFavorite() {
 
-        if (event.key === favoriteKey) {
+        if (favoriteLoading) return;
 
-          try {
-            favorites = JSON.parse(event.newValue || "[]");
-            if (!Array.isArray(favorites)) favorites = [];
-          } catch (error) {
-            favorites = [];
-          }
+        const { data: userData, error: userError } =
+          await supabaseClient.auth.getUser();
 
-          updateFavoriteButton();
+        if (userError || !userData.user) {
+          alert("Você precisa entrar na sua conta para favoritar esta obra.");
+          window.location.href = "conta.html";
+          return;
         }
 
+        favoriteUser = userData.user;
+        favoriteLoading = true;
+        favoriteButton.disabled = true;
+
+        if (isFavorited) {
+
+          const { error } = await supabaseClient
+            .from("work_favorites")
+            .delete()
+            .eq("user_id", favoriteUser.id)
+            .eq("work_id", work.id);
+
+          if (error) {
+            console.error("Erro ao remover favorito:", error);
+            alert("Não foi possível remover esta obra dos favoritos.");
+          } else {
+            isFavorited = false;
+            updateFavoriteButton();
+          }
+
+        } else {
+
+          const { error } = await supabaseClient
+            .from("work_favorites")
+            .insert({
+              user_id: favoriteUser.id,
+              work_id: work.id
+            });
+
+          if (error) {
+            console.error("Erro ao adicionar favorito:", error);
+            alert("Não foi possível adicionar esta obra aos favoritos.");
+          } else {
+            isFavorited = true;
+            updateFavoriteButton();
+          }
+
+        }
+
+        favoriteLoading = false;
+        favoriteButton.disabled = false;
+
+      }
+
+      favoriteButton.addEventListener("click", toggleFavorite);
+
+      supabaseClient.auth.onAuthStateChange(() => {
+        loadFavoriteState();
       });
 
-      updateFavoriteButton();
+      await loadFavoriteState();
 
       // BOTÕES DE LEITURA E PROGRESSO
 
@@ -1918,9 +1926,7 @@
       await loadReaderRatings();
       await loadMyRating();
 
-      // ==================================================
       // COMENTÁRIOS - SUPABASE
-      // ==================================================
 
       const commentInput = document.getElementById("comment-input");
       const characterCount = document.getElementById("character-count");
@@ -1935,8 +1941,6 @@
       let comments = [];
       let commentLikes = [];
       let activeReplyForm = null;
-
-      // Buscar usuário logado e verificar moderação
 
       async function loadCommentUser() {
 
@@ -1982,8 +1986,6 @@
         }
       }
 
-      // Nome público do usuário
-
       function getCommentAuthor(user) {
 
         const metadata = user?.user_metadata || {};
@@ -1997,9 +1999,7 @@
         );
       }
 
-      // ==================================================
       // SISTEMA DE DENÚNCIAS
-      // ==================================================
 
       let activeReportTarget = null;
       let sendingReport = false;
@@ -2102,8 +2102,6 @@
         }
       });
 
-      // Abrir denúncia de obra ou comentário
-
       async function openReportModal(target) {
 
         const { data, error } = await supabaseClient.auth.getUser();
@@ -2147,8 +2145,6 @@
         reportReason.focus();
 
       }
-
-      // Enviar denúncia
 
       reportForm.addEventListener("submit", async event => {
 
@@ -2240,19 +2236,13 @@
 
       });
 
-      // Botão de denúncia da obra
-
       document.getElementById("report-button").addEventListener("click", () => {
         openReportModal({ type: "work" });
       });
 
-      // Obter foto de perfil do usuário
-
       function getCommentAvatar(user) {
         return user?.user_metadata?.avatar_url || null;
       }
-
-      // Criar imagem ou ícone padrão para o comentário
 
       function createCommentAvatar(avatarUrl, authorName) {
 
@@ -2289,8 +2279,6 @@
         return placeholder;
       }
 
-      // Formatar data
-
       function formatCommentDate(dateValue) {
 
         if (!dateValue) return "";
@@ -2305,8 +2293,6 @@
           year: "numeric"
         });
       }
-
-      // Carregar comentários e curtidas
 
       async function loadComments() {
 
@@ -2370,8 +2356,6 @@
         renderComments();
       }
 
-      // Criar elemento de texto com segurança
-
       function createTextElement(tag, className, content) {
 
         const element = document.createElement(tag);
@@ -2382,8 +2366,6 @@
 
         return element;
       }
-
-      // Verificar curtidas
 
       function getCommentLikeCount(commentId) {
         return commentLikes.filter(like => like.comment_id === commentId).length;
@@ -2397,8 +2379,6 @@
           like.user_id === currentUser.id
         );
       }
-
-      // Criar formulário de resposta
 
       function createReplyForm(comment) {
 
@@ -2481,8 +2461,6 @@
         return form;
       }
 
-      // Curtir ou remover curtida
-
       async function toggleCommentLike(comment) {
 
         if (!currentUser) {
@@ -2530,8 +2508,6 @@
         await loadComments();
       }
 
-      // Editar comentário próprio
-
       async function editComment(comment) {
 
         const newContent = prompt(
@@ -2571,8 +2547,6 @@
         await loadComments();
       }
 
-      // Excluir comentário próprio
-
       async function deleteOwnComment(comment) {
 
         const confirmed = confirm(
@@ -2595,8 +2569,6 @@
 
         await loadComments();
       }
-
-      // Remover comentário pela moderação
 
       async function moderateDeleteComment(comment) {
 
@@ -2622,8 +2594,6 @@
 
         await loadComments();
       }
-
-      // Criar cartão de comentário
 
       function createCommentCard(comment, isReply = false) {
 
@@ -2700,8 +2670,6 @@
           }
         }
 
-        // O selo depende do autor do comentário, não de quem está visualizando.
-
         const authorIsModerator = moderatorIds.has(comment.user_id);
 
         if (authorIsModerator) {
@@ -2722,8 +2690,6 @@
 
         const actions = document.createElement("div");
         actions.className = "comment-actions";
-
-        // Curtidas
 
         if (!isOwnComment) {
 
@@ -2756,8 +2722,6 @@
 
         }
 
-        // Denunciar comentário ou resposta
-
         if (!isOwnComment) {
 
           const reportCommentButton = document.createElement("button");
@@ -2776,8 +2740,6 @@
           actions.appendChild(reportCommentButton);
 
         }
-
-        // Responder
 
         if (!isReply) {
 
@@ -2812,8 +2774,6 @@
           actions.appendChild(replyButton);
         }
 
-        // Editar e excluir comentário próprio
-
         if (isOwnComment) {
 
           const editButton = document.createElement("button");
@@ -2839,8 +2799,6 @@
           actions.appendChild(deleteButton);
         }
 
-        // Exclusão pela moderação: continua dependendo de quem está logado.
-
         if (isModerator) {
 
           const moderateButton = document.createElement("button");
@@ -2861,8 +2819,6 @@
 
         return card;
       }
-
-      // Exibir comentários e respostas
 
       function renderComments() {
 
@@ -2909,16 +2865,12 @@
 
       }
 
-      // Contador de caracteres
-
       commentInput.addEventListener("input", () => {
 
         characterCount.textContent =
           commentInput.value.length + " / 2000 caracteres";
 
       });
-
-      // Enviar comentário principal
 
       commentForm.addEventListener("submit", async event => {
 
@@ -2977,8 +2929,6 @@
         await loadComments();
 
       });
-
-      // Inicializar comentários
 
       await loadCommentUser();
       await loadComments();
