@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -647,9 +647,7 @@
       </div>
     </div>
 
-    <!-- ======================================
-         1. OBRAS
-    ======================================= -->
+    <!-- OBRAS -->
 
     <section class="panel" id="works-panel">
       <h2 id="form-title">Cadastrar nova obra</h2>
@@ -756,9 +754,7 @@
       </div>
     </section>
 
-    <!-- ======================================
-         2. CAPÍTULOS
-    ======================================= -->
+    <!-- CAPÍTULOS -->
 
     <section class="panel" id="chapters-panel">
       <h2>Gerenciar capítulos</h2>
@@ -856,9 +852,7 @@
       </div>
     </section>
 
-    <!-- ======================================
-         3. DENÚNCIAS
-    ======================================= -->
+    <!-- DENÚNCIAS -->
 
     <section class="panel" id="reports-panel">
       <h2>Denúncias recebidas</h2>
@@ -905,9 +899,7 @@
 </footer>
 
 <script>
-  // ==========================================
   // SUPABASE
-  // ==========================================
 
   const SUPABASE_URL = "https://zcynhhpcztmjaszejqbn.supabase.co";
   const SUPABASE_KEY = "sb_publishable_rQqi4U3L4XZG068RTzIqUw_tcZFaC4a";
@@ -926,9 +918,7 @@
     }
   );
 
-  // ==========================================
   // ELEMENTOS
-  // ==========================================
 
   const loadingArea = document.getElementById("loading-area");
   const accessArea = document.getElementById("access-area");
@@ -970,9 +960,7 @@
   let editingChapterId = null;
   let originalChapterPages = [];
 
-  // ==========================================
   // FOTO DO PERFIL
-  // ==========================================
 
   function userPlaceholder() {
     return '<svg class="profile-placeholder" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.2"></circle><path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z"></path></svg>';
@@ -998,9 +986,7 @@
     headerProfile.appendChild(img);
   }
 
-  // ==========================================
   // MENSAGENS
-  // ==========================================
 
   function showMessage(text, type = "success") {
     adminMessage.textContent = text;
@@ -1022,9 +1008,7 @@
     chapterMessage.className = "message";
   }
 
-  // ==========================================
   // ACESSO
-  // ==========================================
 
   function showAccess(title, description) {
     loadingArea.classList.add("hidden");
@@ -1080,9 +1064,7 @@
     return true;
   }
 
-  // ==========================================
   // SLUG
-  // ==========================================
 
   function createSlug(title) {
     return title
@@ -1094,9 +1076,7 @@
       .replace(/^-|-$/g, "");
   }
 
-  // ==========================================
   // PROTEGER TEXTO HTML
-  // ==========================================
 
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, function(char) {
@@ -1110,9 +1090,7 @@
     });
   }
 
-  // ==========================================
   // PRÉVIA DA CAPA
-  // ==========================================
 
   function showCover(url) {
     coverPreview.innerHTML = "";
@@ -1162,9 +1140,7 @@
     clearMessage();
   });
 
-  // ==========================================
   // ENVIAR CAPA PARA O STORAGE
-  // ==========================================
 
   async function uploadCover(file, slug) {
     const extension = file.type === "image/jpeg"
@@ -1189,9 +1165,7 @@
     return data.publicUrl;
   }
 
-  // ==========================================
   // CARREGAR OBRAS
-  // ==========================================
 
   async function loadWorks() {
     worksList.innerHTML = '<div class="empty-state">Carregando obras...</div>';
@@ -1219,9 +1193,7 @@
     updateChapterWorkOptions();
   }
 
-  // ==========================================
   // MOSTRAR LISTA DE OBRAS
-  // ==========================================
 
   function renderWorks() {
     worksList.innerHTML = "";
@@ -1294,9 +1266,7 @@
     });
   }
 
-  // ==========================================
   // CAPÍTULOS: SELEÇÃO DA OBRA
-  // ==========================================
 
   function updateChapterWorkOptions() {
     const previousValue = chapterWorkSelect.value;
@@ -1327,20 +1297,18 @@
     loadChapters();
   });
 
-  // ==========================================
   // CAPÍTULOS: PRÉVIA DAS PÁGINAS
-  // ==========================================
 
   document.getElementById("choose-pages-button")
     .addEventListener("click", function() {
       chapterPagesInput.click();
     });
 
-  // Botão de cancelar edição, criado junto ao botão de limpar.
   const cancelChapterEditButton = document.createElement("button");
   cancelChapterEditButton.type = "button";
   cancelChapterEditButton.className = "secondary-button hidden";
   cancelChapterEditButton.textContent = "Cancelar edição";
+
   document.getElementById("clear-chapter-button")
     .insertAdjacentElement("afterend", cancelChapterEditButton);
 
@@ -1485,9 +1453,7 @@
     renderChapterPagePreviews();
   }
 
-  // ==========================================
   // CAPÍTULOS: LIMPAR FORMULÁRIO
-  // ==========================================
 
   function resetChapterForm() {
     chapterForm.reset();
@@ -1513,9 +1479,7 @@
 
   cancelChapterEditButton.addEventListener("click", resetChapterForm);
 
-  // ==========================================
   // CAPÍTULOS: CARREGAR LISTA
-  // ==========================================
 
   async function loadChapters() {
     const workId = chapterWorkSelect.value;
@@ -1622,9 +1586,7 @@
     }
   }
 
-  // ==========================================
   // CAPÍTULOS: EDITAR
-  // ==========================================
 
   async function editChapter(chapterId) {
     resetChapterForm();
@@ -1677,9 +1639,7 @@
     chapterForm.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  // ==========================================
   // CAPÍTULOS: ENVIAR IMAGENS
-  // ==========================================
 
   function getImageExtension(file) {
     if (file.type === "image/jpeg") return "jpg";
@@ -1716,9 +1676,7 @@
     };
   }
 
-  // ==========================================
   // CAPÍTULOS: SALVAR / EDITAR
-  // ==========================================
 
   chapterForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -1940,9 +1898,7 @@
     }
   });
 
-  // ==========================================
   // CAPÍTULOS: PUBLICAR / DESPUBLICAR
-  // ==========================================
 
   async function toggleChapterPublished(chapterId, published) {
     const action = published ? "publicar" : "despublicar";
@@ -1974,9 +1930,7 @@
     await loadChapters();
   }
 
-  // ==========================================
   // CAPÍTULOS: EXCLUIR
-  // ==========================================
 
   async function deleteChapter(chapterId) {
     const chapter = allChapters.find(item => item.id === chapterId);
@@ -2049,84 +2003,7 @@
     }
   }
 
-  // ==========================================
-  // CAPÍTULOS: EXCLUIR
-  // ==========================================
-
-  async function deleteChapter(chapterId) {
-    const chapter = allChapters.find(item => item.id === chapterId);
-    if (!chapter) return;
-
-    const confirmed = confirm(
-      "Tem certeza de que deseja excluir o capítulo " +
-      chapter.chapter_number +
-      "? As páginas desse capítulo também serão removidas."
-    );
-
-    if (!confirmed) return;
-
-    try {
-      const { data: pages, error: pagesError } = await supabaseClient
-        .from("chapter_pages")
-        .select("storage_path")
-        .eq("chapter_id", chapterId);
-
-      if (pagesError) throw pagesError;
-
-      const paths = (pages || [])
-        .map(page => page.storage_path)
-        .filter(Boolean);
-
-      if (paths.length) {
-        const { error: storageError } = await supabaseClient.storage
-          .from("chapters")
-          .remove(paths);
-
-        if (storageError) throw storageError;
-      }
-
-      const { error: deleteError } = await supabaseClient
-        .from("chapters")
-        .delete()
-        .eq("id", chapterId);
-
-      if (deleteError) throw deleteError;
-
-      const workId = chapterWorkSelect.value;
-
-      const { count, error: countError } = await supabaseClient
-        .from("chapters")
-        .select("*", { count: "exact", head: true })
-        .eq("work_id", workId);
-
-      if (!countError) {
-        await supabaseClient
-          .from("works")
-          .update({
-            chapter_count: count || 0,
-            updated_at: new Date().toISOString()
-          })
-          .eq("id", workId);
-      }
-
-      showChapterMessage("Capítulo excluído com sucesso!", "success");
-
-      await loadChapters();
-      await loadWorks();
-
-    } catch (error) {
-      console.error("Erro ao excluir capítulo:", error);
-
-      showChapterMessage(
-        "Não foi possível excluir o capítulo: " + error.message,
-        "error"
-      );
-    }
-  }
-
-  // ==========================================
   // DENÚNCIAS: CARREGAR
-  // ==========================================
 
   async function loadReports() {
     reportsList.innerHTML =
@@ -2152,9 +2029,7 @@
     renderReports();
   }
 
-  // ==========================================
   // DENÚNCIAS: DATA E STATUS
-  // ==========================================
 
   function formatReportDate(value) {
     if (!value) return "Data não informada";
@@ -2175,13 +2050,15 @@
     return "Pendente";
   }
 
-  function getReportTypeLabel(type) {
-    return type === "comment" ? "Comentário" : "Obra";
+  // ALTERADO: IDENTIFICA OBRA, CAPÍTULO OU COMENTÁRIO
+
+  function getReportTypeLabel(report) {
+    if (report.report_type === "comment") return "Comentário";
+    if (report.chapter_id) return "Capítulo";
+    return "Obra";
   }
 
-  // ==========================================
   // DENÚNCIAS: MOSTRAR
-  // ==========================================
 
   function renderReports() {
     reportsList.innerHTML = "";
@@ -2208,9 +2085,8 @@
       const heading = document.createElement("div");
 
       const title = document.createElement("h3");
-      title.textContent = report.report_type === "comment"
-        ? "Denúncia de comentário"
-        : "Denúncia de obra";
+      title.textContent =
+        "Denúncia de " + getReportTypeLabel(report).toLowerCase();
 
       const meta = document.createElement("div");
       meta.className = "report-meta";
@@ -2228,7 +2104,7 @@
 
       const type = document.createElement("span");
       type.className = "report-type";
-      type.textContent = getReportTypeLabel(report.report_type);
+      type.textContent = getReportTypeLabel(report);
 
       top.appendChild(heading);
       top.appendChild(type);
@@ -2243,6 +2119,15 @@
       if (report.report_type === "comment") {
         addReportDetail(details, "Autor do comentário", report.reported_name || "Leitor");
         addReportDetail(details, "Comentário denunciado", report.reported_content || "Conteúdo não disponível", true);
+      }
+
+      if (report.chapter_id && report.report_type !== "comment") {
+        addReportDetail(
+          details,
+          "Capítulo denunciado",
+          report.reported_content || "Capítulo não identificado",
+          true
+        );
       }
 
       addReportDetail(
@@ -2331,9 +2216,7 @@
     return url;
   }
 
-  // ==========================================
   // DENÚNCIAS: ALTERAR STATUS
-  // ==========================================
 
   async function updateReportStatus(reportId, newStatus) {
     const labels = {
@@ -2374,9 +2257,7 @@
 
   reportFilter.addEventListener("change", renderReports);
 
-  // ==========================================
   // LIMPAR FORMULÁRIO DE OBRA
-  // ==========================================
 
   function resetWorkForm() {
     workForm.reset();
@@ -2404,9 +2285,7 @@
       clearMessage();
     });
 
-  // ==========================================
   // EDITAR OBRA
-  // ==========================================
 
   function editWork(id) {
     const work = allWorks.find(item => item.id === id);
@@ -2444,9 +2323,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // ==========================================
   // SALVAR OBRA
-  // ==========================================
 
   workForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -2549,9 +2426,7 @@
     }
   });
 
-  // ==========================================
   // EXCLUIR OBRA
-  // ==========================================
 
   async function deleteWork(id) {
     const work = allWorks.find(item => item.id === id);
@@ -2586,9 +2461,7 @@
     }
   }
 
-  // ==========================================
   // INICIALIZAÇÃO
-  // ==========================================
 
   async function initializeAdmin() {
     try {
@@ -2608,9 +2481,7 @@
     }
   }
 
-  // ==========================================
   // ALTERAÇÕES DE LOGIN
-  // ==========================================
 
   supabaseClient.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_OUT") {
@@ -2632,3 +2503,4 @@
 
 </body>
 </html>
+```
