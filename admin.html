@@ -967,6 +967,8 @@
 
   let selectedChapterPages = [];
   let chapterObjectUrls = [];
+  let editingChapterId = null;
+  let originalChapterPages = [];
 
   // ==========================================
   // FOTO DO PERFIL
@@ -1334,6 +1336,14 @@
       chapterPagesInput.click();
     });
 
+  // Botão de cancelar edição, criado junto ao botão de limpar.
+  const cancelChapterEditButton = document.createElement("button");
+  cancelChapterEditButton.type = "button";
+  cancelChapterEditButton.className = "secondary-button hidden";
+  cancelChapterEditButton.textContent = "Cancelar edição";
+  document.getElementById("clear-chapter-button")
+    .insertAdjacentElement("afterend", cancelChapterEditButton);
+
   function clearChapterObjectUrls() {
     chapterObjectUrls.forEach(url => URL.revokeObjectURL(url));
     chapterObjectUrls = [];
@@ -1366,16 +1376,23 @@
       }
     }
 
-    clearChapterObjectUrls();
+    if (selectedChapterPages.length + files.length > 200) {
+      showChapterMessage("O limite é de 200 páginas por capítulo.", "error");
+      chapterPagesInput.value = "";
+      return;
+    }
 
-    selectedChapterPages = files;
-    renderChapterPagePreviews();
-    clearChapterMessage();
+    files.forEach(file => {
+      selectedChapterPages.push({ type: "new", file: file });
+    });
 
     chapterPagesInput.value = "";
+    renderChapterPagePreviews();
+    clearChapterMessage();
   });
 
   function renderChapterPagePreviews() {
+    clearChapterObjectUrls();
     chapterPreviewList.innerHTML = "";
 
     if (!selectedChapterPages.length) {
@@ -1384,10 +1401,7 @@
       return;
     }
 
-    selectedChapterPages.forEach((file, index) => {
-      const objectUrl = URL.createObjectURL(file);
-      chapterObjectUrls.push(objectUrl);
-
+    selectedChapterPages.forEach((page, index) => {
       const item = document.createElement("div");
       item.className = "chapter-page-item";
 
@@ -1395,9 +1409,7 @@
       thumb.className = "chapter-page-thumb";
 
       const img = document.createElement("img");
-      img.src = objectUrl;
       img.alt = "Página " + (index + 1);
-      thumb.appendChild(img);
 
       const info = document.createElement("div");
       info.className = "chapter-page-info";
@@ -1406,9 +1418,20 @@
       name.textContent = "Página " + (index + 1);
 
       const details = document.createElement("span");
-      details.textContent =
-        file.name + " • " + (file.size / 1024 / 1024).toFixed(2) + " MB";
 
+      if (page.type === "existing") {
+        img.src = page.image_url;
+        details.textContent = "Página já enviada";
+      } else {
+        const objectUrl = URL.createObjectURL(page.file);
+        chapterObjectUrls.push(objectUrl);
+        img.src = objectUrl;
+        details.textContent =
+          page.file.name + " • " +
+          (page.file.size / 1024 / 1024).toFixed(2) + " MB";
+      }
+
+      thumb.appendChild(img);
       info.appendChild(name);
       info.appendChild(details);
 
@@ -1420,27 +1443,21 @@
       upButton.textContent = "↑";
       upButton.title = "Mover para cima";
       upButton.disabled = index === 0;
-      upButton.addEventListener("click", function() {
-        moveChapterPage(index, -1);
-      });
+      upButton.addEventListener("click", () => moveChapterPage(index, -1));
 
       const downButton = document.createElement("button");
       downButton.type = "button";
       downButton.textContent = "↓";
       downButton.title = "Mover para baixo";
       downButton.disabled = index === selectedChapterPages.length - 1;
-      downButton.addEventListener("click", function() {
-        moveChapterPage(index, 1);
-      });
+      downButton.addEventListener("click", () => moveChapterPage(index, 1));
 
       const removeButton = document.createElement("button");
       removeButton.type = "button";
       removeButton.className = "remove-page";
       removeButton.textContent = "×";
       removeButton.title = "Remover página";
-      removeButton.addEventListener("click", function() {
-        removeChapterPage(index);
-      });
+      removeButton.addEventListener("click", () => removeChapterPage(index));
 
       actions.appendChild(upButton);
       actions.appendChild(downButton);
@@ -1449,28 +1466,22 @@
       item.appendChild(thumb);
       item.appendChild(info);
       item.appendChild(actions);
-
       chapterPreviewList.appendChild(item);
     });
   }
 
   function moveChapterPage(index, direction) {
     const newIndex = index + direction;
-
     if (newIndex < 0 || newIndex >= selectedChapterPages.length) return;
 
     const temp = selectedChapterPages[index];
     selectedChapterPages[index] = selectedChapterPages[newIndex];
     selectedChapterPages[newIndex] = temp;
-
-    clearChapterObjectUrls();
     renderChapterPagePreviews();
   }
 
   function removeChapterPage(index) {
     selectedChapterPages.splice(index, 1);
-
-    clearChapterObjectUrls();
     renderChapterPagePreviews();
   }
 
@@ -1480,20 +1491,27 @@
 
   function resetChapterForm() {
     chapterForm.reset();
-
+    editingChapterId = null;
+    originalChapterPages = [];
     selectedChapterPages = [];
-    clearChapterObjectUrls();
 
+    clearChapterObjectUrls();
     chapterPagesInput.value = "";
     chapterPreviewList.innerHTML =
       '<div class="empty-state">Nenhuma página selecionada.</div>';
 
     chapterProgress.textContent = "";
+    saveChapterButton.disabled = false;
+    saveChapterButton.textContent = "Salvar capítulo";
+    cancelChapterEditButton.classList.add("hidden");
+    chapterWorkSelect.disabled = false;
     clearChapterMessage();
   }
 
   document.getElementById("clear-chapter-button")
     .addEventListener("click", resetChapterForm);
+
+  cancelChapterEditButton.addEventListener("click", resetChapterForm);
 
   // ==========================================
   // CAPÍTULOS: CARREGAR LISTA
@@ -1516,6 +1534,8 @@
       .select("*")
       .eq("work_id", workId)
       .order("chapter_number", { ascending: true });
+
+    if (chapterWorkSelect.value !== workId) return;
 
     if (error) {
       console.error("Erro ao carregar capítulos:", error);
@@ -1551,10 +1571,7 @@
         (chapter.title ? " — " + chapter.title : "");
 
       const details = document.createElement("span");
-      details.textContent = chapter.published
-        ? "Publicado"
-        : "Rascunho";
-
+      details.textContent = chapter.published ? "Publicado" : "Rascunho";
       details.className = chapter.published
         ? "chapter-published"
         : "chapter-draft";
@@ -1569,20 +1586,24 @@
       const actions = document.createElement("div");
       actions.className = "chapter-list-actions";
 
+      const editButton = document.createElement("button");
+      editButton.className = "secondary-button";
+      editButton.textContent = "Editar";
+      editButton.addEventListener("click", () => editChapter(chapter.id));
+
       const publishButton = document.createElement("button");
       publishButton.className = "secondary-button";
       publishButton.textContent = chapter.published ? "Despublicar" : "Publicar";
-      publishButton.addEventListener("click", function() {
+      publishButton.addEventListener("click", () => {
         toggleChapterPublished(chapter.id, !chapter.published);
       });
 
       const deleteButton = document.createElement("button");
       deleteButton.className = "danger-button";
       deleteButton.textContent = "Excluir";
-      deleteButton.addEventListener("click", function() {
-        deleteChapter(chapter.id);
-      });
+      deleteButton.addEventListener("click", () => deleteChapter(chapter.id));
 
+      actions.appendChild(editButton);
       actions.appendChild(publishButton);
       actions.appendChild(deleteButton);
 
@@ -1595,13 +1616,65 @@
         .select("*", { count: "exact", head: true })
         .eq("chapter_id", chapter.id);
 
-      if (error) {
-        pageDetails.textContent = "Não foi possível contar as páginas.";
-      } else {
-        pageDetails.textContent =
-          (count || 0) + ((count || 0) === 1 ? " página" : " páginas");
-      }
+      pageDetails.textContent = error
+        ? "Não foi possível contar as páginas."
+        : (count || 0) + ((count || 0) === 1 ? " página" : " páginas");
     }
+  }
+
+  // ==========================================
+  // CAPÍTULOS: EDITAR
+  // ==========================================
+
+  async function editChapter(chapterId) {
+    resetChapterForm();
+
+    const chapter = allChapters.find(item => item.id === chapterId);
+    if (!chapter) return;
+
+    showChapterMessage("Carregando capítulo...", "success");
+
+    const { data: pages, error } = await supabaseClient
+      .from("chapter_pages")
+      .select("*")
+      .eq("chapter_id", chapterId)
+      .order("page_number", { ascending: true });
+
+    if (error) {
+      console.error("Erro ao carregar páginas:", error);
+      showChapterMessage(
+        "Não foi possível carregar as páginas: " + error.message,
+        "error"
+      );
+      return;
+    }
+
+    editingChapterId = chapterId;
+    originalChapterPages = pages || [];
+    selectedChapterPages = originalChapterPages.map(page => ({
+      type: "existing",
+      id: page.id,
+      image_url: page.image_url,
+      storage_path: page.storage_path
+    }));
+
+    chapterWorkSelect.value = chapter.work_id;
+    chapterWorkSelect.disabled = true;
+    document.getElementById("chapter-number").value = chapter.chapter_number;
+    document.getElementById("chapter-title").value = chapter.title || "";
+    document.getElementById("chapter-published").checked = !!chapter.published;
+
+    saveChapterButton.textContent = "Salvar alterações";
+    cancelChapterEditButton.classList.remove("hidden");
+    renderChapterPagePreviews();
+
+    showChapterMessage(
+      "Editando capítulo " + chapter.chapter_number +
+      ". Faça suas alterações e salve.",
+      "success"
+    );
+
+    chapterForm.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // ==========================================
@@ -1617,7 +1690,6 @@
 
   async function uploadChapterPage(file, chapterId, pageNumber) {
     const extension = getImageExtension(file);
-
     const path =
       chapterId + "/pagina-" +
       String(pageNumber).padStart(3, "0") +
@@ -1645,13 +1717,15 @@
   }
 
   // ==========================================
-  // CAPÍTULOS: SALVAR
+  // CAPÍTULOS: SALVAR / EDITAR
   // ==========================================
 
   chapterForm.addEventListener("submit", async function(event) {
     event.preventDefault();
     clearChapterMessage();
 
+    const isEditing = Boolean(editingChapterId);
+    const chapterIdBeingEdited = editingChapterId;
     const workId = chapterWorkSelect.value;
     const number = Number(document.getElementById("chapter-number").value);
     const title = document.getElementById("chapter-title").value.trim();
@@ -1672,76 +1746,129 @@
       return;
     }
 
-    const work = allWorks.find(item => item.id === workId);
-
-    if (!work) {
+    if (!allWorks.some(item => item.id === workId)) {
       showChapterMessage("A obra selecionada não foi encontrada.", "error");
       return;
     }
 
     saveChapterButton.disabled = true;
-    saveChapterButton.textContent = "Salvando capítulo...";
+    saveChapterButton.textContent = isEditing
+      ? "Salvando alterações..."
+      : "Salvando capítulo...";
 
     let createdChapterId = null;
     let uploadedPaths = [];
+    let insertedPageIds = [];
 
     try {
-      chapterProgress.textContent = "Criando capítulo...";
+      let chapterId = chapterIdBeingEdited;
 
-      const { data: newChapter, error: chapterError } = await supabaseClient
-        .from("chapters")
-        .insert({
-          work_id: workId,
-          chapter_number: number,
-          title: title || null,
-          published: false
-        })
-        .select()
-        .single();
+      if (isEditing) {
+        chapterProgress.textContent = "Atualizando informações do capítulo...";
 
-      if (chapterError) throw chapterError;
-
-      createdChapterId = newChapter.id;
-
-      const pagesToInsert = [];
-
-      for (let index = 0; index < selectedChapterPages.length; index++) {
-        const file = selectedChapterPages[index];
-
-        chapterProgress.textContent =
-          "Enviando página " + (index + 1) +
-          " de " + selectedChapterPages.length + "...";
-
-        const uploadedPage = await uploadChapterPage(
-          file,
-          createdChapterId,
-          index + 1
-        );
-
-        uploadedPaths.push(uploadedPage.storage_path);
-        pagesToInsert.push(uploadedPage);
-      }
-
-      chapterProgress.textContent = "Salvando páginas no banco de dados...";
-
-      const { error: pagesError } = await supabaseClient
-        .from("chapter_pages")
-        .insert(pagesToInsert);
-
-      if (pagesError) throw pagesError;
-
-      if (published) {
-        chapterProgress.textContent = "Publicando capítulo...";
-
-        const { error: publishError } = await supabaseClient
+        const { error } = await supabaseClient
           .from("chapters")
           .update({
-            published: true,
+            chapter_number: number,
+            title: title || null,
+            published: published,
             updated_at: new Date().toISOString()
           })
-          .eq("id", createdChapterId);
+          .eq("id", chapterId);
 
-        if (publishError) throw publishError;
+        if (error) throw error;
+      } else {
+        chapterProgress.textContent = "Criando capítulo...";
+
+        const { data: newChapter, error } = await supabaseClient
+          .from("chapters")
+          .insert({
+            work_id: workId,
+            chapter_number: number,
+            title: title || null,
+            published: published
+          })
+          .select()
+          .single();
+
+        if (error) throw error;
+
+        chapterId = newChapter.id;
+        createdChapterId = chapterId;
+      }
+
+      const pagesToInsert = [];
+      const keptPageIds = [];
+
+      for (let index = 0; index < selectedChapterPages.length; index++) {
+        const page = selectedChapterPages[index];
+        const pageNumber = index + 1;
+
+        if (page.type === "existing") {
+          keptPageIds.push(page.id);
+
+          const { error } = await supabaseClient
+            .from("chapter_pages")
+            .update({ page_number: pageNumber })
+            .eq("id", page.id);
+
+          if (error) throw error;
+        } else {
+          chapterProgress.textContent =
+            "Enviando página " + pageNumber +
+            " de " + selectedChapterPages.length + "...";
+
+          const uploadedPage = await uploadChapterPage(
+            page.file,
+            chapterId,
+            pageNumber
+          );
+
+          uploadedPaths.push(uploadedPage.storage_path);
+          pagesToInsert.push(uploadedPage);
+        }
+      }
+
+      if (pagesToInsert.length) {
+        chapterProgress.textContent = "Salvando novas páginas...";
+
+        const { data: insertedPages, error } = await supabaseClient
+          .from("chapter_pages")
+          .insert(pagesToInsert)
+          .select("id");
+
+        if (error) throw error;
+        insertedPageIds = (insertedPages || []).map(page => page.id);
+      }
+
+      if (isEditing) {
+        const removedPages = originalChapterPages.filter(
+          page => !keptPageIds.includes(page.id)
+        );
+
+        const removedIds = removedPages.map(page => page.id);
+        const removedPaths = removedPages
+          .map(page => page.storage_path)
+          .filter(Boolean);
+
+        if (removedIds.length) {
+          const { error } = await supabaseClient
+            .from("chapter_pages")
+            .delete()
+            .in("id", removedIds);
+
+          if (error) throw error;
+        }
+
+        if (removedPaths.length) {
+          const { error } = await supabaseClient.storage
+            .from("chapters")
+            .remove(removedPaths);
+
+          if (error) {
+            console.error("Erro ao remover imagens antigas:", error);
+          }
+        }
       }
 
       const { count, error: countError } = await supabaseClient
@@ -1750,22 +1877,28 @@
         .eq("work_id", workId);
 
       if (!countError) {
-        await supabaseClient
+        const { error: workUpdateError } = await supabaseClient
           .from("works")
           .update({
             chapter_count: count || 0,
             updated_at: new Date().toISOString()
           })
           .eq("id", workId);
-      }
 
-      showChapterMessage(
-        "Capítulo " + number + " cadastrado com sucesso!",
-        "success"
-      );
+        if (workUpdateError) {
+          console.error("Erro ao atualizar quantidade de capítulos:", workUpdateError);
+        }
+      }
 
       resetChapterForm();
       chapterWorkSelect.value = workId;
+
+      showChapterMessage(
+        isEditing
+          ? "Capítulo " + number + " atualizado com sucesso!"
+          : "Capítulo " + number + " cadastrado com sucesso!",
+        "success"
+      );
 
       await loadChapters();
       await loadWorks();
@@ -1773,14 +1906,19 @@
     } catch (error) {
       console.error("Erro ao salvar capítulo:", error);
 
-      // Tenta limpar arquivos enviados caso o cadastro falhe.
+      if (insertedPageIds.length) {
+        await supabaseClient
+          .from("chapter_pages")
+          .delete()
+          .in("id", insertedPageIds);
+      }
+
       if (uploadedPaths.length) {
         await supabaseClient.storage
           .from("chapters")
           .remove(uploadedPaths);
       }
 
-      // Remove o capítulo incompleto.
       if (createdChapterId) {
         await supabaseClient
           .from("chapters")
@@ -1789,7 +1927,6 @@
       }
 
       chapterProgress.textContent = "";
-
       showChapterMessage(
         "Não foi possível salvar o capítulo: " + error.message,
         "error"
@@ -1797,7 +1934,9 @@
 
     } finally {
       saveChapterButton.disabled = false;
-      saveChapterButton.textContent = "Salvar capítulo";
+      saveChapterButton.textContent = editingChapterId
+        ? "Salvar alterações"
+        : "Salvar capítulo";
     }
   });
 
@@ -1808,9 +1947,7 @@
   async function toggleChapterPublished(chapterId, published) {
     const action = published ? "publicar" : "despublicar";
 
-    if (!confirm("Deseja realmente " + action + " este capítulo?")) {
-      return;
-    }
+    if (!confirm("Deseja realmente " + action + " este capítulo?")) return;
 
     const { error } = await supabaseClient
       .from("chapters")
@@ -1835,6 +1972,81 @@
     );
 
     await loadChapters();
+  }
+
+  // ==========================================
+  // CAPÍTULOS: EXCLUIR
+  // ==========================================
+
+  async function deleteChapter(chapterId) {
+    const chapter = allChapters.find(item => item.id === chapterId);
+    if (!chapter) return;
+
+    const confirmed = confirm(
+      "Tem certeza de que deseja excluir o capítulo " +
+      chapter.chapter_number +
+      "? As páginas desse capítulo também serão removidas."
+    );
+
+    if (!confirmed) return;
+
+    try {
+      const { data: pages, error: pagesError } = await supabaseClient
+        .from("chapter_pages")
+        .select("storage_path")
+        .eq("chapter_id", chapterId);
+
+      if (pagesError) throw pagesError;
+
+      const paths = (pages || [])
+        .map(page => page.storage_path)
+        .filter(Boolean);
+
+      if (paths.length) {
+        const { error: storageError } = await supabaseClient.storage
+          .from("chapters")
+          .remove(paths);
+
+        if (storageError) throw storageError;
+      }
+
+      const { error: deleteError } = await supabaseClient
+        .from("chapters")
+        .delete()
+        .eq("id", chapterId);
+
+      if (deleteError) throw deleteError;
+
+      if (editingChapterId === chapterId) resetChapterForm();
+
+      const workId = chapterWorkSelect.value;
+
+      const { count, error: countError } = await supabaseClient
+        .from("chapters")
+        .select("*", { count: "exact", head: true })
+        .eq("work_id", workId);
+
+      if (!countError) {
+        await supabaseClient
+          .from("works")
+          .update({
+            chapter_count: count || 0,
+            updated_at: new Date().toISOString()
+          })
+          .eq("id", workId);
+      }
+
+      showChapterMessage("Capítulo excluído com sucesso!", "success");
+      await loadChapters();
+      await loadWorks();
+
+    } catch (error) {
+      console.error("Erro ao excluir capítulo:", error);
+      showChapterMessage(
+        "Não foi possível excluir o capítulo: " + error.message,
+        "error"
+      );
+    }
   }
 
   // ==========================================
