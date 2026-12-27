@@ -1814,6 +1814,7 @@
 
       let currentUser = null;
       let isModerator = false;
+      let moderatorIds = new Set();
       let comments = [];
       let commentLikes = [];
       let activeReplyForm = null;
@@ -1837,6 +1838,7 @@
           sendCommentButton.disabled = true;
           loginMessage.hidden = false;
           isModerator = false;
+          moderatorIds = new Set();
           return;
         }
 
@@ -1848,15 +1850,18 @@
         const { data: moderatorData, error: moderatorError } =
           await supabaseClient
             .from("comment_moderators")
-            .select("user_id")
-            .eq("user_id", currentUser.id)
-            .maybeSingle();
+            .select("user_id");
 
         if (moderatorError) {
           console.error("Erro ao verificar moderação:", moderatorError);
+          moderatorIds = new Set();
           isModerator = false;
         } else {
-          isModerator = !!moderatorData;
+          moderatorIds = new Set(
+            (moderatorData || []).map(item => item.user_id)
+          );
+
+          isModerator = moderatorIds.has(currentUser.id);
         }
       }
 
@@ -2329,7 +2334,11 @@
           }
         }
 
-        if (isModerator) {
+        // O selo depende do autor do comentário, não de quem está visualizando.
+
+        const authorIsModerator = moderatorIds.has(comment.user_id);
+
+        if (authorIsModerator) {
           const moderatorBadge = createTextElement(
             "span",
             "moderator-label",
@@ -2443,7 +2452,7 @@
           actions.appendChild(deleteButton);
         }
 
-        // Exclusão pela moderação
+        // Exclusão pela moderação: continua dependendo de quem está logado.
 
         if (isModerator) {
 
