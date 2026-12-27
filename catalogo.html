@@ -621,8 +621,6 @@
         grid-template-columns: 1fr;
       }
 
-      /* CELULAR - CARDS MAIORES E CAPAS VERTICAIS */
-
       .works-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         justify-content: stretch;
@@ -879,7 +877,9 @@
   </footer>
 
   <script>
+    // ==========================================
     // CONEXÃO COM O SUPABASE
+    // ==========================================
 
     const SUPABASE_URL = "https://zcynhhpcztmjaszejqbn.supabase.co";
     const SUPABASE_KEY = "sb_publishable_rQqi4U3L4XZG068RTzIqUw_tcZFaC4a";
@@ -898,7 +898,9 @@
       }
     );
 
+    // ==========================================
     // ELEMENTOS DA PÁGINA
+    // ==========================================
 
     const search = document.getElementById("search");
     const genre = document.getElementById("genre");
@@ -911,27 +913,156 @@
     const headerSearch = document.getElementById("catalog-header-search");
     const searchButton = document.getElementById("search-button");
     const clearButton = document.getElementById("clear-button");
+    const headerProfile = document.getElementById("header-profile");
 
-    const favoriteKey = "azury-scan-favorites";
+    // ==========================================
+    // VARIÁVEIS
+    // ==========================================
 
-    let favorites = [];
+    let favorites = new Set();
     let originalCards = [];
+    let currentUser = null;
 
-    // CARREGAR FAVORITOS
+    // ==========================================
+    // FOTO DE PERFIL
+    // ==========================================
 
-    try {
-      favorites = JSON.parse(
-        localStorage.getItem(favoriteKey) || "[]"
-      );
+    function setDefaultHeaderProfile() {
+      if (!headerProfile) return;
 
-      if (!Array.isArray(favorites)) {
-        favorites = [];
-      }
-    } catch (error) {
-      favorites = [];
+      headerProfile.innerHTML = `
+        <svg class="profile-placeholder" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="7.5" r="4.2" fill="currentColor"></circle>
+          <path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z" fill="currentColor"></path>
+        </svg>
+      `;
     }
 
+    function updateHeaderProfile(user) {
+      if (!headerProfile) return;
+
+      const avatarUrl = user?.user_metadata?.avatar_url;
+
+      if (!avatarUrl) {
+        setDefaultHeaderProfile();
+        return;
+      }
+
+      const image = document.createElement("img");
+      image.src = avatarUrl;
+      image.alt = "Minha conta";
+      image.onerror = setDefaultHeaderProfile;
+
+      headerProfile.replaceChildren(image);
+    }
+
+    // ==========================================
+    // CARREGAR FAVORITOS DO USUÁRIO
+    // ==========================================
+
+    async function loadUserFavorites() {
+      if (!currentUser) {
+        favorites = new Set();
+        updateFavorites();
+        return;
+      }
+
+      const userId = currentUser.id;
+
+      const { data, error } = await catalogSupabase
+        .from("work_favorites")
+        .select("work_id")
+        .eq("user_id", userId);
+
+      if (error) {
+        console.error("Erro ao carregar favoritos:", error);
+        return;
+      }
+
+      // Evita aplicar resultados de uma conta anterior
+      if (!currentUser || currentUser.id !== userId) {
+        return;
+      }
+
+      favorites = new Set(
+        (data || []).map(item => item.work_id)
+      );
+
+      updateFavorites();
+    }
+
+    // ==========================================
+    // ADICIONAR OU REMOVER FAVORITO
+    // ==========================================
+
+    async function toggleFavorite(workId, button) {
+      if (!currentUser) {
+        const goToAccount = confirm(
+          "Você precisa entrar na sua conta para adicionar obras aos favoritos.\n\nDeseja ir para a página de login?"
+        );
+
+        if (goToAccount) {
+          window.location.href = "conta.html";
+        }
+
+        return;
+      }
+
+      if (!workId || button.dataset.loading === "true") {
+        return;
+      }
+
+      button.dataset.loading = "true";
+      button.disabled = true;
+
+      const userId = currentUser.id;
+      const alreadyFavorite = favorites.has(workId);
+
+      if (alreadyFavorite) {
+        const { error } = await catalogSupabase
+          .from("work_favorites")
+          .delete()
+          .eq("user_id", userId)
+          .eq("work_id", workId);
+
+        if (error) {
+          console.error("Erro ao remover favorito:", error);
+
+          alert(
+            "Não foi possível remover esta obra dos favoritos. Tente novamente."
+          );
+        } else {
+          favorites.delete(workId);
+        }
+
+      } else {
+        const { error } = await catalogSupabase
+          .from("work_favorites")
+          .insert({
+            user_id: userId,
+            work_id: workId
+          });
+
+        if (error) {
+          console.error("Erro ao adicionar favorito:", error);
+
+          alert(
+            "Não foi possível adicionar esta obra aos favoritos. Tente novamente."
+          );
+        } else {
+          favorites.add(workId);
+        }
+      }
+
+      button.dataset.loading = "false";
+      button.disabled = false;
+
+      updateFavorites();
+    }
+
+    // ==========================================
     // CRIAR ELEMENTOS DAS OBRAS
+    // ==========================================
 
     function createWorkCard(work) {
       const card = document.createElement("article");
@@ -948,6 +1079,9 @@
       const chapterCount = Number(work.chapter_count) || 0;
       const rating = Number(work.rating) || 0;
       const alternativeTitle = work.alternative_title || "";
+
+      // ID REAL DA OBRA NO SUPABASE
+      card.dataset.id = work.id;
 
       card.dataset.slug = slug;
       card.dataset.title = title;
@@ -989,10 +1123,14 @@
       const favoriteButton = document.createElement("button");
       favoriteButton.className = "favorite-btn";
       favoriteButton.type = "button";
+
+      favoriteButton.dataset.loading = "false";
+
       favoriteButton.setAttribute(
         "aria-label",
         "Adicionar aos favoritos"
       );
+
       favoriteButton.setAttribute("aria-pressed", "false");
 
       favoriteButton.innerHTML = `
@@ -1052,22 +1190,7 @@
       favoriteButton.addEventListener("click", event => {
         event.stopPropagation();
 
-        const favoriteTitle = card.dataset.title;
-
-        if (favorites.includes(favoriteTitle)) {
-          favorites = favorites.filter(
-            item => item !== favoriteTitle
-          );
-        } else {
-          favorites.push(favoriteTitle);
-        }
-
-        localStorage.setItem(
-          favoriteKey,
-          JSON.stringify(favorites)
-        );
-
-        updateFavorites();
+        toggleFavorite(work.id, favoriteButton);
       });
 
       // ABRIR PÁGINA DA OBRA
@@ -1088,7 +1211,9 @@
       return card;
     }
 
+    // ==========================================
     // CARREGAR OBRAS DO BANCO DE DADOS
+    // ==========================================
 
     async function loadWorks() {
       empty.textContent = "Carregando obras...";
@@ -1161,7 +1286,9 @@
       }
     }
 
-    // ADICIONAR GÊNEROS CADASTRADOS AO FILTRO
+    // ==========================================
+    // ADICIONAR GÊNEROS AO FILTRO
+    // ==========================================
 
     function populateGenres(works) {
       const existingGenres = Array.from(genre.options).map(option =>
@@ -1190,26 +1317,38 @@
       });
     }
 
-    // FAVORITOS
+    // ==========================================
+    // ATUALIZAR APARÊNCIA DOS FAVORITOS
+    // ==========================================
 
     function updateFavorites() {
       originalCards.forEach(card => {
-        const title = card.dataset.title;
+        const workId = card.dataset.id;
         const button = card.querySelector(".favorite-btn");
 
-        const active = favorites.includes(title);
+        if (!button) return;
+
+        const active = favorites.has(workId);
 
         button.classList.toggle("active", active);
-        button.setAttribute("aria-pressed", active);
+
+        button.setAttribute(
+          "aria-pressed",
+          String(active)
+        );
 
         button.setAttribute(
           "aria-label",
-          active ? "Remover dos favoritos" : "Adicionar aos favoritos"
+          active
+            ? "Remover dos favoritos"
+            : "Adicionar aos favoritos"
         );
       });
     }
 
+    // ==========================================
     // FILTROS E ORDENAÇÃO
+    // ==========================================
 
     function filterWorks() {
       const term = search.value.trim().toLowerCase();
@@ -1218,6 +1357,7 @@
 
       let visibleCards = originalCards.filter(card => {
         const title = card.dataset.title.toLowerCase();
+
         const alternativeTitle =
           card.dataset.alternativeTitle.toLowerCase();
 
@@ -1293,7 +1433,9 @@
       }
     }
 
+    // ==========================================
     // SINCRONIZAR AS DUAS BUSCAS
+    // ==========================================
 
     function syncSearch(value) {
       search.value = value;
@@ -1331,7 +1473,9 @@
     status.addEventListener("change", filterWorks);
     sort.addEventListener("change", filterWorks);
 
+    // ==========================================
     // LIMPAR PESQUISA E FILTROS
+    // ==========================================
 
     clearButton.addEventListener("click", () => {
       search.value = "";
@@ -1343,7 +1487,9 @@
       filterWorks();
     });
 
+    // ==========================================
     // RECEBER BUSCA DA PÁGINA INICIAL
+    // ==========================================
 
     const params = new URLSearchParams(window.location.search);
     const initialQuery = params.get("busca") || "";
@@ -1353,58 +1499,49 @@
       headerSearch.value = initialQuery;
     }
 
-    // FOTO DE PERFIL DO USUÁRIO
+    // ==========================================
+    // INICIALIZAR AUTENTICAÇÃO
+    // ==========================================
 
-    const headerProfile = document.getElementById("header-profile");
+    async function initializeAuth() {
+      const { data, error } =
+        await catalogSupabase.auth.getSession();
 
-    function setDefaultHeaderProfile() {
-      if (!headerProfile) return;
-
-      headerProfile.innerHTML = `
-        <svg class="profile-placeholder" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="7.5" r="4.2" fill="currentColor"></circle>
-          <path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z" fill="currentColor"></path>
-        </svg>
-      `;
-    }
-
-    function updateHeaderProfile(user) {
-      if (!headerProfile) return;
-
-      const avatarUrl = user?.user_metadata?.avatar_url;
-
-      if (!avatarUrl) {
-        setDefaultHeaderProfile();
-        return;
+      if (error) {
+        console.error("Erro ao verificar sessão:", error);
       }
 
-      const image = document.createElement("img");
-      image.src = avatarUrl;
-      image.alt = "Minha conta";
-      image.onerror = setDefaultHeaderProfile;
+      currentUser = data?.session?.user || null;
 
-      headerProfile.replaceChildren(image);
+      updateHeaderProfile(currentUser);
+
+      // Carrega os favoritos da conta atual
+      await loadUserFavorites();
+
+      // Observa login, logout e troca de conta
+      catalogSupabase.auth.onAuthStateChange(
+        (_event, session) => {
+          currentUser = session?.user || null;
+
+          updateHeaderProfile(currentUser);
+
+          loadUserFavorites();
+        }
+      );
     }
 
-    async function loadHeaderProfile() {
-      if (!window.supabase) {
-        setDefaultHeaderProfile();
-        return;
-      }
-
-      const { data } = await catalogSupabase.auth.getSession();
-
-      updateHeaderProfile(data.session?.user || null);
-
-      catalogSupabase.auth.onAuthStateChange((_event, session) => {
-        updateHeaderProfile(session?.user || null);
-      });
-    }
-
+    // ==========================================
     // INICIAR PÁGINA
+    // ==========================================
 
-    loadHeaderProfile();
-    loadWorks();
+    async function initializeCatalog() {
+      await initializeAuth();
+      await loadWorks();
+      updateFavorites();
+    }
+
+    initializeCatalog();
+
   </script>
 
 </body>
