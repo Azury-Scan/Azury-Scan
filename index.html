@@ -432,24 +432,39 @@
       margin-top: 5px;
     }
 
+    /* STATUS DAS OBRAS - IGUAL AO CATÁLOGO */
+
     .work-status {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       margin-top: 7px;
       font-size: 10px;
-      padding: 4px 8px;
-      border-radius: 4px;
-      background: #193653;
       color: #83baff;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .work-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
     }
 
     .work-status.complete {
-      background: #173b2b;
       color: #85d6a6;
     }
 
     .work-status.hiatus {
-      background: #45351b;
-      color: #f0c779;
+      color: #f0a43a;
+    }
+
+    .work-status.cancelled {
+      color: #ff6b6b;
     }
 
     .continue-card {
@@ -909,8 +924,18 @@
     }
 
     function statusClass(status) {
-      if (status === "Completo") return "complete";
-      if (status === "Hiato") return "hiatus";
+      const normalized = String(status || "").trim().toLowerCase();
+
+      if (normalized === "completo") return "complete";
+      if (normalized === "hiato") return "hiatus";
+
+      if (
+        normalized === "cancelado" ||
+        normalized === "cancelada"
+      ) {
+        return "cancelled";
+      }
+
       return "";
     }
 
