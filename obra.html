@@ -1536,50 +1536,138 @@
 
       // CAPÍTULOS
 
-      const chapterList = document.getElementById("chapter-list");
-      const sortButton = document.getElementById("sort-button");
+const chapterList = document.getElementById("chapter-list");
+const sortButton = document.getElementById("sort-button");
 
-      document.getElementById("chapter-count").textContent =
-        work.chapters + (work.chapters === 1 ? " capítulo" : " capítulos");
+let publishedChapters = [];
+let newestFirst = true;
 
-      let newestFirst = true;
+function updateChapterCount() {
+  work.chapters = publishedChapters.length;
 
-      function renderChapters() {
+  document.getElementById("chapter-count").textContent =
+    work.chapters +
+    (work.chapters === 1 ? " capítulo" : " capítulos");
 
-        chapterList.innerHTML = "";
+  const workChapterCount = document.getElementById("work-chapters");
 
-        if (work.chapters === 0) {
-          const empty = document.createElement("p");
-          empty.className = "empty-message";
-          empty.textContent =
-            "Nenhum capítulo foi disponibilizado ainda.";
+  if (workChapterCount) {
+    workChapterCount.textContent = work.chapters;
+  }
+}
 
-          chapterList.appendChild(empty);
-          return;
-        }
+function renderChapters() {
+  chapterList.innerHTML = "";
 
-        const empty = document.createElement("p");
-        empty.className = "empty-message";
-        empty.textContent =
-          "Os capítulos desta obra serão disponibilizados nesta seção.";
+  if (publishedChapters.length === 0) {
+    const empty = document.createElement("p");
 
-        chapterList.appendChild(empty);
+    empty.className = "empty-message";
+    empty.textContent =
+      "Nenhum capítulo foi disponibilizado ainda.";
+
+    chapterList.appendChild(empty);
+    return;
+  }
+
+  const chaptersToRender = [...publishedChapters].sort(
+    (a, b) => {
+      const difference =
+        Number(a.chapter_number) - Number(b.chapter_number);
+
+      return newestFirst ? -difference : difference;
+    }
+  );
+
+  chaptersToRender.forEach(chapter => {
+    const chapterLink = document.createElement("a");
+
+    chapterLink.className = "chapter-item";
+
+    chapterLink.href =
+      "leitor.html?obra=" +
+      encodeURIComponent(work.slug) +
+      "&capitulo=" +
+      encodeURIComponent(chapter.chapter_number);
+
+    const chapterName = document.createElement("span");
+    chapterName.className = "chapter-name";
+
+    const number = document.createElement("strong");
+
+    number.textContent =
+      "Capítulo " + chapter.chapter_number;
+
+    chapterName.appendChild(number);
+
+    if (chapter.title && chapter.title.trim()) {
+      const title = document.createElement("span");
+
+      title.textContent = " — " + chapter.title;
+
+      chapterName.appendChild(title);
+    }
+
+    const chapterDate = document.createElement("span");
+    chapterDate.className = "chapter-date";
+
+    if (chapter.created_at) {
+      const date = new Date(chapter.created_at);
+
+      if (!Number.isNaN(date.getTime())) {
+        chapterDate.textContent =
+          date.toLocaleDateString("pt-BR");
       }
+    }
 
-      sortButton.addEventListener("click", () => {
+    chapterLink.appendChild(chapterName);
+    chapterLink.appendChild(chapterDate);
 
-        newestFirst = !newestFirst;
+    chapterList.appendChild(chapterLink);
+  });
+}
 
-        sortButton.textContent = newestFirst
-          ? "Mais novos primeiro ↓"
-          : "Mais antigos primeiro ↑";
+async function loadChapters() {
+  chapterList.innerHTML = `
+    <p class="empty-message">Carregando capítulos...</p>
+  `;
 
-        renderChapters();
+  const { data, error } = await supabaseClient
+    .from("chapters")
+    .select("id, chapter_number, title, published, created_at")
+    .eq("work_id", work.id)
+    .eq("published", true)
+    .order("chapter_number", { ascending: true });
 
-      });
+  if (error) {
+    console.error("Erro ao carregar capítulos:", error);
 
-      renderChapters();
+    chapterList.innerHTML = `
+      <p class="empty-message">
+        Não foi possível carregar os capítulos. Tente novamente.
+      </p>
+    `;
 
+    return;
+  }
+
+  publishedChapters = data || [];
+
+  updateChapterCount();
+  renderChapters();
+}
+
+sortButton.addEventListener("click", () => {
+  newestFirst = !newestFirst;
+
+  sortButton.textContent = newestFirst
+    ? "Mais novos primeiro ↓"
+    : "Mais antigos primeiro ↑";
+
+  renderChapters();
+});
+
+await loadChapters();
       // FAVORITOS - SUPABASE
 
       const favoriteButton = document.getElementById("favorite-button");
