@@ -832,7 +832,7 @@
           <select id="status">
             <option value="">Todos os status</option>
             <option>Em andamento</option>
-            <option>Completo</option>
+            <option value="Concluído">Concluído</option>
             <option>Hiato</option>
             <option>Cancelado</option>
           </select>
@@ -1180,9 +1180,15 @@
       statusElement.className = "work-status";
       statusElement.textContent = workStatus;
 
-      if (workStatus.toLowerCase() === "completo") {
-        statusElement.classList.add("complete");
-      } else if (workStatus.toLowerCase() === "hiato") {
+     const normalizedStatus = workStatus
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase()
+  .trim();
+
+if (normalizedStatus === "concluido" || normalizedStatus === "completo") {
+  statusElement.classList.add("complete");
+} else if (normalizedStatus === "hiato") {
         statusElement.classList.add("hiatus");
       } else if (workStatus.toLowerCase() === "cancelado") {
         statusElement.classList.add("cancelled");
@@ -1389,10 +1395,19 @@
             String(item).toLowerCase() === selectedGenre.toLowerCase()
           );
 
-        const matchesStatus =
-          !selectedStatus ||
-          card.dataset.status === selectedStatus;
+        const normalizeStatus = value => value
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase()
+  .trim();
 
+const matchesStatus =
+  !selectedStatus ||
+  normalizeStatus(card.dataset.status) === normalizeStatus(selectedStatus) ||
+  (
+    normalizeStatus(selectedStatus) === "concluido" &&
+    normalizeStatus(card.dataset.status) === "completo"
+  );
         return matchesTitle && matchesGenre && matchesStatus;
       });
 
