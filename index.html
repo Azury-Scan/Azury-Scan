@@ -919,7 +919,7 @@
       }
 
       const { data, error } = await homeSupabase
-        .from("favorites")
+        .from("work_favorites")
         .select("work_id")
         .eq("user_id", currentHomeUser.id);
 
@@ -968,7 +968,7 @@
 
       if (alreadyFavorite) {
         const { error } = await homeSupabase
-          .from("favorites")
+          .from("work_favorites")
           .delete()
           .eq("user_id", currentHomeUser.id)
           .eq("work_id", workId);
@@ -984,7 +984,7 @@
 
       } else {
         const { error } = await homeSupabase
-          .from("favorites")
+          .from("work_favorites")
           .insert({
             user_id: currentHomeUser.id,
             work_id: workId
