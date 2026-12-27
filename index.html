@@ -1006,21 +1006,31 @@
 
     // CLASSE DO STATUS
 
-    function statusClass(status) {
-      const normalized = String(status || "").trim().toLowerCase();
+   function statusClass(status) {
+  const normalized = String(status || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
 
-      if (normalized === "completo") return "complete";
-      if (normalized === "hiato") return "hiatus";
+  if (
+    normalized === "completo" ||
+    normalized === "concluido"
+  ) {
+    return "complete";
+  }
 
-      if (
-        normalized === "cancelado" ||
-        normalized === "cancelada"
-      ) {
-        return "cancelled";
-      }
+  if (normalized === "hiato") return "hiatus";
 
-      return "";
-    }
+  if (
+    normalized === "cancelado" ||
+    normalized === "cancelada"
+  ) {
+    return "cancelled";
+  }
+
+  return "";
+}
 
     // CRIA O CARTÃO DA OBRA
 
@@ -1119,7 +1129,17 @@
       status.className =
         "work-status " + statusClass(work.status);
 
-      status.textContent = work.status || "Em andamento";
+     const normalizedStatus = String(work.status || "")
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .trim()
+  .toLowerCase();
+
+status.textContent =
+  normalizedStatus === "completo" ||
+  normalizedStatus === "concluido"
+    ? "Concluído"
+    : work.status || "Em andamento";
 
       card.append(cover, title, info, status);
 
