@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -606,6 +607,43 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    /* FOTO DE PERFIL NOS COMENTÁRIOS */
+
+    .comment-author {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .comment-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+    }
+
+    .comment-avatar-placeholder {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: #aab8cc;
+    }
+
+    .comment-avatar-placeholder svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
     }
 
     .comment-card strong {
@@ -1837,6 +1875,49 @@
         );
       }
 
+      // Obter foto de perfil do usuário
+
+      function getCommentAvatar(user) {
+        return user?.user_metadata?.avatar_url || null;
+      }
+
+      // Criar imagem ou ícone padrão para o comentário
+
+      function createCommentAvatar(avatarUrl, authorName) {
+
+        if (avatarUrl) {
+          const avatar = document.createElement("img");
+
+          avatar.className = "comment-avatar";
+          avatar.src = avatarUrl;
+          avatar.alt = "Foto de " + (authorName || "Leitor");
+
+          avatar.onerror = () => {
+            const placeholder = createCommentAvatarPlaceholder();
+            avatar.replaceWith(placeholder);
+          };
+
+          return avatar;
+        }
+
+        return createCommentAvatarPlaceholder();
+      }
+
+      function createCommentAvatarPlaceholder() {
+
+        const placeholder = document.createElement("div");
+        placeholder.className = "comment-avatar-placeholder";
+
+        placeholder.innerHTML = `
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="7.5" r="4.2"></circle>
+            <path d="M3.5 21c.4-4.6 3.8-7.3 8.5-7.3s8.1 2.7 8.5 7.3H3.5Z"></path>
+          </svg>
+        `;
+
+        return placeholder;
+      }
+
       // Formatar data
 
       function formatCommentDate(dateValue) {
@@ -1870,6 +1951,7 @@
               work_id,
               user_id,
               author_name,
+              author_avatar,
               content,
               parent_id,
               is_deleted,
@@ -2001,6 +2083,7 @@
               work_id: work.id,
               user_id: currentUser.id,
               author_name: getCommentAuthor(currentUser),
+              author_avatar: getCommentAvatar(currentUser),
               content: content,
               parent_id: comment.id
             });
@@ -2179,11 +2262,24 @@
         const header = document.createElement("div");
         header.className = "comment-header";
 
+        const authorContainer = document.createElement("div");
+        authorContainer.className = "comment-author";
+
+        const authorName = comment.author_name || "Leitor";
+
+        const avatar = createCommentAvatar(
+          comment.author_avatar,
+          authorName
+        );
+
         const author = createTextElement(
           "strong",
           "",
-          comment.author_name || "Leitor"
+          authorName
         );
+
+        authorContainer.appendChild(avatar);
+        authorContainer.appendChild(author);
 
         const date = createTextElement(
           "time",
@@ -2191,7 +2287,7 @@
           formatCommentDate(comment.created_at)
         );
 
-        header.appendChild(author);
+        header.appendChild(authorContainer);
         header.appendChild(date);
 
         const isOwnComment =
@@ -2459,6 +2555,7 @@
             work_id: work.id,
             user_id: currentUser.id,
             author_name: getCommentAuthor(currentUser),
+            author_avatar: getCommentAvatar(currentUser),
             content: content,
             parent_id: null
           });
