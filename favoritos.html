@@ -217,20 +217,24 @@
       font-size: 12px;
     }
 
+    /* CARDS NO MESMO TAMANHO DO CATÁLOGO */
+
     .works-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 25px 17px;
+      grid-template-columns: repeat(auto-fill, 155px);
+      gap: 24px 17px;
     }
 
     .work-card {
+      width: 155px;
       min-width: 0;
       position: relative;
     }
 
     .cover {
       width: 100%;
-      aspect-ratio: 3 / 4;
+      height: 215px;
+      aspect-ratio: auto;
       border-radius: 8px;
       overflow: hidden;
       display: flex;
@@ -519,10 +523,6 @@
       .search {
         width: 145px;
       }
-
-      .works-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
     }
 
     @media (max-width: 780px) {
@@ -558,6 +558,14 @@
       .works-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 22px 13px;
+      }
+
+      .work-card {
+        width: 100%;
+      }
+
+      .cover {
+        height: 190px;
       }
 
       main {
@@ -653,7 +661,7 @@
         id="favorites-search"
         type="search"
         placeholder="Buscar..."
-        aria-label="Buscar obras no catálogo"
+        aria-label="Buscar obras nos favoritos"
       >
 
       <a href="conta.html" class="profile" id="header-profile" aria-label="Minha conta">
@@ -816,6 +824,7 @@
       grid.style.display = "none";
       emptyState.style.display = "none";
       loginState.style.display = "block";
+      errorMessage.style.display = "none";
       count.textContent = "0 obras";
     }
 
@@ -850,13 +859,31 @@
       showLoading();
 
       try {
-        const { data, error } = await supabaseClient
-          .from("work_favorites")
-          .select(`
-            id,
-            work_id,
-            created_at,
-            work:works (
+        // Primeiro, busca os IDs das obras favoritas do usuário.
+
+        const { data: favorites, error: favoritesError } =
+          await supabaseClient
+            .from("work_favorites")
+            .select("id, work_id, created_at")
+            .eq("user_id", currentUser.id)
+            .order("created_at", { ascending: false });
+
+        if (favoritesError) throw favoritesError;
+
+        if (!favorites || favorites.length === 0) {
+          favoriteWorks = [];
+          renderFavorites();
+          return;
+        }
+
+        // Depois, busca os dados das obras na tabela works.
+
+        const workIds = favorites.map(item => item.work_id);
+
+        const { data: works, error: worksError } =
+          await supabaseClient
+            .from("works")
+            .select(`
               id,
               title,
               slug,
@@ -864,20 +891,32 @@
               chapter_count,
               status,
               published
-            )
-          `)
-          .eq("user_id", currentUser.id)
-          .order("created_at", { ascending: false });
+            `)
+            .in("id", workIds);
 
-        if (error) throw error;
+        if (worksError) throw worksError;
 
-        favoriteWorks = (data || [])
-          .filter(item => item.work && item.work.published !== false)
-          .map(item => ({
-            favoriteId: item.id,
-            workId: item.work_id,
-            ...item.work
-          }));
+        // Relaciona cada favorito à sua respectiva obra.
+
+        const worksMap = new Map(
+          (works || []).map(work => [work.id, work])
+        );
+
+        favoriteWorks = favorites
+          .map(item => {
+            const work = worksMap.get(item.work_id);
+
+            if (!work || work.published === false) {
+              return null;
+            }
+
+            return {
+              favoriteId: item.id,
+              workId: item.work_id,
+              ...work
+            };
+          })
+          .filter(Boolean);
 
         renderFavorites();
 
@@ -904,7 +943,8 @@
       coverLink.className = "cover";
 
       if (work.slug) {
-        coverLink.href = "obra.html?obra=" + encodeURIComponent(work.slug);
+        coverLink.href =
+          "obra.html?obra=" + encodeURIComponent(work.slug);
       } else {
         coverLink.href = "#";
       }
@@ -926,11 +966,14 @@
         };
 
         coverLink.appendChild(image);
+
       } else {
         const coverTitle = document.createElement("span");
         coverTitle.textContent = work.title || "Obra";
         coverLink.appendChild(coverTitle);
       }
+
+      // BOTÃO DE REMOVER DOS FAVORITOS
 
       const button = document.createElement("button");
       button.className = "favorite-btn";
@@ -944,11 +987,16 @@
         </svg>
       `;
 
-      button.addEventListener("click", async () => {
+      button.addEventListener("click", async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
         await removeFavorite(work, button);
       });
 
       coverLink.appendChild(button);
+
+      // INFORMAÇÕES DA OBRA
 
       const info = document.createElement("div");
       info.className = "work-info";
@@ -960,10 +1008,13 @@
       const chapterCount = Number(work.chapter_count) || 0;
 
       chapters.textContent =
-        chapterCount + (chapterCount === 1 ? " capítulo" : " capítulos");
+        chapterCount +
+        (chapterCount === 1 ? " capítulo" : " capítulos");
 
       const status = document.createElement("span");
-      status.className = "work-status " + statusClass(work.status);
+      status.className =
+        "work-status " + statusClass(work.status);
+
       status.textContent = work.status || "Não informado";
 
       info.append(title, chapters, status);
@@ -1026,6 +1077,17 @@
       if (favoriteWorks.length === 0) {
         grid.style.display = "none";
         emptyState.style.display = "block";
+
+        emptyState.querySelector("h2").textContent =
+          "Sua lista está vazia";
+
+        emptyState.querySelector("p").textContent =
+          "Você ainda não adicionou nenhuma obra aos favoritos. " +
+          "Explore o catálogo e guarde suas histórias preferidas!";
+
+        emptyState.querySelector(".primary-button").textContent =
+          "Explorar catálogo";
+
         return;
       }
 
@@ -1076,11 +1138,16 @@
     async function initializeFavoritesPage() {
       showLoading();
 
-      const { data, error } = await supabaseClient.auth.getSession();
+      const { data, error } =
+        await supabaseClient.auth.getSession();
 
       if (error) {
         console.error("Erro ao verificar sessão:", error);
-        showError("Não foi possível verificar sua conta. Atualize a página.");
+
+        showError(
+          "Não foi possível verificar sua conta. Atualize a página."
+        );
+
         loadingState.style.display = "none";
         return;
       }
