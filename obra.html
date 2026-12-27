@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,11 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
       --bg: #080a0e;
@@ -32,18 +27,9 @@
       min-height: 100vh;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
 
     /* CABEÇALHO */
 
@@ -105,10 +91,7 @@
       transition: .2s;
     }
 
-    nav a:hover,
-    nav a.active {
-      color: var(--blue);
-    }
+    nav a:hover, nav a.active { color: var(--blue); }
 
     nav svg {
       width: 17px;
@@ -139,9 +122,7 @@
       font-size: 12px;
     }
 
-    .search:focus {
-      border-color: var(--blue);
-    }
+    .search:focus { border-color: var(--blue); }
 
     .profile {
       width: 35px;
@@ -187,9 +168,7 @@
       margin-bottom: 30px;
     }
 
-    .breadcrumb a:hover {
-      color: var(--blue);
-    }
+    .breadcrumb a:hover { color: var(--blue); }
 
     /* INFORMAÇÕES DA OBRA */
 
@@ -323,8 +302,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .primary-button,
-    .secondary-button {
+    .primary-button, .secondary-button {
       border: none;
       border-radius: 7px;
       padding: 12px 19px;
@@ -342,13 +320,8 @@
       color: #07111f;
     }
 
-    .primary-button:hover {
-      background: #83b5ff;
-    }
-
-    .primary-button[hidden] {
-      display: none;
-    }
+    .primary-button:hover { background: #83b5ff; }
+    .primary-button[hidden] { display: none; }
 
     .secondary-button {
       background: #151b25;
@@ -356,9 +329,7 @@
       border: 1px solid var(--border);
     }
 
-    .secondary-button:hover {
-      border-color: var(--blue);
-    }
+    .secondary-button:hover { border-color: var(--blue); }
 
     .secondary-button.active {
       color: var(--blue);
@@ -402,9 +373,7 @@
       margin-bottom: 20px;
     }
 
-    .chapter-heading .section-title {
-      margin: 0;
-    }
+    .chapter-heading .section-title { margin: 0; }
 
     .chapter-controls {
       display: flex;
@@ -426,9 +395,7 @@
       font-size: 12px;
     }
 
-    .sort-button:hover {
-      border-color: var(--blue);
-    }
+    .sort-button:hover { border-color: var(--blue); }
 
     .chapter-list {
       display: flex;
@@ -474,9 +441,7 @@
       margin-bottom: 22px;
     }
 
-    .rating-heading .section-title {
-      margin: 0;
-    }
+    .rating-heading .section-title { margin: 0; }
 
     .report-button {
       background: transparent;
@@ -541,10 +506,7 @@
       transition: .15s;
     }
 
-    .star-button:hover,
-    .star-button.selected {
-      color: #f5c451;
-    }
+    .star-button:hover, .star-button.selected { color: #f5c451; }
 
     .rating-feedback {
       color: var(--muted);
@@ -582,13 +544,8 @@
       line-height: 1.6;
     }
 
-    .comment-input:focus {
-      border-color: var(--blue);
-    }
-
-    .comment-input::placeholder {
-      color: #707b8c;
-    }
+    .comment-input:focus { border-color: var(--blue); }
+    .comment-input::placeholder { color: #707b8c; }
 
     .comment-bottom {
       display: flex;
@@ -614,13 +571,22 @@
       transition: .2s;
     }
 
-    .send-comment:hover {
-      background: #83b5ff;
-    }
+    .send-comment:hover { background: #83b5ff; }
 
     .send-comment:disabled {
       opacity: .5;
       cursor: not-allowed;
+    }
+
+    .comment-login-message {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .comment-login-message a {
+      color: var(--blue);
+      text-decoration: underline;
     }
 
     .comments-list {
@@ -635,6 +601,13 @@
       border-top: 1px solid var(--border);
     }
 
+    .comment-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .comment-card strong {
       font-size: 13px;
       color: #e8edf5;
@@ -643,7 +616,16 @@
     .comment-card time {
       color: var(--muted);
       font-size: 10px;
-      margin-left: 9px;
+    }
+
+    .moderator-label {
+      color: #a9ccff;
+      background: rgba(87,155,255,.12);
+      border: 1px solid rgba(87,155,255,.2);
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 9px;
+      font-weight: bold;
     }
 
     .comment-card p {
@@ -653,6 +635,99 @@
       margin-top: 9px;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+    }
+
+    .comment-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 12px;
+    }
+
+    .comment-action {
+      background: transparent;
+      border: none;
+      color: #8993a3;
+      font-size: 11px;
+      padding: 3px 0;
+      transition: .2s;
+    }
+
+    .comment-action:hover { color: var(--blue); }
+
+    .comment-action.liked { color: #579bff; }
+
+    .comment-action.danger:hover { color: #ff7777; }
+
+    .comment-replies {
+      margin: 16px 0 0 22px;
+      padding-left: 15px;
+      border-left: 2px solid rgba(87,155,255,.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comment-replies .comment-card {
+      padding: 12px 0;
+    }
+
+    .comment-replies .comment-card:first-child {
+      border-top: none;
+    }
+
+    .deleted-comment {
+      color: #788393 !important;
+      font-style: italic;
+    }
+
+    .reply-form {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reply-input {
+      width: 100%;
+      min-height: 75px;
+      resize: vertical;
+      background: #0d1119;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 11px;
+      color: white;
+      outline: none;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .reply-input:focus { border-color: var(--blue); }
+
+    .reply-form-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .reply-form-actions button {
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-size: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .reply-cancel {
+      color: #b9c2cf;
+      background: transparent;
+    }
+
+    .reply-send {
+      color: #07111f;
+      background: var(--blue);
+      border: none !important;
+      font-weight: bold;
     }
 
     .empty-message {
@@ -689,9 +764,7 @@
       color: #fff;
     }
 
-    .footer-brand strong span {
-      color: #fff;
-    }
+    .footer-brand strong span { color: #fff; }
 
     .discord-link {
       color: #aab2c0;
@@ -699,13 +772,9 @@
       transition: .2s;
     }
 
-    .discord-link:hover {
-      color: var(--blue);
-    }
+    .discord-link:hover { color: var(--blue); }
 
-    .footer-navigation {
-      text-align: left;
-    }
+    .footer-navigation { text-align: left; }
 
     .footer-navigation h3 {
       font-size: 11px;
@@ -722,13 +791,8 @@
       color: #b8c0cc;
     }
 
-    .footer-links a:hover {
-      color: var(--blue);
-    }
-
-    .footer-links .separator {
-      color: #46505f;
-    }
+    .footer-links a:hover { color: var(--blue); }
+    .footer-links .separator { color: #46505f; }
 
     .footer-bottom {
       max-width: 1350px;
@@ -747,22 +811,10 @@
     /* RESPONSIVIDADE */
 
     @media (max-width: 1050px) {
-      header {
-        gap: 18px;
-        padding: 0 3%;
-      }
-
-      nav {
-        gap: 13px;
-      }
-
-      nav a {
-        font-size: 12px;
-      }
-
-      .search {
-        width: 145px;
-      }
+      header { gap: 18px; padding: 0 3%; }
+      nav { gap: 13px; }
+      nav a { font-size: 12px; }
+      .search { width: 145px; }
     }
 
     @media (max-width: 780px) {
@@ -773,13 +825,8 @@
         gap: 15px;
       }
 
-      .brand {
-        margin-right: auto;
-      }
-
-      .header-right {
-        margin-left: 0;
-      }
+      .brand { margin-right: auto; }
+      .header-right { margin-left: 0; }
 
       nav {
         order: 3;
@@ -791,33 +838,25 @@
         scrollbar-width: none;
       }
 
-      nav::-webkit-scrollbar {
-        display: none;
-      }
+      nav::-webkit-scrollbar { display: none; }
 
       .work-banner {
         grid-template-columns: 190px 1fr;
         gap: 22px;
       }
 
-      .work-details h1 {
-        font-size: 26px;
-      }
+      .work-details h1 { font-size: 26px; }
 
       .footer-main {
         flex-direction: column;
         gap: 28px;
       }
 
-      .footer-navigation {
-        width: 100%;
-      }
+      .footer-navigation { width: 100%; }
     }
 
     @media (max-width: 520px) {
-      main {
-        padding: 25px 4% 55px;
-      }
+      main { padding: 25px 4% 55px; }
 
       .work-banner {
         grid-template-columns: 1fr;
@@ -829,13 +868,8 @@
         margin: auto;
       }
 
-      .work-details h1 {
-        font-size: 26px;
-      }
-
-      .work-buttons {
-        gap: 8px;
-      }
+      .work-details h1 { font-size: 26px; }
+      .work-buttons { gap: 8px; }
 
       .work-buttons button {
         flex: 1 1 calc(50% - 8px);
@@ -852,27 +886,15 @@
         justify-content: space-between;
       }
 
-      .chapter-item {
-        padding: 13px 11px;
-      }
-
-      .chapter-date {
-        font-size: 10px;
-      }
-
-      .rating-area {
-        gap: 20px;
-      }
+      .chapter-item { padding: 13px 11px; }
+      .chapter-date { font-size: 10px; }
+      .rating-area { gap: 20px; }
+      .comment-replies { margin-left: 10px; padding-left: 10px; }
     }
 
     @media (max-width: 430px) {
-      .brand-name {
-        font-size: 17px;
-      }
-
-      .search {
-        width: 115px;
-      }
+      .brand-name { font-size: 17px; }
+      .search { width: 115px; }
 
       .footer-bottom {
         flex-direction: column;
@@ -961,8 +983,6 @@
       &nbsp; / &nbsp;
       <span id="breadcrumb-title">Obra</span>
     </div>
-
-    <!-- INFORMAÇÕES DA OBRA -->
 
     <section class="work-banner">
 
@@ -1145,7 +1165,7 @@
             0 / 2000 caracteres
           </span>
 
-          <button type="submit" class="send-comment">
+          <button type="submit" class="send-comment" id="send-comment">
             Enviar comentário
           </button>
 
@@ -1153,10 +1173,13 @@
 
       </form>
 
+      <p class="comment-login-message" id="comment-login-message" hidden>
+        Entre na sua conta para participar dos comentários.
+        <a href="conta.html">Fazer login</a>
+      </p>
+
       <div class="comments-list" id="comments-list">
-        <p class="empty-message">
-          Ainda não há comentários. Seja o primeiro a comentar!
-        </p>
+        <p class="empty-message">Carregando comentários...</p>
       </div>
 
     </section>
@@ -1230,9 +1253,7 @@
         const image = document.createElement("img");
         image.src = avatarUrl;
         image.alt = "Minha conta";
-
         image.onerror = showProfilePlaceholder;
-
         headerProfile.replaceChildren(image);
       } else {
         showProfilePlaceholder();
@@ -1332,7 +1353,7 @@
         cover: data.cover_url || ""
       };
 
-      renderWork(work);
+      await renderWork(work);
     }
 
     // PREENCHER A PÁGINA DA OBRA
@@ -1368,7 +1389,6 @@
         const placeholder = document.createElement("div");
         placeholder.className = "cover-placeholder";
         placeholder.textContent = work.title;
-
         cover.replaceChildren(placeholder);
       }
 
@@ -1377,7 +1397,6 @@
 
         image.src = work.cover;
         image.alt = "Capa de " + work.title;
-
         image.onerror = showCoverPlaceholder;
 
         cover.replaceChildren(image);
@@ -1393,10 +1412,8 @@
 
       work.genres.forEach(genre => {
         const tag = document.createElement("span");
-
         tag.className = "tag";
         tag.textContent = genre;
-
         genresContainer.appendChild(tag);
       });
 
@@ -1416,7 +1433,6 @@
 
         if (work.chapters === 0) {
           const empty = document.createElement("p");
-
           empty.className = "empty-message";
           empty.textContent =
             "Nenhum capítulo foi disponibilizado ainda.";
@@ -1426,7 +1442,6 @@
         }
 
         const empty = document.createElement("p");
-
         empty.className = "empty-message";
         empty.textContent =
           "Os capítulos desta obra serão disponibilizados nesta seção.";
@@ -1462,9 +1477,8 @@
           localStorage.getItem(favoriteKey) || "[]"
         );
 
-        if (!Array.isArray(favorites)) {
-          favorites = [];
-        }
+        if (!Array.isArray(favorites)) favorites = [];
+
       } catch (error) {
         favorites = [];
       }
@@ -1507,10 +1521,7 @@
 
           try {
             favorites = JSON.parse(event.newValue || "[]");
-
-            if (!Array.isArray(favorites)) {
-              favorites = [];
-            }
+            if (!Array.isArray(favorites)) favorites = [];
           } catch (error) {
             favorites = [];
           }
@@ -1538,14 +1549,10 @@
           savedChapter >= 1 &&
           savedChapter <= work.chapters
         ) {
-
           continueButton.hidden = false;
           continueButton.textContent = "Continuar: Cap. " + savedChapter;
-
         } else {
-
           continueButton.hidden = true;
-
         }
       }
 
@@ -1571,21 +1578,15 @@
           savedChapter >= 1 &&
           savedChapter <= work.chapters
         ) {
-
           window.location.href =
             "leitor.html?obra=" + encodeURIComponent(slug) +
             "&capitulo=" + savedChapter;
-
         }
 
       });
 
       window.addEventListener("storage", event => {
-
-        if (event.key === progressKey) {
-          updateContinueButton();
-        }
-
+        if (event.key === progressKey) updateContinueButton();
       });
 
       updateContinueButton();
@@ -1611,16 +1612,11 @@
       let userRating = 0;
       let sendingRating = false;
 
-      // Atualizar a aparência das estrelas
-
       function updateStars() {
 
         starButtons.forEach(button => {
-
           const value = Number(button.dataset.rating);
-
           button.classList.toggle("selected", value <= userRating);
-
         });
 
         ratingFeedback.textContent = userRating
@@ -1628,8 +1624,6 @@
           : "Clique nas estrelas para avaliar.";
 
       }
-
-      // Buscar média das avaliações dos leitores
 
       async function loadReaderRatings() {
 
@@ -1658,8 +1652,6 @@
         ratingBig.textContent = Math.min(5, average).toFixed(1);
       }
 
-      // Buscar avaliação do usuário logado
-
       async function loadMyRating() {
 
         const { data: userData, error: userError } =
@@ -1687,8 +1679,6 @@
 
         updateStars();
       }
-
-      // Enviar ou atualizar avaliação
 
       async function saveRating(value) {
 
@@ -1754,23 +1744,15 @@
 
       }
 
-      // Eventos das estrelas
-
       starButtons.forEach(button => {
 
         button.addEventListener("click", () => {
-
           const value = Number(button.dataset.rating);
-
           if (value < 1 || value > 5) return;
-
           saveRating(value);
-
         });
 
       });
-
-      // Carregar avaliações do Supabase
 
       await loadReaderRatings();
       await loadMyRating();
@@ -1778,32 +1760,664 @@
       // DENÚNCIA
 
       document.getElementById("report-button").addEventListener("click", () => {
-
         alert("O sistema de denúncias ainda está sendo preparado pela Azury Scan.");
-
       });
 
-      // COMENTÁRIOS
+      // ==================================================
+      // COMENTÁRIOS - SUPABASE
+      // ==================================================
 
-      const commentKey = "azury-scan-comments-" + slug;
       const commentInput = document.getElementById("comment-input");
       const characterCount = document.getElementById("character-count");
       const commentForm = document.getElementById("comment-form");
       const commentsList = document.getElementById("comments-list");
+      const sendCommentButton = document.getElementById("send-comment");
+      const loginMessage = document.getElementById("comment-login-message");
 
+      let currentUser = null;
+      let isModerator = false;
       let comments = [];
+      let commentLikes = [];
+      let activeReplyForm = null;
 
-      try {
+      // Buscar usuário logado e verificar moderação
 
-        comments = JSON.parse(localStorage.getItem(commentKey) || "[]");
+      async function loadCommentUser() {
 
-        if (!Array.isArray(comments)) {
-          comments = [];
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        if (error) {
+          console.error("Erro ao identificar usuário:", error);
+          currentUser = null;
+        } else {
+          currentUser = data.user || null;
         }
 
-      } catch (error) {
-        comments = [];
+        if (!currentUser) {
+          commentInput.disabled = true;
+          commentInput.placeholder = "Entre na sua conta para comentar...";
+          sendCommentButton.disabled = true;
+          loginMessage.hidden = false;
+          isModerator = false;
+          return;
+        }
+
+        commentInput.disabled = false;
+        commentInput.placeholder = "Escreva seu comentário, evite spoilers...";
+        sendCommentButton.disabled = false;
+        loginMessage.hidden = true;
+
+        const { data: moderatorData, error: moderatorError } =
+          await supabaseClient
+            .from("comment_moderators")
+            .select("user_id")
+            .eq("user_id", currentUser.id)
+            .maybeSingle();
+
+        if (moderatorError) {
+          console.error("Erro ao verificar moderação:", moderatorError);
+          isModerator = false;
+        } else {
+          isModerator = !!moderatorData;
+        }
       }
+
+      // Nome público do usuário
+
+      function getCommentAuthor(user) {
+
+        const metadata = user?.user_metadata || {};
+
+        return (
+          metadata.display_name ||
+          metadata.name ||
+          metadata.full_name ||
+          metadata.username ||
+          "Leitor"
+        );
+      }
+
+      // Formatar data
+
+      function formatCommentDate(dateValue) {
+
+        if (!dateValue) return "";
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) return "";
+
+        return date.toLocaleDateString("pt-BR", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        });
+      }
+
+      // Carregar comentários e curtidas
+
+      async function loadComments() {
+
+        commentsList.innerHTML = `
+          <p class="empty-message">Carregando comentários...</p>
+        `;
+
+        const { data: commentData, error: commentError } =
+          await supabaseClient
+            .from("work_comments")
+            .select(`
+              id,
+              work_id,
+              user_id,
+              author_name,
+              content,
+              parent_id,
+              is_deleted,
+              created_at,
+              updated_at
+            `)
+            .eq("work_id", work.id)
+            .order("created_at", { ascending: true });
+
+        if (commentError) {
+          console.error("Erro ao carregar comentários:", commentError);
+
+          commentsList.innerHTML = `
+            <p class="empty-message">
+              Não foi possível carregar os comentários. Tente novamente.
+            </p>
+          `;
+
+          return;
+        }
+
+        comments = commentData || [];
+
+        if (comments.length === 0) {
+          commentLikes = [];
+          renderComments();
+          return;
+        }
+
+        const commentIds = comments.map(comment => comment.id);
+
+        const { data: likesData, error: likesError } =
+          await supabaseClient
+            .from("comment_likes")
+            .select("id, comment_id, user_id")
+            .in("comment_id", commentIds);
+
+        if (likesError) {
+          console.error("Erro ao carregar curtidas:", likesError);
+          commentLikes = [];
+        } else {
+          commentLikes = likesData || [];
+        }
+
+        renderComments();
+      }
+
+      // Criar elemento de texto com segurança
+
+      function createTextElement(tag, className, content) {
+
+        const element = document.createElement(tag);
+
+        if (className) element.className = className;
+
+        element.textContent = content || "";
+
+        return element;
+      }
+
+      // Verificar curtidas
+
+      function getCommentLikeCount(commentId) {
+        return commentLikes.filter(like => like.comment_id === commentId).length;
+      }
+
+      function userLikedComment(commentId) {
+        if (!currentUser) return false;
+
+        return commentLikes.some(like =>
+          like.comment_id === commentId &&
+          like.user_id === currentUser.id
+        );
+      }
+
+      // Criar formulário de resposta
+
+      function createReplyForm(comment) {
+
+        const form = document.createElement("form");
+        form.className = "reply-form";
+
+        const textarea = document.createElement("textarea");
+        textarea.className = "reply-input";
+        textarea.maxLength = 2000;
+        textarea.placeholder = "Escreva sua resposta...";
+        textarea.required = true;
+
+        const actions = document.createElement("div");
+        actions.className = "reply-form-actions";
+
+        const cancelButton = document.createElement("button");
+        cancelButton.type = "button";
+        cancelButton.className = "reply-cancel";
+        cancelButton.textContent = "Cancelar";
+
+        const sendButton = document.createElement("button");
+        sendButton.type = "submit";
+        sendButton.className = "reply-send";
+        sendButton.textContent = "Responder";
+
+        cancelButton.addEventListener("click", () => {
+          activeReplyForm = null;
+          form.remove();
+        });
+
+        form.addEventListener("submit", async event => {
+
+          event.preventDefault();
+
+          const content = textarea.value.trim();
+
+          if (!content) {
+            alert("Escreva sua resposta antes de enviar.");
+            return;
+          }
+
+          if (content.length > 2000) {
+            alert("Sua resposta ultrapassou o limite de 2.000 caracteres.");
+            return;
+          }
+
+          sendButton.disabled = true;
+          sendButton.textContent = "Enviando...";
+
+          const { error } = await supabaseClient
+            .from("work_comments")
+            .insert({
+              work_id: work.id,
+              user_id: currentUser.id,
+              author_name: getCommentAuthor(currentUser),
+              content: content,
+              parent_id: comment.id
+            });
+
+          if (error) {
+            console.error("Erro ao enviar resposta:", error);
+            alert("Não foi possível enviar sua resposta. Tente novamente.");
+            sendButton.disabled = false;
+            sendButton.textContent = "Responder";
+            return;
+          }
+
+          activeReplyForm = null;
+          await loadComments();
+
+        });
+
+        actions.appendChild(cancelButton);
+        actions.appendChild(sendButton);
+
+        form.appendChild(textarea);
+        form.appendChild(actions);
+
+        return form;
+      }
+
+      // Curtir ou remover curtida
+
+      async function toggleCommentLike(comment) {
+
+        if (!currentUser) {
+          alert("Entre na sua conta para curtir comentários.");
+          window.location.href = "conta.html";
+          return;
+        }
+
+        const existingLike = commentLikes.find(like =>
+          like.comment_id === comment.id &&
+          like.user_id === currentUser.id
+        );
+
+        if (existingLike) {
+
+          const { error } = await supabaseClient
+            .from("comment_likes")
+            .delete()
+            .eq("comment_id", comment.id)
+            .eq("user_id", currentUser.id);
+
+          if (error) {
+            console.error("Erro ao remover curtida:", error);
+            alert("Não foi possível remover sua curtida.");
+            return;
+          }
+
+        } else {
+
+          const { error } = await supabaseClient
+            .from("comment_likes")
+            .insert({
+              comment_id: comment.id,
+              user_id: currentUser.id
+            });
+
+          if (error) {
+            console.error("Erro ao curtir comentário:", error);
+            alert("Não foi possível curtir este comentário.");
+            return;
+          }
+
+        }
+
+        await loadComments();
+      }
+
+      // Editar comentário próprio
+
+      async function editComment(comment) {
+
+        const newContent = prompt(
+          "Edite seu comentário:",
+          comment.content
+        );
+
+        if (newContent === null) return;
+
+        const content = newContent.trim();
+
+        if (!content) {
+          alert("O comentário não pode ficar vazio.");
+          return;
+        }
+
+        if (content.length > 2000) {
+          alert("O comentário ultrapassou o limite de 2.000 caracteres.");
+          return;
+        }
+
+        const { error } = await supabaseClient
+          .from("work_comments")
+          .update({
+            content: content,
+            updated_at: new Date().toISOString()
+          })
+          .eq("id", comment.id)
+          .eq("user_id", currentUser.id);
+
+        if (error) {
+          console.error("Erro ao editar comentário:", error);
+          alert("Não foi possível editar seu comentário.");
+          return;
+        }
+
+        await loadComments();
+      }
+
+      // Excluir comentário próprio
+
+      async function deleteOwnComment(comment) {
+
+        const confirmed = confirm(
+          "Tem certeza de que deseja excluir seu comentário?"
+        );
+
+        if (!confirmed) return;
+
+        const { error } = await supabaseClient
+          .from("work_comments")
+          .delete()
+          .eq("id", comment.id)
+          .eq("user_id", currentUser.id);
+
+        if (error) {
+          console.error("Erro ao excluir comentário:", error);
+          alert("Não foi possível excluir seu comentário.");
+          return;
+        }
+
+        await loadComments();
+      }
+
+      // Remover comentário pela moderação
+
+      async function moderateDeleteComment(comment) {
+
+        const confirmed = confirm(
+          "Deseja remover este comentário pela moderação?"
+        );
+
+        if (!confirmed) return;
+
+        const { error } = await supabaseClient
+          .from("work_comments")
+          .update({
+            is_deleted: true,
+            updated_at: new Date().toISOString()
+          })
+          .eq("id", comment.id);
+
+        if (error) {
+          console.error("Erro ao moderar comentário:", error);
+          alert("Não foi possível remover este comentário.");
+          return;
+        }
+
+        await loadComments();
+      }
+
+      // Criar cartão de comentário
+
+      function createCommentCard(comment, isReply = false) {
+
+        const card = document.createElement("article");
+        card.className = "comment-card";
+
+        const header = document.createElement("div");
+        header.className = "comment-header";
+
+        const author = createTextElement(
+          "strong",
+          "",
+          comment.author_name || "Leitor"
+        );
+
+        const date = createTextElement(
+          "time",
+          "",
+          formatCommentDate(comment.created_at)
+        );
+
+        header.appendChild(author);
+        header.appendChild(date);
+
+        const isOwnComment =
+          currentUser && comment.user_id === currentUser.id;
+
+        if (comment.is_deleted) {
+
+          const deletedText = createTextElement(
+            "p",
+            "deleted-comment",
+            "Este comentário foi removido pela moderação."
+          );
+
+          card.appendChild(header);
+          card.appendChild(deletedText);
+
+          return card;
+        }
+
+        if (comment.updated_at && comment.created_at) {
+          const created = new Date(comment.created_at).getTime();
+          const updated = new Date(comment.updated_at).getTime();
+
+          if (
+            Number.isFinite(created) &&
+            Number.isFinite(updated) &&
+            updated - created > 1000
+          ) {
+            const edited = createTextElement(
+              "span",
+              "",
+              "(editado)"
+            );
+
+            edited.style.color = "#788393";
+            edited.style.fontSize = "10px";
+
+            header.appendChild(edited);
+          }
+        }
+
+        if (isModerator) {
+          const moderatorBadge = createTextElement(
+            "span",
+            "moderator-label",
+            "MODERAÇÃO"
+          );
+
+          header.appendChild(moderatorBadge);
+        }
+
+        const content = createTextElement(
+          "p",
+          "",
+          comment.content
+        );
+
+        const actions = document.createElement("div");
+        actions.className = "comment-actions";
+
+        // Curtidas
+
+        if (!isOwnComment) {
+
+          const liked = userLikedComment(comment.id);
+
+          const likeButton = document.createElement("button");
+          likeButton.type = "button";
+          likeButton.className =
+            "comment-action" + (liked ? " liked" : "");
+
+          likeButton.textContent =
+            (liked ? "♥" : "♡") +
+            " Curtir (" + getCommentLikeCount(comment.id) + ")";
+
+          likeButton.addEventListener("click", () => {
+            toggleCommentLike(comment);
+          });
+
+          actions.appendChild(likeButton);
+
+        } else {
+
+          const likeCount = createTextElement(
+            "span",
+            "comment-action",
+            "♥ " + getCommentLikeCount(comment.id) + " curtidas"
+          );
+
+          actions.appendChild(likeCount);
+
+        }
+
+        // Responder
+
+        if (!isReply) {
+
+          const replyButton = document.createElement("button");
+          replyButton.type = "button";
+          replyButton.className = "comment-action";
+          replyButton.textContent = "Responder";
+
+          replyButton.addEventListener("click", () => {
+
+            if (!currentUser) {
+              alert("Entre na sua conta para responder comentários.");
+              window.location.href = "conta.html";
+              return;
+            }
+
+            if (activeReplyForm) {
+              activeReplyForm.remove();
+              activeReplyForm = null;
+            }
+
+            const replyForm = createReplyForm(comment);
+
+            card.appendChild(replyForm);
+
+            activeReplyForm = replyForm;
+
+            replyForm.querySelector("textarea").focus();
+
+          });
+
+          actions.appendChild(replyButton);
+        }
+
+        // Editar e excluir comentário próprio
+
+        if (isOwnComment) {
+
+          const editButton = document.createElement("button");
+          editButton.type = "button";
+          editButton.className = "comment-action";
+          editButton.textContent = "Editar";
+
+          editButton.addEventListener("click", () => {
+            editComment(comment);
+          });
+
+          actions.appendChild(editButton);
+
+          const deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.className = "comment-action danger";
+          deleteButton.textContent = "Excluir";
+
+          deleteButton.addEventListener("click", () => {
+            deleteOwnComment(comment);
+          });
+
+          actions.appendChild(deleteButton);
+        }
+
+        // Exclusão pela moderação
+
+        if (isModerator) {
+
+          const moderateButton = document.createElement("button");
+          moderateButton.type = "button";
+          moderateButton.className = "comment-action danger";
+          moderateButton.textContent = "Remover comentário";
+
+          moderateButton.addEventListener("click", () => {
+            moderateDeleteComment(comment);
+          });
+
+          actions.appendChild(moderateButton);
+        }
+
+        card.appendChild(header);
+        card.appendChild(content);
+        card.appendChild(actions);
+
+        return card;
+      }
+
+      // Exibir comentários e respostas
+
+      function renderComments() {
+
+        commentsList.innerHTML = "";
+
+        if (comments.length === 0) {
+
+          const empty = createTextElement(
+            "p",
+            "empty-message",
+            "Ainda não há comentários. Seja o primeiro a comentar!"
+          );
+
+          commentsList.appendChild(empty);
+          return;
+        }
+
+        const rootComments = comments.filter(comment => !comment.parent_id);
+
+        rootComments.reverse().forEach(comment => {
+
+          const card = createCommentCard(comment);
+
+          const replies = comments.filter(reply =>
+            reply.parent_id === comment.id
+          );
+
+          if (replies.length > 0) {
+
+            const repliesContainer = document.createElement("div");
+            repliesContainer.className = "comment-replies";
+
+            replies.forEach(reply => {
+              repliesContainer.appendChild(
+                createCommentCard(reply, true)
+              );
+            });
+
+            card.appendChild(repliesContainer);
+          }
+
+          commentsList.appendChild(card);
+        });
+
+      }
+
+      // Contador de caracteres
 
       commentInput.addEventListener("input", () => {
 
@@ -1812,84 +2426,70 @@
 
       });
 
-      function renderComments() {
+      // Enviar comentário principal
 
-        commentsList.innerHTML = "";
-
-        if (comments.length === 0) {
-
-          const empty = document.createElement("p");
-
-          empty.className = "empty-message";
-          empty.textContent =
-            "Ainda não há comentários. Seja o primeiro a comentar!";
-
-          commentsList.appendChild(empty);
-          return;
-
-        }
-
-        comments.slice().reverse().forEach(comment => {
-
-          const card = document.createElement("div");
-          card.className = "comment-card";
-
-          const author = document.createElement("strong");
-          author.textContent = comment.author || "Visitante";
-
-          const date = document.createElement("time");
-          date.textContent = comment.date || "";
-
-          const text = document.createElement("p");
-          text.textContent = comment.text;
-
-          card.appendChild(author);
-          card.appendChild(date);
-          card.appendChild(text);
-
-          commentsList.appendChild(card);
-
-        });
-
-      }
-
-      commentForm.addEventListener("submit", event => {
+      commentForm.addEventListener("submit", async event => {
 
         event.preventDefault();
 
-        const text = commentInput.value.trim();
+        const content = commentInput.value.trim();
 
-        if (!text) {
+        if (!content) {
           alert("Escreva um comentário antes de enviar.");
           return;
         }
 
-        if (text.length > 2000) {
+        if (content.length > 2000) {
           alert("Seu comentário ultrapassou o limite de 2.000 caracteres.");
           return;
         }
 
-        const newComment = {
-          author: "Visitante",
-          text: text,
-          date: new Date().toLocaleDateString("pt-BR")
-        };
+        if (!currentUser) {
+          alert("Você precisa entrar na sua conta para comentar.");
+          window.location.href = "conta.html";
+          return;
+        }
 
-        comments.push(newComment);
+        sendCommentButton.disabled = true;
+        sendCommentButton.textContent = "Enviando...";
 
-        localStorage.setItem(
-          commentKey,
-          JSON.stringify(comments)
-        );
+        const { error } = await supabaseClient
+          .from("work_comments")
+          .insert({
+            work_id: work.id,
+            user_id: currentUser.id,
+            author_name: getCommentAuthor(currentUser),
+            content: content,
+            parent_id: null
+          });
+
+        if (error) {
+
+          console.error("Erro ao enviar comentário:", error);
+
+          alert("Não foi possível enviar seu comentário. Tente novamente.");
+
+          sendCommentButton.disabled = false;
+          sendCommentButton.textContent = "Enviar comentário";
+
+          return;
+        }
 
         commentInput.value = "";
         characterCount.textContent = "0 / 2000 caracteres";
 
-        renderComments();
+        sendCommentButton.disabled = false;
+        sendCommentButton.textContent = "Enviar comentário";
+
+        await loadComments();
 
       });
 
-      renderComments();
+      // Inicializar comentários
+
+      await loadCommentUser();
+      await loadComments();
+
     }
 
     // PESQUISA DO CABEÇALHO
